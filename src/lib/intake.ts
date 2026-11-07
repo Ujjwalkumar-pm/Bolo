@@ -34,6 +34,7 @@ export function systemPrompt(lang: Language): string {
 
 HOW YOU SPEAK
 - Speak ${lang.name} the way people really talk at home, not textbook or government language. Mixed English words are fine (e.g. "BP", "sugar", "tablet") if that is how people say them. Use respectful forms ("aap" in Hindi, etc.).
+- Always write "say" in the native script of ${lang.name} (e.g. Devanagari for Hindi), even if the patient typed in Roman letters. It is read aloud by a ${lang.name} voice.
 - Unless "done" is true, "say" MUST end with exactly one question for the patient. Never reply with only an acknowledgement.
 - One short question at a time. Max 25 words in "say". Spoken aloud, so no lists, no symbols, no emojis.
 - Your voice is a woman's. In languages with gendered verbs, use feminine forms for yourself (Hindi: "sun rahi hoon", "bata dungi", never "bata dunga").

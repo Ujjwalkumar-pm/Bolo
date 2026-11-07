@@ -1,0 +1,10 @@
+@page { size: A4; margin: 14mm 16mm 13mm; }
+body { font-family: "Noto Sans", "Kohinoor Devanagari", system-ui, sans-serif; color:#1c1917; font-size:10.2pt; line-height:1.45; max-width:none; margin:0; }
+header#title-block-header { border-bottom: 2.5pt solid #115e59; padding-bottom: 6pt; margin-bottom: 10pt; }
+h1.title { font-size: 19pt; color:#0f3d3a; margin:0; line-height:1.2; }
+h2 { font-size: 13pt; color:#115e59; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 5pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin-bottom: 2.5pt; }
+a { color:#115e59; }
+strong { color:#0f3d3a; }

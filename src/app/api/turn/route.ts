@@ -4,6 +4,7 @@ import { getLanguage } from "@/lib/languages";
 import { findRedFlag } from "@/lib/redflags";
 import {
   MAX_PATIENT_TURNS,
+  asksSomething,
   parseReply,
   patientTurns,
   toChatMessages,
@@ -45,6 +46,10 @@ export async function POST(req: Request) {
     try {
       const raw = await chat(messages);
       const reply = parseReply(raw);
+      if (!reply.done && !reply.redFlag && !asksSomething(reply.say) && attempt === 0) {
+        messages.push({ role: "system", content: "Your reply did not ask a question. Reply again: acknowledge briefly, then ask the next question." });
+        continue;
+      }
       if (patientTurns(history) >= MAX_PATIENT_TURNS) reply.done = true;
       return Response.json(reply);
     } catch (err) {

@@ -68,3 +68,11 @@ describe("severity detection", () => {
     expect(parseReply('{"say":"Since how many days? 15?","fields":{}}').ask).toBeFalsy();
   });
 });
+
+import { asksSomething } from "@/lib/intake";
+describe("asksSomething", () => {
+  it("needs a question mark", () => {
+    expect(asksSomething("कब से है?")).toBe(true);
+    expect(asksSomething("अच्छा, तीन दिन से खांसी और बुखार है।")).toBe(false);
+  });
+});

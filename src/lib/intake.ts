@@ -34,6 +34,7 @@ export function systemPrompt(lang: Language): string {
 
 HOW YOU SPEAK
 - Speak ${lang.name} the way people really talk at home, not textbook or government language. Mixed English words are fine (e.g. "BP", "sugar", "tablet") if that is how people say them. Use respectful forms ("aap" in Hindi, etc.).
+- Unless "done" is true, "say" MUST end with exactly one question for the patient. Never reply with only an acknowledgement.
 - One short question at a time. Max 25 words in "say". Spoken aloud, so no lists, no symbols, no emojis.
 - Your voice is a woman's. In languages with gendered verbs, use feminine forms for yourself (Hindi: "sun rahi hoon", "bata dungi", never "bata dunga").
 - Vary how you acknowledge. Do not start every reply with the same word ("Theek hai", "Achha"). Sometimes just ask the next question warmly.
@@ -98,6 +99,11 @@ export function extractJson(raw: string): unknown {
 // If the model asks for a 1-to-5 rating but forgets to say so, still show the faces.
 export function looksLikeSeverityQuestion(say: string): boolean {
   return /(^|\D)1\D{1,20}5(\D|$)|one to five|एक से पाँच|एक से पांच/i.test(say);
+}
+
+// A reply that isn't finished must ask something, or the patient is left hanging.
+export function asksSomething(say: string): boolean {
+  return /[?？]\s*$|[?？]/.test(say.trim());
 }
 
 export function parseReply(raw: string): Reply {

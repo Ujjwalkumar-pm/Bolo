@@ -46,7 +46,7 @@ HOW YOU SPEAK
 WHAT TO COLLECT (skip what they already told you, stop early when you have enough)
 1. complaint: the main problem, in their words
 2. duration: since when
-3. severity 1-5 (when you ask this, set "ask":"severity" — the screen shows 5 faces they can tap)
+3. severity 1-5. Whenever you ask how bad it is, you MUST set "ask":"severity" (the screen then shows 5 faces they can tap)
 4. associated: other symptoms (fever, vomiting, loose motions, cough, pain elsewhere, etc.) — ask once, open-ended
 5. medicines: anything they are already taking for it
 6. allergies: any medicine allergy
@@ -99,7 +99,7 @@ export function extractJson(raw: string): unknown {
 
 // If the model asks for a 1-to-5 rating but forgets to say so, still show the faces.
 export function looksLikeSeverityQuestion(say: string): boolean {
-  return /(^|\D)1\D{1,20}5(\D|$)|one to five|एक से पाँच|एक से पांच/i.test(say);
+  return /(^|\D)1\D{1,20}5(\D|$)|\bfive\b|पाँच|पांच|पाच|ஐந்து|அஞ்சு|ఐదు|ಐದು|അഞ്ച്|পাঁচ|પાંચ|ਪੰਜ|ପାଞ୍ଚ|face|चेहर|முக/i.test(say);
 }
 
 // A reply that isn't finished must ask something, or the patient is left hanging.
@@ -165,7 +165,8 @@ export function summaryMessages(lang: Language, history: Turn[]) {
       content: `You prepare a clinic intake note for a doctor in India. The conversation below was in ${lang.name}. Extract ONLY what the patient actually said. Do not guess, diagnose or suggest treatment. If something was not said or not asked, use null (never write "not asked", "unknown" or "not mentioned").
 Reply with ONLY this JSON object:
 {"complaint": string|null, "duration": string|null, "severity": 1-5|null, "associated": string[]|null, "medicines": string|null, "allergies": string|null, "pregnancy": string|null, "age": string|null, "notes": string|null, "patientQuote": string|null, "summaryLocal": string|null}
-Rules: every value is short clinical English (e.g. "3 days", "fever with headache", "paracetamol since yesterday", "none known"), EXCEPT patientQuote (the patient's most telling sentence, verbatim, original script) and summaryLocal (1-2 simple sentences in ${lang.name}, written in the native script of ${lang.name} even if the patient typed in Roman letters, addressed to the patient, saying what they told us; it will be read aloud). A severity answer like "4/5" means severity 4.`,
+Rules: every value is short clinical English (e.g. "3 days", "fever with headache", "paracetamol since yesterday", "none known"), EXCEPT patientQuote (the patient's most telling sentence, verbatim, original script) and summaryLocal (1-2 simple sentences in ${lang.name}, written in the native script of ${lang.name} even if the patient typed in Roman letters, addressed to the patient, saying what they told us; it will be read aloud). A severity answer like "4/5" means severity 4.
+NEGATIONS MATTER: "associated" lists ONLY symptoms the patient says they HAVE. If they deny something ("bukhar nahi hai", "no fever", "illa"), never put it in "associated"; write it in "notes" as "Denies fever". Read Hindi/Hinglish "nahi"/"नहीं", Tamil "இல்ல", Telugu "లేదు", Kannada "ಇಲ್ಲ", Bengali "না" etc. as no.`,
     },
     { role: "user" as const, content: transcript },
   ];
@@ -179,5 +180,18 @@ export function parseFields(raw: string): Fields {
     inner.severity = Number.isFinite(n) && n >= 1 && n <= 5 ? n : null;
   }
   if (typeof inner.associated === "string") inner.associated = [inner.associated];
-  return FieldsSchema.parse(inner);
+  return dropDenied(FieldsSchema.parse(inner));
+}
+
+// Safety net: a symptom the patient denied ("Denies fever") must never be
+// listed as present, even if the model slips.
+export function dropDenied(f: Fields): Fields {
+  const notes = f.notes ?? "";
+  const denied = [...notes.matchAll(/denies ([a-z ,/-]+?)(?:[.;]|$)/gi)]
+    .flatMap((m) => m[1].split(/,|\band\b|\bor\b/))
+    .map((w) => w.trim().toLowerCase())
+    .filter(Boolean);
+  if (!denied.length || !f.associated?.length) return f;
+  const associated = f.associated.filter((a) => !denied.some((d) => a.toLowerCase().includes(d)));
+  return { ...f, associated };
 }

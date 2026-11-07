@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { LANGUAGES, type Language } from "@/lib/languages";
+import { LANGUAGES, fromDetected, type Language } from "@/lib/languages";
 import { mergeFields, type Fields, type Reply, type Turn } from "@/lib/intake";
 import { DoctorCard } from "./DoctorCard";
 import { Recorder } from "./recorder";
@@ -23,6 +23,31 @@ function readClinic(): boolean {
 const noSubscribe = () => () => {};
 const IDLE_RESET_MS = { talk: 180_000, card: 120_000, red: 600_000 } as const;
 
+// "Speak in any language" in every script we support, shown under the mic.
+const SPEAK_WORDS = ["बोलिए", "Speak", "பேசுங்கள்", "మాట్లాడండి", "ಮಾತನಾಡಿ", "സംസാരിക്കൂ", "বলুন", "बोला", "બોલો", "ਬੋਲੋ", "କୁହନ୍ତୁ"];
+
+// A short two-note chime: "I'm listening now". Works without any words.
+function playChime() {
+  try {
+    const ctx = new AudioContext();
+    [660, 880].forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.frequency.value = f;
+      const t = ctx.currentTime + i * 0.13;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.13);
+    });
+    setTimeout(() => void ctx.close(), 600);
+  } catch {
+    // no audio: the visual ring still shows we are listening
+  }
+}
+
 export default function Intake() {
   const [phase, setPhase] = useState<Phase>("pick");
   const [lang, setLang] = useState<Language>(LANGUAGES[0]);
@@ -37,12 +62,17 @@ export default function Intake() {
   const [hiccup, setHiccup] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [micBlocked, setMicBlocked] = useState(false);
+  const [startMsg, setStartMsg] = useState<"" | "nohear" | "mic" | "error">("");
   const clinic = useSyncExternalStore(noSubscribe, readClinic, () => false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recorderRef = useRef<Recorder | null>(null);
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const nudgedOnce = useRef(false);
+  const levelRef = useRef<HTMLSpanElement | null>(null);
+  const showLevel = useCallback((v: number) => {
+    if (levelRef.current) levelRef.current.style.transform = `scale(${1 + v * 0.45})`;
+  }, []);
 
   const lastApp = [...history].reverse().find((t) => t.role === "app")?.text ?? "";
   const lastPatient = [...history].reverse().find((t) => t.role === "patient")?.text ?? "";
@@ -136,14 +166,14 @@ export default function Intake() {
 
   // Build the doctor card from the whole conversation with a focused pass.
   const openCard = useCallback(
-    async (hist: Turn[], base: Fields) => {
+    async (hist: Turn[], base: Fields, L: Language) => {
       setPhase("card");
       setPreparing(true);
       try {
         const res = await fetch("/api/summary", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ lang: lang.code, history: hist }),
+          body: JSON.stringify({ lang: L.code, history: hist }),
         });
         if (res.ok) {
           const { fields: f } = (await res.json()) as { fields: Fields };
@@ -153,16 +183,17 @@ export default function Intake() {
         setPreparing(false);
       }
     },
-    [lang],
+    [],
   );
 
   const send = useCallback(
-    async (patientText: string) => {
+    async (patientText: string, opts?: { lang: Language; base: Turn[] }) => {
       const text = patientText.trim();
       if (!text) return;
+      const L = opts?.lang ?? lang;
       audioRef.current?.pause();
       window.speechSynthesis?.cancel();
-      const next: Turn[] = [...history, { role: "patient", text }];
+      const next: Turn[] = [...(opts?.base ?? history), { role: "patient", text }];
       setHistory(next);
       setAsk(null);
       setStatus("thinking");
@@ -171,7 +202,7 @@ export default function Intake() {
         const res = await fetch("/api/turn", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ lang: lang.code, history: next }),
+          body: JSON.stringify({ lang: L.code, history: next }),
         });
         if (!res.ok) throw new Error("turn");
         const reply = (await res.json()) as Reply;
@@ -182,16 +213,16 @@ export default function Intake() {
           setRedFlags((r) => (r.includes(reply.redFlag!) ? r : [...r, reply.redFlag!]));
           setPhase("red");
           setStatus("idle");
-          void say(reply.say);
+          void say(reply.say, L);
           return;
         }
         setAsk(reply.ask ?? null);
         if (reply.done) {
-          void openCard([...next, { role: "app", text: reply.say }], merged);
-          void say(reply.say);
+          void openCard([...next, { role: "app", text: reply.say }], merged, L);
+          void say(reply.say, L);
           return;
         }
-        await say(reply.say);
+        await say(reply.say, L);
       } catch {
         setStatus("idle");
         setHiccup(true);
@@ -213,7 +244,7 @@ export default function Intake() {
     try {
       const rec = new Recorder();
       recorderRef.current = rec;
-      const blob = await rec.record();
+      const blob = await rec.record(showLevel);
       setStatus("thinking");
       const form = new FormData();
       form.append("audio", blob);
@@ -233,7 +264,53 @@ export default function Intake() {
       if ((err as DOMException)?.name === "NotAllowedError") setMicBlocked(true);
       else setHiccup(true);
     }
-  }, [status, lang, send]);
+  }, [status, lang, send, showLevel]);
+
+  // Speak-first start: one tap, talk in any language, we work out which.
+  const startByVoice = useCallback(async () => {
+    if (status === "listening") {
+      recorderRef.current?.stop();
+      return;
+    }
+    if (status !== "idle") return;
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+      audioRef.current.play().catch(() => {});
+    }
+    setStartMsg("");
+    playChime();
+    await new Promise((r) => setTimeout(r, 300));
+    setStatus("listening");
+    try {
+      const rec = new Recorder();
+      recorderRef.current = rec;
+      const blob = await rec.record(showLevel);
+      setStatus("thinking");
+      const form = new FormData();
+      form.append("audio", blob);
+      form.append("lang", "auto");
+      const res = await fetch("/api/listen", { method: "POST", body: form });
+      if (!res.ok) throw new Error("stt");
+      const { text, language } = (await res.json()) as { text: string; language: string | null };
+      const L = fromDetected(language);
+      if (!text || !L) {
+        setStatus("idle");
+        setStartMsg("nohear");
+        return;
+      }
+      const base: Turn[] = [{ role: "app", text: L.s.greet }];
+      setLang(L);
+      setFields({});
+      setRedFlags([]);
+      setAsk(null);
+      nudgedOnce.current = false;
+      setPhase("talk");
+      await send(text, { lang: L, base });
+    } catch (err) {
+      setStatus("idle");
+      setStartMsg((err as DOMException)?.name === "NotAllowedError" ? "mic" : "error");
+    }
+  }, [status, send, showLevel]);
 
   const restart = useCallback(() => {
     audioRef.current?.pause();
@@ -249,6 +326,7 @@ export default function Intake() {
     setDraft("");
     setHiccup(false);
     setMicBlocked(false);
+    setStartMsg("");
     setPreparing(false);
   }, []);
 
@@ -261,49 +339,82 @@ export default function Intake() {
 
   // ---------- screens ----------
   if (phase === "pick") {
+    const listening = status === "listening";
+    const thinking = status === "thinking";
     return (
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-8">
-        <header className="mb-6">
-          <p className="text-sm font-medium tracking-wide text-teal-800/70">
-            Bataiye · बताइए{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-6">
+        <p className="text-center text-sm font-medium tracking-wide text-teal-800/70">
+          Bataiye · बताइए{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
+        </p>
+        <h1 className="mt-3 text-center text-[1.9rem] font-semibold leading-tight text-stone-900">
+          डॉक्टर से पहले, अपनी बात बताइए
+        </h1>
+        <p className="mt-1 text-center text-base text-stone-600">Tell the doctor first, in your own language.</p>
+
+        <section className="mt-8 flex flex-col items-center" aria-live="polite">
+          <button
+            onClick={startByVoice}
+            disabled={thinking}
+            aria-label="Tap and speak in any language"
+            className={`relative flex h-44 w-44 items-center justify-center rounded-full text-white shadow-xl transition active:scale-95 disabled:opacity-70 ${
+              listening ? "bg-red-600" : "bg-teal-800"
+            }`}
+          >
+            <span
+              ref={levelRef}
+              aria-hidden
+              className={`absolute inset-0 rounded-full transition-transform duration-75 ${listening ? "bg-red-600/25" : "bg-teal-800/15"}`}
+            />
+            {!listening && !thinking && (
+              <span className="absolute inset-0 animate-ping rounded-full bg-teal-700 opacity-15" aria-hidden />
+            )}
+            <span className="relative">{thinking ? <Dots /> : listening ? <StopIcon /> : <MicIcon size={64} />}</span>
+          </button>
+
+          <p className="mt-5 text-2xl font-semibold text-stone-900">
+            {listening ? "सुन रहे हैं… बोलते रहिए" : thinking ? "एक पल…" : "दबाइए और बोलिए"}
           </p>
-          <h1 className="mt-1 text-[1.7rem] font-semibold leading-tight text-stone-900">
-            Doctor se pehle, apni baat bataiye.
-          </h1>
-          <p className="mt-2 text-base text-stone-600">
-            Tell us what&apos;s wrong in your own language. Your doctor will read it before you go in.
+          <p className="mt-1 text-base text-stone-600">
+            {listening ? "Listening. Speak in your language." : thinking ? "Understanding…" : "Tap and speak in any language"}
           </p>
-          <ol className="mt-5 grid grid-cols-3 gap-2 text-center text-sm text-stone-600" aria-label="How it works">
-            {[
-              ["1", "भाषा चुनें", "Pick language"],
-              ["2", "बोलकर बताइए", "Speak"],
-              ["3", "डॉक्टर को दिखाइए", "Show doctor"],
-            ].map(([n, hi, en]) => (
-              <li key={n} className="rounded-xl bg-white/70 px-2 py-2.5">
-                <span className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white">
-                  {n}
-                </span>
-                <span className="block font-medium text-stone-800">{hi}</span>
-                <span className="block text-xs">{en}</span>
+          <p className="mt-4 max-w-sm text-center text-lg leading-relaxed text-teal-900/80" aria-hidden>
+            {SPEAK_WORDS.join(" · ")}
+          </p>
+
+          {startMsg && (
+            <p className="mt-5 w-full rounded-xl bg-amber-50 px-4 py-3 text-center text-base text-amber-900" role="alert">
+              {startMsg === "nohear" && "आवाज़ साफ़ नहीं आई। फिर से दबाइए और बोलिए। · We didn't catch that. Tap and try again, or pick your language below."}
+              {startMsg === "mic" && "🎤 Microphone is blocked. Allow it in your browser settings, or pick your language below and type."}
+              {startMsg === "error" && "Network is slow. Please try again, or pick your language below."}
+            </p>
+          )}
+        </section>
+
+        <details className="group mt-8" open={startMsg !== ""}>
+          <summary className="flex cursor-pointer list-none items-center justify-center gap-2 py-2 text-base font-medium text-teal-800">
+            या अपनी भाषा चुनें · Or choose your language
+            <span className="transition group-open:rotate-180" aria-hidden>
+              ▾
+            </span>
+          </summary>
+          <ul className="mt-3 grid grid-cols-2 gap-3" aria-label="Choose your language">
+            {LANGUAGES.map((l) => (
+              <li key={l.code}>
+                <button
+                  onClick={() => start(l)}
+                  className="flex h-full w-full flex-col items-start rounded-2xl border border-stone-200 bg-white px-4 py-3 text-left transition active:scale-[0.98] active:bg-teal-50"
+                >
+                  <span className="text-xl font-semibold text-stone-900">{l.native}</span>
+                  <span className="mt-0.5 text-sm leading-snug text-stone-600">{l.s.tile}</span>
+                </button>
               </li>
             ))}
-          </ol>
-        </header>
-        <ul className="grid grid-cols-2 gap-3" aria-label="Choose your language">
-          {LANGUAGES.map((l) => (
-            <li key={l.code}>
-              <button
-                onClick={() => start(l)}
-                className="flex h-full w-full flex-col items-start rounded-2xl border border-stone-200 bg-white px-4 py-4 text-left shadow-[0_1px_0_rgba(0,0,0,0.04)] transition active:scale-[0.98] active:bg-teal-50"
-              >
-                <span className="text-2xl font-semibold text-stone-900">{l.native}</span>
-                <span className="mt-1 text-[0.95rem] leading-snug text-stone-600">{l.s.tile}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-center text-sm text-stone-500">
-          Nothing is saved. This helps your doctor; it is not a diagnosis.
+          </ul>
+        </details>
+
+        <p className="mt-8 text-center text-sm leading-relaxed text-stone-500">
+          Bataiye keeps nothing: no login, no records. Your voice is sent to Sarvam AI only to understand it. This
+          helps your doctor; it is not a diagnosis.
         </p>
         {!clinic && (
           <a href="/about" className="mt-2 self-center py-2 text-sm text-teal-800 underline">
@@ -340,7 +451,7 @@ export default function Intake() {
               {lang.s.again}
             </button>
             <button
-              onClick={() => openCard(history, fields)}
+              onClick={() => openCard(history, fields, lang)}
               className="rounded-full border border-white/50 px-6 py-3 text-base text-white"
             >
               Staff: open the doctor card
@@ -377,7 +488,7 @@ export default function Intake() {
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-8 pt-5">
       <div className="flex items-center justify-between">
         <button onClick={restart} className="rounded-full px-3 py-2 text-sm text-stone-600 active:bg-stone-100">
-          ← {lang.native}
+          ← {lang.native} · <span className="underline">change</span>
         </button>
         <Progress turns={history.filter((t) => t.role === "patient").length} />
       </div>
@@ -462,7 +573,12 @@ export default function Intake() {
               status === "listening" ? "bg-red-600" : "bg-teal-800"
             }`}
           >
-            {(status === "listening" || nudge) && (
+            <span
+              ref={levelRef}
+              aria-hidden
+              className="absolute inset-0 rounded-full bg-current opacity-20 transition-transform duration-75"
+            />
+            {nudge && status !== "listening" && (
               <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-20" aria-hidden />
             )}
             {status === "thinking" ? <Dots /> : status === "listening" ? <StopIcon /> : <MicIcon />}
@@ -488,9 +604,9 @@ function Progress({ turns }: { turns: number }) {
   );
 }
 
-function MicIcon() {
+function MicIcon({ size = 44 }: { size?: number }) {
   return (
-    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
       <rect x="9" y="3" width="6" height="11" rx="3" />
       <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </svg>

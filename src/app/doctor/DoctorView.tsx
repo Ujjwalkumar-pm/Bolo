@@ -57,8 +57,8 @@ export default function DoctorView() {
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-5 pb-10 pt-6">
       <p className="text-sm font-medium tracking-wide text-teal-800/70">Bataiye · patient intake</p>
       <p className="mb-4 mt-1 text-base text-stone-600">
-        Recorded {mins < 1 ? "just now" : `${mins} min ago`}. Opened from the patient&apos;s phone; nothing was stored
-        on a server.
+        Recorded {mins < 1 ? "just now" : `${mins} min ago`}. Opened from the patient&apos;s phone; Bataiye keeps no
+        copy.
       </p>
 
       <CardBody fields={card.fields} redFlags={card.redFlags} langName={lang.name} langCode={lang.code} time={time} />

@@ -256,3 +256,14 @@ export const LANGUAGES: Language[] = [
 export function getLanguage(code: string): Language {
   return LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
 }
+
+// Sarvam returns codes like "ta-IN" when it detects the spoken language.
+export function fromDetected(code: string | null | undefined): Language | null {
+  if (!code) return null;
+  const c = code.toLowerCase();
+  return (
+    LANGUAGES.find((l) => l.sarvam.toLowerCase() === c) ??
+    LANGUAGES.find((l) => c.startsWith(l.code + "-") || c === l.code) ??
+    (c.startsWith("or") ? LANGUAGES.find((l) => l.code === "od") ?? null : null)
+  );
+}

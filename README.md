@@ -9,11 +9,11 @@ Live: https://bataiye.vercel.app
 Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare track.
 
 ## What it does
-- 11 languages: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia. Code-mixed speech is fine.
+- Tap once and speak. Bataiye detects the language: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi or Odia. Code-mixed speech is fine.
 - Recording stops by itself when the patient goes quiet, so nobody has to hold a button. Patients can also type instead.
 - Danger signs (chest pain, trouble breathing, fainting, stroke signs, heavy bleeding, self-harm, poisoning) stop the questions at once. A red screen tells the patient to inform staff now. A local keyword check runs before the model, in every language.
 - Pain is rated on a 1 to 5 face scale for patients who don't read.
-- Nothing is stored. There is no login and no database. The card lives on the patient's phone, and they can share or print it.
+- Bataiye keeps no records. There is no login and no database. Speech is sent to Sarvam AI only to be understood; the card lives on the patient's phone, and they can share it or show the doctor a QR code.
 - It never diagnoses and never suggests medicine.
 
 ## Stack

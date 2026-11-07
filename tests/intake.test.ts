@@ -84,3 +84,32 @@ describe("cardRows", () => {
     expect(rows.map((r) => r[0])).toEqual(["Main complaint", "Allergies"]);
   });
 });
+
+import { fromDetected } from "@/lib/languages";
+describe("fromDetected", () => {
+  it("maps Sarvam's detected codes to our languages", () => {
+    expect(fromDetected("ta-IN")?.code).toBe("ta");
+    expect(fromDetected("hi-IN")?.code).toBe("hi");
+    expect(fromDetected("od-IN")?.code).toBe("od");
+    expect(fromDetected("or-IN")?.code).toBe("od");
+    expect(fromDetected("fr-FR")).toBeNull();
+    expect(fromDetected(null)).toBeNull();
+  });
+});
+
+describe("severity detection in Indian languages", () => {
+  it("shows faces when the question mentions five or faces", () => {
+    expect(parseReply('{"say":"வலி எவ்வளவு கடுமையா இருக்கு? இந்த அஞ்சு முகத்துல எது?","fields":{}}').ask).toBe("severity");
+    expect(parseReply('{"say":"দর্দ কতটা? পাঁচের মধ্যে বলুন।","fields":{}}').ask).toBe("severity");
+    expect(parseReply('{"say":"कब से है?","fields":{}}').ask).toBeFalsy();
+  });
+});
+
+import { dropDenied } from "@/lib/intake";
+describe("dropDenied", () => {
+  it("removes symptoms the patient denied", () => {
+    expect(dropDenied({ associated: ["fever", "vomiting"], notes: "Denies fever." }).associated).toEqual(["vomiting"]);
+    expect(dropDenied({ associated: ["cough", "fever"], notes: "Denies fever and cough" }).associated).toEqual([]);
+    expect(dropDenied({ associated: ["vomiting"], notes: "Pain worse at night" }).associated).toEqual(["vomiting"]);
+  });
+});

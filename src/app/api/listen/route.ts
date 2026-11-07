@@ -9,11 +9,12 @@ export async function POST(req: Request) {
   if (!(audio instanceof Blob) || audio.size === 0 || audio.size > MAX_BYTES) {
     return Response.json({ error: "bad audio" }, { status: 400 });
   }
-  const lang = getLanguage(String(form?.get("lang") ?? "hi"));
+  const requested = String(form?.get("lang") ?? "hi");
+  const languageCode = requested === "auto" ? "unknown" : getLanguage(requested).sarvam;
   try {
     const type = audio.type || "";
     const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : type.includes("wav") ? "wav" : "webm";
-    const result = await transcribe(audio, lang.sarvam, `speech.${ext}`);
+    const result = await transcribe(audio, languageCode, `speech.${ext}`);
     return Response.json(result);
   } catch (err) {
     console.error("listen", (err as Error).message);

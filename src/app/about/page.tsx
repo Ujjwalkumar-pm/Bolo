@@ -21,7 +21,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
     h: "What Bataiye does",
     body: (
       <ol className="list-decimal space-y-1.5 pl-5">
-        <li>The patient scans a QR code on the clinic wall and taps their language. There are 11.</li>
+        <li>The patient scans a QR code on the clinic wall, taps one big button and just speaks. Bataiye works out which of 11 languages it is.</li>
         <li>A calm voice asks what is wrong. They just talk, Hinglish included.</li>
         <li>It asks five or six short follow-ups, one at a time: since when, how bad, other symptoms, medicines, allergies.</li>
         <li>The phone shows a short English card for the doctor, and reads a summary back to the patient so they can check it.</li>
@@ -50,8 +50,9 @@ const sections: { h: string; body: React.ReactNode }[] = [
         <li>A keyword check in all 11 languages runs before any AI model sees what was said. The model watches for the same signs as a second check.</li>
         <li>It never diagnoses and never suggests medicine.</li>
         <li>
-          Nothing is stored. No login, no database. The doctor&apos;s QR code carries the card inside the link itself,
-          in the part browsers never send to a server.
+          Bataiye keeps no records: no login, no database. Speech is sent to Sarvam AI, an Indian AI company, only to
+          turn it into text and reply. The doctor&apos;s QR code carries the card inside the link itself, in the part
+          browsers never send to a server.
         </li>
       </ul>
     ),

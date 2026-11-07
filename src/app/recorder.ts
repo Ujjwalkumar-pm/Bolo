@@ -12,7 +12,7 @@ export class Recorder {
     this.stopFn?.();
   }
 
-  async record(): Promise<Blob> {
+  async record(onLevel?: (level: number) => void): Promise<Blob> {
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true },
     });
@@ -37,6 +37,7 @@ export class Recorder {
 
       const finish = () => {
         cancelAnimationFrame(raf);
+        onLevel?.(0);
         if (rec.state !== "inactive") rec.stop();
       };
       this.stopFn = finish;
@@ -52,6 +53,7 @@ export class Recorder {
         let sum = 0;
         for (const v of buf) sum += v * v;
         const rms = Math.sqrt(sum / buf.length);
+        onLevel?.(Math.min(1, rms * 12));
         const now = performance.now();
         if (rms > 0.02) {
           heard = true;

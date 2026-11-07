@@ -18,8 +18,8 @@ Nothing in this story is unusual. Studies put the average primary care consultat
 
 There is a QR code on the clinic wall. The patient scans it while waiting.
 
-1. **They pick their language.** Big tiles, each written in its own script: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia.
-2. **A calm voice asks what's wrong.** In Hindi it says "Namaste. Main aapki baat sunne ke liye hoon. Aaram se bataiye, kya takleef hai?" The patient taps one round button and speaks. Recording stops by itself when they go quiet, so nobody has to hold a button.
+1. **They tap once and speak.** There is no menu to read. Bataiye works out the language from what they say: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi or Odia. Language tiles are there as a fallback.
+2. **A calm voice answers in their language.** It replies the way a nurse would, for example in Hindi "Achha, do din se pet mein dard hai. Dard kitna hai?" Recording stops by itself when the patient goes quiet, so nobody has to hold a button.
 3. **It asks a few short follow-ups, one at a time.** Since when, how bad (1 to 5, with faces to tap), any other symptoms, medicines already taken, allergies, and pregnancy only when it's relevant. It stops as soon as it has enough, usually after five or six questions.
 4. **The phone shows a card for the doctor.** Complaint, duration, severity, other symptoms, medicines, allergies, and one line in the patient's own words. Under it is a short summary in the patient's language, read out to them, so they can check it is right.
 
@@ -40,7 +40,7 @@ This was the part I spent the most time on.
 - **Danger signs stop everything.** If the patient mentions chest pain, trouble breathing, fainting, fits, stroke signs, heavy bleeding, poisoning, snake bite or thoughts of self-harm, the app stops asking questions. The screen turns red and tells them, in their language, to go to the staff now and not wait in the queue.
 - **There are two checks.** A keyword check runs first on what the patient said, in all 11 languages, before any AI model sees it. It takes milliseconds and cannot be skipped. The AI model is asked to watch for the same signs as a second net.
 - **No diagnosis, no medicine advice.** The model is told never to name a likely disease or suggest a tablet. Every screen says "This helps your doctor. It is not a diagnosis."
-- **Nothing is stored.** There is no login and no database. The card lives on the patient's phone and disappears when they close it.
+- **Bataiye keeps no records.** There is no login and no database. Speech goes to Sarvam AI only to be understood, and the card lives on the patient's phone until they close it.
 
 ## What works today
 
@@ -68,4 +68,4 @@ The prototype is live and I have tested it end to end on my own phone.
 
 ## In short
 
-Bataiye gives the patient time to explain, in the language they think in, while they are already waiting. The doctor gets a clear note before the patient sits down. It is free to use, needs no login and stores nothing, and it is live today at **bataiye.vercel.app**.
+Bataiye gives the patient time to explain, in the language they think in, while they are already waiting. The doctor gets a clear note before the patient sits down. It is free to use, needs no login and keeps no records, and it is live today at **bataiye.vercel.app**.

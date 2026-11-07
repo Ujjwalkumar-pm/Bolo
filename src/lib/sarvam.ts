@@ -17,7 +17,10 @@ async function fail(res: Response, what: string): Promise<never> {
 
 export async function transcribe(audio: Blob, languageCode: string, filename = "speech.webm") {
   const form = new FormData();
-  form.append("file", audio, filename);
+  // Browsers label recordings like "audio/webm;codecs=opus". Sarvam rejects the
+  // ";codecs=..." part, so send the plain type.
+  const plainType = (audio.type || "audio/webm").split(";")[0].trim();
+  form.append("file", new Blob([audio], { type: plainType }), filename);
   form.append("model", "saarika:v2.5");
   // "unknown" lets Sarvam detect the language; patients often code-mix.
   form.append("language_code", languageCode || "unknown");

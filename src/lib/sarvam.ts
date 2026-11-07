@@ -38,7 +38,7 @@ export async function chat(messages: ChatMessage[]): Promise<string> {
   const res = await fetch(`${BASE}/v1/chat/completions`, {
     method: "POST",
     headers: { "api-subscription-key": key(), "content-type": "application/json" },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(8000), // replies normally take under 2 s; retry fast if stuck
     body: JSON.stringify({
       model: "sarvam-105b",
       reasoning_effort: null, // thinking off: fast replies for a live conversation

@@ -5,6 +5,7 @@ import "./globals.css";
 const noto = Noto_Sans({ subsets: ["latin", "devanagari"], variable: "--font-noto" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bataiye.vercel.app"),
   title: "Bataiye — tell the doctor in your own language",
   description:
     "Voice symptom intake for Indian clinics. Patients speak in their own language while they wait; the doctor gets a clear summary.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { LANGUAGES, type Language } from "@/lib/languages";
 import { mergeFields, type Fields, type Reply, type Turn } from "@/lib/intake";
 import { DoctorCard } from "./DoctorCard";
@@ -10,6 +10,18 @@ type Phase = "pick" | "talk" | "card" | "red";
 type Status = "idle" | "speaking" | "listening" | "thinking";
 
 const FACES = ["🙂", "😐", "😕", "😣", "😫"];
+
+// Clinic tablet mode: one shared device at the registration desk.
+// Turn on with ?clinic=1 (remembered on the device), off with ?clinic=0.
+const CLINIC_KEY = "bataiye-clinic";
+function readClinic(): boolean {
+  const q = new URLSearchParams(window.location.search).get("clinic");
+  if (q === "1") return true;
+  if (q === "0") return false;
+  return window.localStorage.getItem(CLINIC_KEY) === "1";
+}
+const noSubscribe = () => () => {};
+const IDLE_RESET_MS = { talk: 180_000, card: 120_000, red: 600_000 } as const;
 
 export default function Intake() {
   const [phase, setPhase] = useState<Phase>("pick");
@@ -24,6 +36,8 @@ export default function Intake() {
   const [nudge, setNudge] = useState(false);
   const [hiccup, setHiccup] = useState(false);
   const [preparing, setPreparing] = useState(false);
+  const [micBlocked, setMicBlocked] = useState(false);
+  const clinic = useSyncExternalStore(noSubscribe, readClinic, () => false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recorderRef = useRef<Recorder | null>(null);
@@ -32,6 +46,12 @@ export default function Intake() {
 
   const lastApp = [...history].reverse().find((t) => t.role === "app")?.text ?? "";
   const lastPatient = [...history].reverse().find((t) => t.role === "patient")?.text ?? "";
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("clinic");
+    if (q === "1") window.localStorage.setItem(CLINIC_KEY, "1");
+    if (q === "0") window.localStorage.removeItem(CLINIC_KEY);
+  }, []);
 
   // ---------- voice out ----------
   const say = useCallback(
@@ -49,9 +69,16 @@ export default function Intake() {
         audioRef.current = el;
         el.src = `data:audio/wav;base64,${audio}`;
         await new Promise<void>((resolve) => {
-          el.onended = () => resolve();
-          el.onerror = () => resolve();
-          el.play().catch(() => resolve());
+          // Never let a stuck audio element lock the screen.
+          const guard = setTimeout(resolve, 30000);
+          const done = () => {
+            clearTimeout(guard);
+            resolve();
+          };
+          el.onended = done;
+          el.onerror = done;
+          el.onpause = done; // patient started answering
+          el.play().catch(done);
         });
       } catch {
         // Fallback: the phone's own voice, so the patient is never left in silence.
@@ -65,7 +92,8 @@ export default function Intake() {
           window.speechSynthesis.speak(u);
         });
       }
-      setStatus("idle");
+      // Only clear "speaking": if the patient already answered, keep "thinking".
+      setStatus((st) => (st === "speaking" ? "idle" : st));
     },
     [lang],
   );
@@ -132,6 +160,8 @@ export default function Intake() {
     async (patientText: string) => {
       const text = patientText.trim();
       if (!text) return;
+      audioRef.current?.pause();
+      window.speechSynthesis?.cancel();
       const next: Turn[] = [...history, { role: "patient", text }];
       setHistory(next);
       setAsk(null);
@@ -175,8 +205,10 @@ export default function Intake() {
       recorderRef.current?.stop();
       return;
     }
-    if (status !== "idle") return;
+    if (status === "thinking") return;
+    // Patients may answer before the voice finishes: stop it and listen.
     audioRef.current?.pause();
+    window.speechSynthesis?.cancel();
     setStatus("listening");
     try {
       const rec = new Recorder();
@@ -195,37 +227,67 @@ export default function Intake() {
         return;
       }
       await send(text);
-    } catch {
+    } catch (err) {
       setStatus("idle");
       setTyping(true); // no mic or no network: let them type
-      setHiccup(true);
+      if ((err as DOMException)?.name === "NotAllowedError") setMicBlocked(true);
+      else setHiccup(true);
     }
   }, [status, lang, send]);
 
-  const restart = () => {
+  const restart = useCallback(() => {
     audioRef.current?.pause();
+    recorderRef.current?.stop();
     window.speechSynthesis?.cancel();
     setPhase("pick");
     setHistory([]);
     setFields({});
     setRedFlags([]);
     setStatus("idle");
+    setAsk(null);
     setTyping(false);
     setDraft("");
-  };
+    setHiccup(false);
+    setMicBlocked(false);
+    setPreparing(false);
+  }, []);
+
+  // On a shared clinic tablet, clear the screen if the last patient walked away.
+  useEffect(() => {
+    if (!clinic || phase === "pick") return;
+    const t = setTimeout(restart, IDLE_RESET_MS[phase]);
+    return () => clearTimeout(t);
+  }, [clinic, phase, history.length, status, restart]);
 
   // ---------- screens ----------
   if (phase === "pick") {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-8">
         <header className="mb-6">
-          <p className="text-sm font-medium tracking-wide text-teal-800/70">Bataiye · बताइए</p>
+          <p className="text-sm font-medium tracking-wide text-teal-800/70">
+            Bataiye · बताइए{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
+          </p>
           <h1 className="mt-1 text-[1.7rem] font-semibold leading-tight text-stone-900">
             Doctor se pehle, apni baat bataiye.
           </h1>
           <p className="mt-2 text-base text-stone-600">
             Tell us what&apos;s wrong in your own language. Your doctor will read it before you go in.
           </p>
+          <ol className="mt-5 grid grid-cols-3 gap-2 text-center text-sm text-stone-600" aria-label="How it works">
+            {[
+              ["1", "भाषा चुनें", "Pick language"],
+              ["2", "बोलकर बताइए", "Speak"],
+              ["3", "डॉक्टर को दिखाइए", "Show doctor"],
+            ].map(([n, hi, en]) => (
+              <li key={n} className="rounded-xl bg-white/70 px-2 py-2.5">
+                <span className="mx-auto mb-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white">
+                  {n}
+                </span>
+                <span className="block font-medium text-stone-800">{hi}</span>
+                <span className="block text-xs">{en}</span>
+              </li>
+            ))}
+          </ol>
         </header>
         <ul className="grid grid-cols-2 gap-3" aria-label="Choose your language">
           {LANGUAGES.map((l) => (
@@ -243,6 +305,11 @@ export default function Intake() {
         <p className="mt-8 text-center text-sm text-stone-500">
           Nothing is saved. This helps your doctor; it is not a diagnosis.
         </p>
+        {!clinic && (
+          <a href="/about" className="mt-2 self-center py-2 text-sm text-teal-800 underline">
+            About Bataiye
+          </a>
+        )}
       </main>
     );
   }
@@ -294,6 +361,7 @@ export default function Intake() {
         fields={fields}
         redFlags={redFlags}
         preparing={preparing}
+        clinic={clinic}
         onRestart={restart}
         onHear={() => fields.summaryLocal && say(fields.summaryLocal)}
       />
@@ -346,6 +414,12 @@ export default function Intake() {
           </div>
         )}
 
+        {micBlocked && (
+          <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-base text-amber-900">
+            🎤 Microphone is blocked. Allow it in your browser settings, or type below. · {lang.s.type}
+          </p>
+        )}
+
         {hiccup && status === "idle" && (
           <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-base text-amber-900">
             {lang.code === "en" ? "Sorry, I didn't catch that. Please try once more." : lang.s.nudge}
@@ -372,7 +446,7 @@ export default function Intake() {
             aria-label={lang.s.type}
           />
           <button
-            disabled={busy || !draft.trim()}
+            disabled={status === "thinking" || !draft.trim()}
             className="rounded-full bg-teal-800 px-6 text-lg font-semibold text-white disabled:opacity-40"
           >
             {lang.s.send}
@@ -382,7 +456,7 @@ export default function Intake() {
         <div className="mt-4 flex flex-col items-center">
           <button
             onClick={toggleMic}
-            disabled={busy}
+            disabled={status === "thinking"}
             aria-label={micLabel}
             className={`relative flex h-28 w-28 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 disabled:opacity-60 ${
               status === "listening" ? "bg-red-600" : "bg-teal-800"

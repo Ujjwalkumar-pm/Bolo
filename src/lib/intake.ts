@@ -165,7 +165,7 @@ export function summaryMessages(lang: Language, history: Turn[]) {
       content: `You prepare a clinic intake note for a doctor in India. The conversation below was in ${lang.name}. Extract ONLY what the patient actually said. Do not guess, diagnose or suggest treatment. If something was not said, use null.
 Reply with ONLY this JSON object:
 {"complaint": string|null, "duration": string|null, "severity": 1-5|null, "associated": string[]|null, "medicines": string|null, "allergies": string|null, "pregnancy": string|null, "age": string|null, "notes": string|null, "patientQuote": string|null, "summaryLocal": string|null}
-Rules: every value is short clinical English (e.g. "3 days", "fever with headache", "paracetamol since yesterday", "none known"), EXCEPT patientQuote (the patient's most telling sentence, verbatim, original script) and summaryLocal (1-2 simple sentences in ${lang.name}, addressed to the patient, saying what they told us). A severity answer like "4/5" means severity 4.`,
+Rules: every value is short clinical English (e.g. "3 days", "fever with headache", "paracetamol since yesterday", "none known"), EXCEPT patientQuote (the patient's most telling sentence, verbatim, original script) and summaryLocal (1-2 simple sentences in ${lang.name}, written in the native script of ${lang.name} even if the patient typed in Roman letters, addressed to the patient, saying what they told us; it will be read aloud). A severity answer like "4/5" means severity 4.`,
     },
     { role: "user" as const, content: transcript },
   ];

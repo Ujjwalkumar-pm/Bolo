@@ -16,7 +16,12 @@ export function cardRows(fields: Fields): [string, string][] {
     ["Age", fields.age],
     ["Notes", fields.notes],
   ];
-  return rows.filter((r): r is [string, string] => Boolean(r[1]) && !NOT_SAID.test(String(r[1]).trim()));
+  return rows.filter(
+    (r): r is [string, string] =>
+      Boolean(r[1]) &&
+      !NOT_SAID.test(String(r[1]).trim()) &&
+      !(r[0] === "Notes" && /^(none|no notes?|nil)\.?$/i.test(String(r[1]).trim())),
+  );
 }
 
 export function cardText(fields: Fields, redFlags: string[], langName: string, time: string): string {

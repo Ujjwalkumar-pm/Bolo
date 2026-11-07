@@ -4,6 +4,8 @@
 
 Bataiye is a voice-first symptom intake for Indian clinics. A patient waiting in the queue scans a QR code, picks one of 11 Indian languages, and talks. A warm voice asks a few short questions, one at a time. When they are done, the phone shows a clear English card for the doctor and a short summary in the patient's language, so they can check it.
 
+Live: https://bataiye.vercel.app
+
 Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare track.
 
 ## What it does

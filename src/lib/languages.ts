@@ -1,0 +1,258 @@
+// Every patient-facing line, per language. Written the way people speak,
+// not the way forms are written.
+
+export type LangCode =
+  | "hi" | "en" | "ta" | "te" | "kn" | "ml" | "bn" | "mr" | "gu" | "pa" | "od";
+
+export type Strings = {
+  tile: string; // spoken + shown on the language tile
+  greet: string; // first thing the app says
+  tap: string;
+  listening: string;
+  thinking: string;
+  again: string; // hear the last question again
+  type: string;
+  send: string;
+  notDx: string;
+  showDoctor: string;
+  redTitle: string;
+  redBody: string;
+  nudge: string;
+  restart: string;
+  done: string;
+};
+
+export type Language = {
+  code: LangCode;
+  sarvam: string; // BCP-47 code Sarvam expects
+  name: string; // English name, for the doctor card
+  native: string;
+  s: Strings;
+};
+
+export const LANGUAGES: Language[] = [
+  {
+    code: "hi", sarvam: "hi-IN", name: "Hindi", native: "हिंदी",
+    s: {
+      tile: "हिंदी में बात करें",
+      greet: "नमस्ते। मैं आपकी बात सुनने के लिए हूँ। आराम से बताइए, क्या तकलीफ़ है?",
+      tap: "बटन दबाइए और बोलिए",
+      listening: "सुन रही हूँ…",
+      thinking: "एक पल…",
+      again: "फिर से सुनाइए",
+      type: "लिखकर बताइए",
+      send: "भेजें",
+      notDx: "यह डॉक्टर की मदद के लिए है, यह इलाज या जाँच नहीं है।",
+      showDoctor: "यह स्क्रीन डॉक्टर को दिखाइए",
+      redTitle: "अभी स्टाफ़ को बताइए",
+      redBody: "आपकी बात ज़रूरी है। कृपया अभी पास के स्टाफ़ या डॉक्टर को बताइए। लाइन में इंतज़ार मत कीजिए।",
+      nudge: "जब तैयार हों, नीचे गोल बटन दबाइए।",
+      restart: "नए मरीज़ के लिए शुरू करें",
+      done: "हो गया",
+    },
+  },
+  {
+    code: "en", sarvam: "en-IN", name: "English", native: "English",
+    s: {
+      tile: "Talk in English",
+      greet: "Hello. I'm here to listen. Take your time — what's troubling you today?",
+      tap: "Tap and speak",
+      listening: "Listening…",
+      thinking: "One moment…",
+      again: "Hear that again",
+      type: "Type instead",
+      send: "Send",
+      notDx: "This helps your doctor. It is not a diagnosis.",
+      showDoctor: "Show this screen to the doctor",
+      redTitle: "Tell the staff right now",
+      redBody: "What you said is important. Please tell the nearest staff member or doctor now. Don't wait in the queue.",
+      nudge: "Whenever you're ready, tap the round button.",
+      restart: "Start for the next patient",
+      done: "Done",
+    },
+  },
+  {
+    code: "ta", sarvam: "ta-IN", name: "Tamil", native: "தமிழ்",
+    s: {
+      tile: "தமிழில் பேசுங்கள்",
+      greet: "வணக்கம். உங்கள் பேச்சைக் கேட்க நான் இருக்கிறேன். நிதானமாகச் சொல்லுங்கள், என்ன பிரச்சனை?",
+      tap: "பட்டனை அழுத்திப் பேசுங்கள்",
+      listening: "கேட்கிறேன்…",
+      thinking: "ஒரு நிமிடம்…",
+      again: "மீண்டும் கேட்க",
+      type: "டைப் செய்யுங்கள்",
+      send: "அனுப்பு",
+      notDx: "இது உங்கள் மருத்துவருக்கு உதவும். இது நோயறிதல் அல்ல.",
+      showDoctor: "இந்தத் திரையை மருத்துவரிடம் காட்டுங்கள்",
+      redTitle: "உடனே ஊழியரிடம் சொல்லுங்கள்",
+      redBody: "நீங்கள் சொன்னது முக்கியம். அருகிலுள்ள ஊழியர் அல்லது மருத்துவரிடம் இப்போதே சொல்லுங்கள். வரிசையில் காத்திருக்க வேண்டாம்.",
+      nudge: "தயாரானதும், கீழே உள்ள வட்டப் பட்டனை அழுத்துங்கள்.",
+      restart: "அடுத்த நோயாளிக்குத் தொடங்கு",
+      done: "முடிந்தது",
+    },
+  },
+  {
+    code: "te", sarvam: "te-IN", name: "Telugu", native: "తెలుగు",
+    s: {
+      tile: "తెలుగులో మాట్లాడండి",
+      greet: "నమస్కారం. మీ మాట వినడానికి నేను ఉన్నాను. నెమ్మదిగా చెప్పండి, ఏం ఇబ్బంది?",
+      tap: "బటన్ నొక్కి మాట్లాడండి",
+      listening: "వింటున్నాను…",
+      thinking: "ఒక్క క్షణం…",
+      again: "మళ్ళీ వినండి",
+      type: "టైప్ చేయండి",
+      send: "పంపు",
+      notDx: "ఇది మీ డాక్టర్‌కు సహాయం కోసం. ఇది రోగ నిర్ధారణ కాదు.",
+      showDoctor: "ఈ స్క్రీన్‌ను డాక్టర్‌కు చూపించండి",
+      redTitle: "వెంటనే సిబ్బందికి చెప్పండి",
+      redBody: "మీరు చెప్పింది ముఖ్యం. దగ్గర్లోని సిబ్బందికి లేదా డాక్టర్‌కు ఇప్పుడే చెప్పండి. లైన్‌లో వేచి ఉండకండి.",
+      nudge: "సిద్ధమైనప్పుడు, కింద ఉన్న గుండ్రటి బటన్ నొక్కండి.",
+      restart: "తదుపరి రోగికి ప్రారంభించండి",
+      done: "అయిపోయింది",
+    },
+  },
+  {
+    code: "kn", sarvam: "kn-IN", name: "Kannada", native: "ಕನ್ನಡ",
+    s: {
+      tile: "ಕನ್ನಡದಲ್ಲಿ ಮಾತನಾಡಿ",
+      greet: "ನಮಸ್ಕಾರ. ನಿಮ್ಮ ಮಾತು ಕೇಳಲು ನಾನಿದ್ದೇನೆ. ನಿಧಾನವಾಗಿ ಹೇಳಿ, ಏನು ತೊಂದರೆ?",
+      tap: "ಬಟನ್ ಒತ್ತಿ ಮಾತನಾಡಿ",
+      listening: "ಕೇಳುತ್ತಿದ್ದೇನೆ…",
+      thinking: "ಒಂದು ಕ್ಷಣ…",
+      again: "ಮತ್ತೆ ಕೇಳಿ",
+      type: "ಟೈಪ್ ಮಾಡಿ",
+      send: "ಕಳುಹಿಸಿ",
+      notDx: "ಇದು ನಿಮ್ಮ ವೈದ್ಯರಿಗೆ ಸಹಾಯಕ್ಕಾಗಿ. ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ.",
+      showDoctor: "ಈ ಪರದೆಯನ್ನು ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ",
+      redTitle: "ಈಗಲೇ ಸಿಬ್ಬಂದಿಗೆ ತಿಳಿಸಿ",
+      redBody: "ನೀವು ಹೇಳಿದ್ದು ಮುಖ್ಯ. ಹತ್ತಿರದ ಸಿಬ್ಬಂದಿ ಅಥವಾ ವೈದ್ಯರಿಗೆ ಈಗಲೇ ತಿಳಿಸಿ. ಸಾಲಿನಲ್ಲಿ ಕಾಯಬೇಡಿ.",
+      nudge: "ಸಿದ್ಧರಾದಾಗ, ಕೆಳಗಿನ ವೃತ್ತದ ಬಟನ್ ಒತ್ತಿ.",
+      restart: "ಮುಂದಿನ ರೋಗಿಗೆ ಪ್ರಾರಂಭಿಸಿ",
+      done: "ಆಯಿತು",
+    },
+  },
+  {
+    code: "ml", sarvam: "ml-IN", name: "Malayalam", native: "മലയാളം",
+    s: {
+      tile: "മലയാളത്തിൽ സംസാരിക്കൂ",
+      greet: "നമസ്കാരം. നിങ്ങൾ പറയുന്നത് കേൾക്കാൻ ഞാനുണ്ട്. പതുക്കെ പറഞ്ഞോളൂ, എന്താണ് ബുദ്ധിമുട്ട്?",
+      tap: "ബട്ടൺ അമർത്തി സംസാരിക്കൂ",
+      listening: "കേൾക്കുന്നു…",
+      thinking: "ഒരു നിമിഷം…",
+      again: "വീണ്ടും കേൾക്കൂ",
+      type: "ടൈപ്പ് ചെയ്യൂ",
+      send: "അയയ്ക്കൂ",
+      notDx: "ഇത് നിങ്ങളുടെ ഡോക്ടറെ സഹായിക്കാനാണ്. ഇതൊരു രോഗനിർണയമല്ല.",
+      showDoctor: "ഈ സ്ക്രീൻ ഡോക്ടറെ കാണിക്കൂ",
+      redTitle: "ഇപ്പോൾ തന്നെ സ്റ്റാഫിനോട് പറയൂ",
+      redBody: "നിങ്ങൾ പറഞ്ഞത് പ്രധാനമാണ്. അടുത്തുള്ള സ്റ്റാഫിനോടോ ഡോക്ടറോടോ ഇപ്പോൾ തന്നെ പറയൂ. ക്യൂവിൽ കാത്തുനിൽക്കേണ്ട.",
+      nudge: "തയ്യാറാകുമ്പോൾ, താഴെയുള്ള വട്ടത്തിലുള്ള ബട്ടൺ അമർത്തൂ.",
+      restart: "അടുത്ത രോഗിക്കായി തുടങ്ങൂ",
+      done: "കഴിഞ്ഞു",
+    },
+  },
+  {
+    code: "bn", sarvam: "bn-IN", name: "Bengali", native: "বাংলা",
+    s: {
+      tile: "বাংলায় কথা বলুন",
+      greet: "নমস্কার। আমি আপনার কথা শুনতে আছি। ধীরে ধীরে বলুন, কী অসুবিধা হচ্ছে?",
+      tap: "বোতাম টিপে বলুন",
+      listening: "শুনছি…",
+      thinking: "এক মুহূর্ত…",
+      again: "আবার শুনুন",
+      type: "লিখে জানান",
+      send: "পাঠান",
+      notDx: "এটা আপনার ডাক্তারকে সাহায্য করার জন্য। এটা রোগনির্ণয় নয়।",
+      showDoctor: "এই স্ক্রিনটা ডাক্তারকে দেখান",
+      redTitle: "এখনই স্টাফকে জানান",
+      redBody: "আপনার কথাটা জরুরি। কাছের স্টাফ বা ডাক্তারকে এখনই জানান। লাইনে অপেক্ষা করবেন না।",
+      nudge: "তৈরি হলে নিচের গোল বোতামটা টিপুন।",
+      restart: "পরের রোগীর জন্য শুরু করুন",
+      done: "হয়ে গেছে",
+    },
+  },
+  {
+    code: "mr", sarvam: "mr-IN", name: "Marathi", native: "मराठी",
+    s: {
+      tile: "मराठीत बोला",
+      greet: "नमस्कार. मी तुमचं ऐकायला इथे आहे. सावकाश सांगा, काय त्रास होतोय?",
+      tap: "बटण दाबा आणि बोला",
+      listening: "ऐकतेय…",
+      thinking: "एक क्षण…",
+      again: "पुन्हा ऐका",
+      type: "लिहून सांगा",
+      send: "पाठवा",
+      notDx: "हे तुमच्या डॉक्टरांच्या मदतीसाठी आहे. हे निदान नाही.",
+      showDoctor: "ही स्क्रीन डॉक्टरांना दाखवा",
+      redTitle: "आत्ताच स्टाफला सांगा",
+      redBody: "तुम्ही सांगितलेलं महत्त्वाचं आहे. जवळच्या स्टाफला किंवा डॉक्टरांना आत्ताच सांगा. रांगेत थांबू नका.",
+      nudge: "तयार झालात की खालचं गोल बटण दाबा.",
+      restart: "पुढच्या रुग्णासाठी सुरू करा",
+      done: "झालं",
+    },
+  },
+  {
+    code: "gu", sarvam: "gu-IN", name: "Gujarati", native: "ગુજરાતી",
+    s: {
+      tile: "ગુજરાતીમાં વાત કરો",
+      greet: "નમસ્તે. હું તમારી વાત સાંભળવા માટે છું. શાંતિથી કહો, શું તકલીફ છે?",
+      tap: "બટન દબાવીને બોલો",
+      listening: "સાંભળું છું…",
+      thinking: "એક ક્ષણ…",
+      again: "ફરી સાંભળો",
+      type: "લખીને કહો",
+      send: "મોકલો",
+      notDx: "આ તમારા ડૉક્ટરની મદદ માટે છે. આ નિદાન નથી.",
+      showDoctor: "આ સ્ક્રીન ડૉક્ટરને બતાવો",
+      redTitle: "હમણાં જ સ્ટાફને કહો",
+      redBody: "તમે કહ્યું તે મહત્વનું છે. નજીકના સ્ટાફ અથવા ડૉક્ટરને હમણાં જ કહો. લાઇનમાં રાહ ન જુઓ.",
+      nudge: "તૈયાર હો ત્યારે નીચેનું ગોળ બટન દબાવો.",
+      restart: "આગળના દર્દી માટે શરૂ કરો",
+      done: "થઈ ગયું",
+    },
+  },
+  {
+    code: "pa", sarvam: "pa-IN", name: "Punjabi", native: "ਪੰਜਾਬੀ",
+    s: {
+      tile: "ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰੋ",
+      greet: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਮੈਂ ਤੁਹਾਡੀ ਗੱਲ ਸੁਣਨ ਲਈ ਹਾਂ। ਆਰਾਮ ਨਾਲ ਦੱਸੋ, ਕੀ ਤਕਲੀਫ਼ ਹੈ?",
+      tap: "ਬਟਨ ਦਬਾਓ ਤੇ ਬੋਲੋ",
+      listening: "ਸੁਣ ਰਹੀ ਹਾਂ…",
+      thinking: "ਇੱਕ ਪਲ…",
+      again: "ਫਿਰ ਸੁਣੋ",
+      type: "ਲਿਖ ਕੇ ਦੱਸੋ",
+      send: "ਭੇਜੋ",
+      notDx: "ਇਹ ਤੁਹਾਡੇ ਡਾਕਟਰ ਦੀ ਮਦਦ ਲਈ ਹੈ। ਇਹ ਇਲਾਜ ਜਾਂ ਜਾਂਚ ਨਹੀਂ ਹੈ।",
+      showDoctor: "ਇਹ ਸਕ੍ਰੀਨ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਓ",
+      redTitle: "ਹੁਣੇ ਸਟਾਫ਼ ਨੂੰ ਦੱਸੋ",
+      redBody: "ਤੁਹਾਡੀ ਗੱਲ ਜ਼ਰੂਰੀ ਹੈ। ਨੇੜੇ ਦੇ ਸਟਾਫ਼ ਜਾਂ ਡਾਕਟਰ ਨੂੰ ਹੁਣੇ ਦੱਸੋ। ਲਾਈਨ ਵਿੱਚ ਉਡੀਕ ਨਾ ਕਰੋ।",
+      nudge: "ਜਦੋਂ ਤਿਆਰ ਹੋਵੋ, ਹੇਠਾਂ ਗੋਲ ਬਟਨ ਦਬਾਓ।",
+      restart: "ਅਗਲੇ ਮਰੀਜ਼ ਲਈ ਸ਼ੁਰੂ ਕਰੋ",
+      done: "ਹੋ ਗਿਆ",
+    },
+  },
+  {
+    code: "od", sarvam: "od-IN", name: "Odia", native: "ଓଡ଼ିଆ",
+    s: {
+      tile: "ଓଡ଼ିଆରେ କଥା ହୁଅନ୍ତୁ",
+      greet: "ନମସ୍କାର। ମୁଁ ଆପଣଙ୍କ କଥା ଶୁଣିବାକୁ ଅଛି। ଧୀରେ ଧୀରେ କୁହନ୍ତୁ, କ'ଣ ଅସୁବିଧା?",
+      tap: "ବଟନ୍ ଦବାଇ କୁହନ୍ତୁ",
+      listening: "ଶୁଣୁଛି…",
+      thinking: "ଗୋଟେ ମୁହୂର୍ତ୍ତ…",
+      again: "ପୁଣି ଶୁଣନ୍ତୁ",
+      type: "ଲେଖି କୁହନ୍ତୁ",
+      send: "ପଠାନ୍ତୁ",
+      notDx: "ଏହା ଆପଣଙ୍କ ଡାକ୍ତରଙ୍କୁ ସାହାଯ୍ୟ ପାଇଁ। ଏହା ରୋଗ ନିର୍ଣ୍ଣୟ ନୁହେଁ।",
+      showDoctor: "ଏହି ସ୍କ୍ରିନ୍ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ",
+      redTitle: "ଏବେ ହିଁ ଷ୍ଟାଫଙ୍କୁ କୁହନ୍ତୁ",
+      redBody: "ଆପଣ କହିଥିବା କଥା ଜରୁରୀ। ପାଖରେ ଥିବା ଷ୍ଟାଫ କିମ୍ବା ଡାକ୍ତରଙ୍କୁ ଏବେ ହିଁ କୁହନ୍ତୁ। ଧାଡ଼ିରେ ଅପେକ୍ଷା କରନ୍ତୁ ନାହିଁ।",
+      nudge: "ପ୍ରସ୍ତୁତ ହେଲେ, ତଳେ ଥିବା ଗୋଲ ବଟନ୍ ଦବାନ୍ତୁ।",
+      restart: "ପରବର୍ତ୍ତୀ ରୋଗୀ ପାଇଁ ଆରମ୍ଭ କରନ୍ତୁ",
+      done: "ହୋଇଗଲା",
+    },
+  },
+];
+
+export function getLanguage(code: string): Language {
+  return LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
+}

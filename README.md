@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bataiye (बताइए)
 
-## Getting Started
+**Tell the doctor, in your own language.**
 
-First, run the development server:
+Bataiye is a voice-first symptom intake for Indian clinics. A patient waiting in the queue scans a QR code, picks one of 11 Indian languages, and talks. A warm voice asks a few short questions, one at a time. When they are done, the phone shows a clear English card for the doctor and a short summary in the patient's language, so they can check it.
 
+Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare track.
+
+## What it does
+- 11 languages: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi and Odia. Code-mixed speech is fine.
+- Recording stops by itself when the patient goes quiet, so nobody has to hold a button. Patients can also type instead.
+- Danger signs (chest pain, trouble breathing, fainting, stroke signs, heavy bleeding, self-harm, poisoning) stop the questions at once. A red screen tells the patient to inform staff now. A local keyword check runs before the model, in every language.
+- Pain is rated on a 1 to 5 face scale for patients who don't read.
+- Nothing is stored. There is no login and no database. The card lives on the patient's phone, and they can share or print it.
+- It never diagnoses and never suggests medicine.
+
+## Stack
+Next.js 16 · TypeScript · Tailwind · [Sarvam AI](https://sarvam.ai) (`saarika:v2.5` speech-to-text, `sarvam-105b` chat, `bulbul:v3` voice). All Sarvam calls run on the server, so the key never reaches the browser.
+
+## Run locally
 ```bash
+npm install --legacy-peer-deps
+echo "SARVAM_API_KEY=your_key" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,0 +1,61 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>Bataiye — clinic poster</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { width:210mm; height:297mm; }
+body { font-family: "Noto Sans", "Kohinoor Devanagari", "Noto Sans Devanagari", system-ui, sans-serif; background:#fbf7f0; color:#1c1917; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width:210mm; height:297mm; display:flex; flex-direction:column; overflow:hidden; }
+.top { background:#115e59; color:#fbf7f0; padding:7mm 14mm 6mm; display:flex; align-items:center; gap:5mm; }
+.logo { width:15mm; height:15mm; }
+.brand b { font-size:13mm; line-height:1; font-weight:700; display:block; }
+.brand span { font-size:4.2mm; opacity:.85; letter-spacing:.3mm; }
+.free { margin-left:auto; text-align:right; font-size:4mm; line-height:1.5; opacity:.9; }
+.head { padding:7mm 14mm 0; }
+h1 { font-size:12.5mm; line-height:1.15; font-weight:700; color:#0f3d3a; }
+.sub { font-size:6mm; margin-top:2.5mm; color:#44403c; }
+.mid { display:flex; gap:9mm; padding:6mm 14mm 0; align-items:center; }
+.qrbox { background:#fff; border:1.2mm solid #115e59; border-radius:7mm; padding:6mm; width:92mm; flex:none; text-align:center; }
+.qrbox svg { width:78mm; height:78mm; display:block; margin:0 auto; }
+.qrbox p { margin-top:3mm; font-size:4.6mm; font-weight:600; color:#0f3d3a; }
+.qrbox small { display:block; font-size:3.8mm; color:#57534e; margin-top:.8mm; font-weight:400; }
+ol { list-style:none; display:flex; flex-direction:column; gap:6mm; }
+li { display:flex; gap:4mm; align-items:flex-start; }
+.n { flex:none; width:12mm; height:12mm; border-radius:50%; background:#e8873a; color:#fff; font-size:6.5mm; font-weight:700; display:flex; align-items:center; justify-content:center; }
+li b { display:block; font-size:6.2mm; line-height:1.25; color:#1c1917; }
+li span { display:block; font-size:4.2mm; color:#57534e; margin-top:.8mm; }
+.langs { margin:6mm 14mm 0; padding:4.5mm 5mm; border-top:.4mm dashed #a8a29e; border-bottom:.4mm dashed #a8a29e; text-align:center; font-size:5.4mm; line-height:1.7; color:#0f3d3a; font-weight:600; }
+.langs em { font-style:normal; color:#d6d3d1; margin:0 1.4mm; }
+.red { margin:6mm 14mm 0; background:#b91c1c; color:#fff; border-radius:5mm; padding:5mm 6mm; display:flex; gap:5mm; align-items:center; }
+.red .bang { flex:none; width:13mm; height:13mm; border-radius:50%; background:rgba(255,255,255,.18); font-size:8mm; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.red b { display:block; font-size:5.6mm; line-height:1.35; }
+.red span { display:block; font-size:4.1mm; margin-top:1mm; opacity:.95; }
+.foot { margin-top:auto; padding:5mm 14mm 8mm; display:flex; justify-content:space-between; align-items:flex-end; font-size:3.8mm; color:#57534e; }
+.foot b { color:#0f3d3a; }
+</style></head><body><div class="page">
+<div class="top">
+  <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fbf7f0"/><path d="M16 22a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 8v-8.6A8 8 0 0 1 16 34z" fill="#115e59"/><circle cx="26" cy="28" r="2.6" fill="#e8873a"/><circle cx="32" cy="28" r="2.6" fill="#e8873a"/><circle cx="38" cy="28" r="2.6" fill="#e8873a"/></svg>
+  <div class="brand"><b>बताइए</b><span>BATAIYE</span></div>
+  <div class="free">मुफ़्त · Free<br>कोई लॉगिन नहीं · No login<br>कुछ भी सेव नहीं होता · Nothing saved</div>
+</div>
+<div class="head">
+  <h1>डॉक्टर से पहले,<br>अपनी बात बताइए।</h1>
+  <p class="sub">While you wait, tell us what&rsquo;s wrong — in your own language.</p>
+</div>
+<div class="mid">
+  <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0f3d3a" d="M0 0.5h7m4 0h4m2 0h1m1 0h1m1 0h2m1 0h1m1 0h7M0 1.5h1m5 0h1m2 0h2m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h3m1 0h2m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h3m1 0h4m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h2m1 0h1m3 0h1m1 0h4m1 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h3m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h1m1 0h1m1 0h1m5 0h2m1 0h1m1 0h1M3 8.5h2m1 0h2m2 0h1m3 0h1m2 0h3m4 0h1m4 0h2M5 9.5h1m2 0h3m2 0h5m3 0h1m1 0h1m1 0h1m1 0h4M2 10.5h6m1 0h3m5 0h1m1 0h2m1 0h3m1 0h2m2 0h3M4 11.5h1m2 0h1m4 0h1m1 0h2m2 0h5m2 0h1m1 0h2m1 0h1m1 0h1M0 12.5h1m1 0h1m3 0h1m4 0h2m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2M0 13.5h1m1 0h1m7 0h1m1 0h2m1 0h1m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1M0 14.5h2m2 0h1m1 0h6m2 0h3m3 0h1m6 0h1M3 15.5h1m3 0h1m5 0h1m1 0h1m2 0h2m4 0h4m1 0h1M1 16.5h1m1 0h5m1 0h1m1 0h3m1 0h2m1 0h3m4 0h6M0 17.5h4m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h4M0 18.5h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h2m2 0h4M0 19.5h5m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h2m1 0h1m2 0h4M2 20.5h3m1 0h6m1 0h2m2 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1M0 21.5h2m1 0h2m2 0h1m1 0h1m1 0h4m1 0h4m5 0h4m1 0h1M0 22.5h1m1 0h1m1 0h4m1 0h2m1 0h1m2 0h7m2 0h1m1 0h2m2 0h3M0 23.5h1m4 0h1m4 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1M0 24.5h3m3 0h1m2 0h1m1 0h1m4 0h1m7 0h5m3 0h1M8 25.5h2m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2M0 26.5h7m1 0h2m2 0h2m3 0h2m1 0h5m1 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m1 0h1m2 0h4m2 0h1m3 0h1m3 0h4M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h7m1 0h1M0 29.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3M0 30.5h1m1 0h3m1 0h1m3 0h2m1 0h3m1 0h2m1 0h1m7 0h1m1 0h3M0 31.5h1m5 0h1m3 0h2m5 0h1m1 0h3m1 0h1m1 0h1m4 0h3M0 32.5h7m2 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h3"/></svg>
+
+    <p>फ़ोन के कैमरे से स्कैन करें<small>Scan with your phone camera · bataiye.vercel.app</small></p>
+  </div>
+  <ol>
+    <li><div class="n">1</div><div><b>स्कैन करें</b><span>Scan the code</span></div></li>
+    <li><div class="n">2</div><div><b>अपनी भाषा चुनें, बोलकर बताइए</b><span>Pick your language and speak — or type</span></div></li>
+    <li><div class="n">3</div><div><b>स्क्रीन डॉक्टर को दिखाइए</b><span>Show the screen to the doctor</span></div></li>
+  </ol>
+</div>
+<div class="langs">हिंदी<em>·</em>English<em>·</em>தமிழ்<em>·</em>తెలుగు<em>·</em>ಕನ್ನಡ<em>·</em>മലയാളം<br>বাংলা<em>·</em>मराठी<em>·</em>ગુજરાતી<em>·</em>ਪੰਜਾਬੀ<em>·</em>ଓଡ଼ିଆ</div>
+<div class="red"><div class="bang">!</div><div>
+  <b>सीने में दर्द, साँस की तकलीफ़, बेहोशी या ज़्यादा खून? लाइन में मत रुकिए — अभी स्टाफ़ को बताइए।</b>
+  <span>Chest pain, trouble breathing, fainting or heavy bleeding? Don&rsquo;t wait in the queue — tell the staff now.</span>
+</div></div>
+<div class="foot"><span>यह डॉक्टर की मदद के लिए है, इलाज या जाँच नहीं।<br>This helps your doctor. It is not a diagnosis.</span><span><b>bataiye.vercel.app</b></span></div>
+</div></body></html>

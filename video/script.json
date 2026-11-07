@@ -1,0 +1,47 @@
+[
+ [
+  "n1",
+  "en-IN",
+  "In a government clinic, you wait an hour. Then you get about two minutes with the doctor."
+ ],
+ [
+  "n2",
+  "en-IN",
+  "In two minutes, people forget things. The vomiting since yesterday. The tablet they already took. And many are explaining it in a language that isn't their own."
+ ],
+ [
+  "n3",
+  "en-IN",
+  "बताइए uses the waiting time. There's a QR code on the clinic wall. Scan it, and pick your language. There are eleven."
+ ],
+ [
+  "h1",
+  "hi-IN",
+  "नमस्ते। मैं आपकी बात सुनने के लिए हूँ। आराम से बताइए, क्या तकलीफ़ है?"
+ ],
+ [
+  "n4",
+  "en-IN",
+  "Then just talk. It asks short questions, one at a time, the way a good nurse would."
+ ],
+ [
+  "n5",
+  "en-IN",
+  "How bad is it? Tap a face. Medicines, allergies. About a minute, and it's done."
+ ],
+ [
+  "n6",
+  "en-IN",
+  "If someone mentions chest pain, or trouble breathing, it stops right there, and sends them to the staff."
+ ],
+ [
+  "n7",
+  "en-IN",
+  "The doctor gets a clear card in English. They can scan it and open it on their own screen. And nothing is stored, anywhere."
+ ],
+ [
+  "n8",
+  "en-IN",
+  "बताइए. Tell the doctor, in your own language. Try it at बताइए dot vercel dot app."
+ ]
+]

@@ -76,3 +76,11 @@ describe("asksSomething", () => {
     expect(asksSomething("अच्छा, तीन दिन से खांसी और बुखार है।")).toBe(false);
   });
 });
+
+import { cardRows } from "@/app/CardBody";
+describe("cardRows", () => {
+  it("hides fields the model filled with 'not asked'", () => {
+    const rows = cardRows({ complaint: "fever", pregnancy: "not asked", age: "Unknown", allergies: "none" });
+    expect(rows.map((r) => r[0])).toEqual(["Main complaint", "Allergies"]);
+  });
+});

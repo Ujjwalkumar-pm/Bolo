@@ -1,6 +1,8 @@
 import type { Fields } from "@/lib/intake";
 
 const FACES = ["🙂", "😐", "😕", "😣", "😫"];
+// The model sometimes fills empty fields with "not asked" etc. Hide those rows.
+export const NOT_SAID = /^(not (asked|mentioned|discussed|reported|stated|known|applicable)|unknown|n\/?a|null|none mentioned|-)\.?$/i;
 
 export function cardRows(fields: Fields): [string, string][] {
   const rows: [string, string | null | undefined][] = [
@@ -14,7 +16,7 @@ export function cardRows(fields: Fields): [string, string][] {
     ["Age", fields.age],
     ["Notes", fields.notes],
   ];
-  return rows.filter((r): r is [string, string] => Boolean(r[1]));
+  return rows.filter((r): r is [string, string] => Boolean(r[1]) && !NOT_SAID.test(String(r[1]).trim()));
 }
 
 export function cardText(fields: Fields, redFlags: string[], langName: string, time: string): string {

@@ -1,0 +1,19 @@
+@page { size: A4; margin: 14mm 15mm; }
+body { font-family: "Noto Sans", "Kohinoor Devanagari", system-ui, sans-serif; color:#1c1917; font-size:10.4pt; line-height:1.45; margin:0; max-width:none; }
+header#title-block-header { border-bottom: 2.5pt solid #115e59; padding-bottom: 5pt; margin-bottom: 8pt; }
+h1.title { font-size: 20pt; color:#0f3d3a; margin:0; }
+h2 { font-size: 13pt; color:#115e59; margin: 12pt 0 4pt; break-after: avoid; }
+h3 { font-size: 11pt; color:#0f3d3a; margin: 9pt 0 3pt; }
+p { margin: 0 0 5pt; } ul, ol { margin: 0 0 6pt; padding-left: 17pt; } li { margin-bottom: 2.5pt; }
+blockquote { margin: 4pt 0 6pt; padding: 5pt 9pt; background:#f0fdfa; border-left: 3pt solid #115e59; }
+blockquote p { margin:0; }
+.pb { break-before: page; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.card { border: 1.2pt dashed #a8a29e; padding: 14pt; min-height: 70mm; box-sizing: border-box; display:flex; flex-direction:column; gap:8pt; }
+.card b { display:flex; width:28pt; height:28pt; border-radius:50%; background:#e8873a; color:#fff; align-items:center; justify-content:center; font-size:15pt; }
+.card.red b { background:#b91c1c; }
+.card .hi { font-size: 17pt; line-height:1.5; font-weight:600; color:#0f3d3a; margin:0; }
+.card .en { font-size: 11pt; color:#57534e; margin:0; }
+table { border-collapse: collapse; width: 100%; margin-top: 6pt; }
+th, td { border: 0.8pt solid #a8a29e; padding: 10pt 6pt; text-align:left; vertical-align: top; }
+th { background:#f0fdfa; color:#0f3d3a; padding:6pt; }

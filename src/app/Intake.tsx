@@ -217,6 +217,12 @@ export default function Intake() {
           return;
         }
         setAsk(reply.ask ?? null);
+        if (reply.ask === "private" && !reply.done) {
+          // Private question: show it on screen only, offer typing, speak a gentle note.
+          setTyping(true);
+          await say(L.s.privateNote, L);
+          return;
+        }
         if (reply.done) {
           void openCard([...next, { role: "app", text: reply.say }], merged, L);
           void say(reply.say, L);
@@ -494,12 +500,18 @@ export default function Intake() {
       </div>
 
       <section className="mt-6 flex-1" aria-live="polite">
+        {ask === "private" && (
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-900">
+            🔒 {lang.s.privateNote}
+          </p>
+        )}
         {lastPatient && (
           <div className="mb-6 ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-teal-50 px-4 py-3 text-lg text-teal-950">
             {lastPatient}
           </div>
         )}
         <p className="text-[1.65rem] font-medium leading-snug text-stone-900">{lastApp}</p>
+{ask !== "private" && (
         <button
           onClick={() => say(lastApp)}
           disabled={busy || status === "listening"}
@@ -507,6 +519,7 @@ export default function Intake() {
         >
           <SpeakerIcon /> {lang.s.again}
         </button>
+        )}
 
         {ask === "severity" && status === "idle" && (
           <div className="mt-8 grid grid-cols-5 gap-2" role="group" aria-label="How bad is it, 1 to 5">

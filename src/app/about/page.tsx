@@ -23,9 +23,11 @@ const sections: { h: string; body: React.ReactNode }[] = [
       <ol className="list-decimal space-y-1.5 pl-5">
         <li>The patient scans a QR code on the clinic wall, taps one big button and just speaks. Bataiye works out which of 11 languages it is.</li>
         <li>A calm voice asks what is wrong. They just talk, Hinglish included.</li>
-        <li>It asks five or six short follow-ups, one at a time: since when, how bad, other symptoms, medicines, allergies.</li>
+        <li>It asks five or six short follow-ups, one at a time, chosen for the complaint: phlegm and breathing for a cough, water and urine for a child, injury details for a fall.</li>
+        <li>Family members can speak for the patient (&ldquo;meri beti ko&hellip;&rdquo;). The card notes who spoke and describes the patient.</li>
+        <li>Private questions, such as periods or pregnancy, are shown only on the screen with an option to type, never read aloud in the queue.</li>
         <li>The phone shows a short English card for the doctor, and reads a summary back to the patient so they can check it.</li>
-        <li>The doctor reads the card on the patient&apos;s phone, or scans its QR code to open it on their own screen.</li>
+        <li>The doctor reads the card on the patient&apos;s phone, or scans its QR code to open it on their own screen and add notes, typed or dictated with Wispr Flow.</li>
       </ol>
     ),
   },

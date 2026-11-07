@@ -17,6 +17,9 @@ describe("findRedFlag", () => {
     ["her face is drooping on one side", "Possible stroke signs"],
     ["ulti mein khoon aa raha hai", "Heavy bleeding / vomiting blood"],
     ["I want to die", "Self-harm risk"],
+    ["mere bete ko kal se tez bukhar hai aur bahut sust hai, uth nahi raha theek se", "Very drowsy / hard to wake"],
+    ["बच्चा उठ नहीं रहा", "Very drowsy / hard to wake"],
+    ["my baby is very drowsy and won't wake properly", "Very drowsy / hard to wake"],
     ["मैं आत्महत्या के बारे में सोचता हूँ", "Self-harm risk"],
     ["saanp ne kaat liya", "Poisoning / snake bite"],
   ];

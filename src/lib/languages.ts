@@ -20,6 +20,7 @@ export type Strings = {
   nudge: string;
   restart: string;
   done: string;
+  privateNote: string; // spoken instead of a private question
 };
 
 export type Language = {
@@ -49,6 +50,7 @@ export const LANGUAGES: Language[] = [
       nudge: "जब तैयार हों, नीचे गोल बटन दबाइए।",
       restart: "नए मरीज़ के लिए शुरू करें",
       done: "हो गया",
+      privateNote: "यह सवाल निजी है, स्क्रीन पर लिखा है। चाहें तो लिखकर जवाब दें।",
     },
   },
   {
@@ -69,6 +71,7 @@ export const LANGUAGES: Language[] = [
       nudge: "Whenever you're ready, tap the round button.",
       restart: "Start for the next patient",
       done: "Done",
+      privateNote: "This one is private, so it is only on the screen. You can type your answer if you prefer.",
     },
   },
   {
@@ -89,6 +92,7 @@ export const LANGUAGES: Language[] = [
       nudge: "தயாரானதும், கீழே உள்ள வட்டப் பட்டனை அழுத்துங்கள்.",
       restart: "அடுத்த நோயாளிக்குத் தொடங்கு",
       done: "முடிந்தது",
+      privateNote: "இது தனிப்பட்ட கேள்வி, திரையில் உள்ளது. விரும்பினால் டைப் செய்து பதில் சொல்லலாம்.",
     },
   },
   {
@@ -109,6 +113,7 @@ export const LANGUAGES: Language[] = [
       nudge: "సిద్ధమైనప్పుడు, కింద ఉన్న గుండ్రటి బటన్ నొక్కండి.",
       restart: "తదుపరి రోగికి ప్రారంభించండి",
       done: "అయిపోయింది",
+      privateNote: "ఇది వ్యక్తిగత ప్రశ్న, స్క్రీన్‌పై ఉంది. కావాలంటే టైప్ చేసి జవాబు ఇవ్వండి.",
     },
   },
   {
@@ -129,6 +134,7 @@ export const LANGUAGES: Language[] = [
       nudge: "ಸಿದ್ಧರಾದಾಗ, ಕೆಳಗಿನ ವೃತ್ತದ ಬಟನ್ ಒತ್ತಿ.",
       restart: "ಮುಂದಿನ ರೋಗಿಗೆ ಪ್ರಾರಂಭಿಸಿ",
       done: "ಆಯಿತು",
+      privateNote: "ಇದು ಖಾಸಗಿ ಪ್ರಶ್ನೆ, ಪರದೆಯ ಮೇಲೆ ಇದೆ. ಬೇಕಾದರೆ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಿ.",
     },
   },
   {
@@ -149,6 +155,7 @@ export const LANGUAGES: Language[] = [
       nudge: "തയ്യാറാകുമ്പോൾ, താഴെയുള്ള വട്ടത്തിലുള്ള ബട്ടൺ അമർത്തൂ.",
       restart: "അടുത്ത രോഗിക്കായി തുടങ്ങൂ",
       done: "കഴിഞ്ഞു",
+      privateNote: "ഇതൊരു സ്വകാര്യ ചോദ്യമാണ്, സ്ക്രീനിൽ ഉണ്ട്. വേണമെങ്കിൽ ടൈപ്പ് ചെയ്ത് മറുപടി നൽകാം.",
     },
   },
   {
@@ -169,6 +176,7 @@ export const LANGUAGES: Language[] = [
       nudge: "তৈরি হলে নিচের গোল বোতামটা টিপুন।",
       restart: "পরের রোগীর জন্য শুরু করুন",
       done: "হয়ে গেছে",
+      privateNote: "এটা ব্যক্তিগত প্রশ্ন, স্ক্রিনে লেখা আছে। চাইলে লিখে উত্তর দিন।",
     },
   },
   {
@@ -189,6 +197,7 @@ export const LANGUAGES: Language[] = [
       nudge: "तयार झालात की खालचं गोल बटण दाबा.",
       restart: "पुढच्या रुग्णासाठी सुरू करा",
       done: "झालं",
+      privateNote: "हा खाजगी प्रश्न आहे, स्क्रीनवर लिहिला आहे. हवं तर लिहून उत्तर द्या.",
     },
   },
   {
@@ -209,6 +218,7 @@ export const LANGUAGES: Language[] = [
       nudge: "તૈયાર હો ત્યારે નીચેનું ગોળ બટન દબાવો.",
       restart: "આગળના દર્દી માટે શરૂ કરો",
       done: "થઈ ગયું",
+      privateNote: "આ ખાનગી પ્રશ્ન છે, સ્ક્રીન પર લખેલો છે. ઇચ્છો તો લખીને જવાબ આપો.",
     },
   },
   {
@@ -229,6 +239,7 @@ export const LANGUAGES: Language[] = [
       nudge: "ਜਦੋਂ ਤਿਆਰ ਹੋਵੋ, ਹੇਠਾਂ ਗੋਲ ਬਟਨ ਦਬਾਓ।",
       restart: "ਅਗਲੇ ਮਰੀਜ਼ ਲਈ ਸ਼ੁਰੂ ਕਰੋ",
       done: "ਹੋ ਗਿਆ",
+      privateNote: "ਇਹ ਨਿੱਜੀ ਸਵਾਲ ਹੈ, ਸਕ੍ਰੀਨ 'ਤੇ ਲਿਖਿਆ ਹੈ। ਚਾਹੋ ਤਾਂ ਲਿਖ ਕੇ ਜਵਾਬ ਦਿਓ।",
     },
   },
   {
@@ -249,6 +260,7 @@ export const LANGUAGES: Language[] = [
       nudge: "ପ୍ରସ୍ତୁତ ହେଲେ, ତଳେ ଥିବା ଗୋଲ ବଟନ୍ ଦବାନ୍ତୁ।",
       restart: "ପରବର୍ତ୍ତୀ ରୋଗୀ ପାଇଁ ଆରମ୍ଭ କରନ୍ତୁ",
       done: "ହୋଇଗଲା",
+      privateNote: "ଏହା ଏକ ବ୍ୟକ୍ତିଗତ ପ୍ରଶ୍ନ, ସ୍କ୍ରିନରେ ଲେଖା ଅଛି। ଚାହିଁଲେ ଲେଖି ଉତ୍ତର ଦିଅନ୍ତୁ।",
     },
   },
 ];
@@ -266,4 +278,14 @@ export function fromDetected(code: string | null | undefined): Language | null {
     LANGUAGES.find((l) => c.startsWith(l.code + "-") || c === l.code) ??
     (c.startsWith("or") ? LANGUAGES.find((l) => l.code === "od") ?? null : null)
   );
+}
+
+// Each language's own script, so we can tell if a reply came back in Roman letters.
+const SCRIPTS: Record<LangCode, RegExp> = {
+  hi: /[\u0900-\u097F]/, mr: /[\u0900-\u097F]/, ta: /[\u0B80-\u0BFF]/, te: /[\u0C00-\u0C7F]/,
+  kn: /[\u0C80-\u0CFF]/, ml: /[\u0D00-\u0D7F]/, bn: /[\u0980-\u09FF]/, gu: /[\u0A80-\u0AFF]/,
+  pa: /[\u0A00-\u0A7F]/, od: /[\u0B00-\u0B7F]/, en: /^[^\u0900-\u0D7F]*$/,
+};
+export function inOwnScript(code: LangCode, text: string): boolean {
+  return SCRIPTS[code].test(text);
 }

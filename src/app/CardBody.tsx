@@ -6,6 +6,7 @@ export const NOT_SAID = /^(not (asked|mentioned|discussed|reported|stated|known|
 
 export function cardRows(fields: Fields): [string, string][] {
   const rows: [string, string | null | undefined][] = [
+    ["Family member speaking", fields.speaker],
     ["Main complaint", fields.complaint],
     ["Since", fields.duration],
     ["Severity", fields.severity ? `${fields.severity} / 5 ${FACES[fields.severity - 1]}` : null],

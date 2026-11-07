@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { chat } from "@/lib/sarvam";
-import { getLanguage } from "@/lib/languages";
+import { getLanguage, inOwnScript } from "@/lib/languages";
 import { findRedFlag } from "@/lib/redflags";
 import {
   MAX_PATIENT_TURNS,
@@ -42,11 +42,23 @@ export async function POST(req: Request) {
     });
   }
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const raw = await chat(messages);
       const reply = parseReply(raw);
-      if (!reply.done && !reply.redFlag && !asksSomething(reply.say) && attempt === 0) {
+      const lastApp = [...history].reverse().find((t) => t.role === "app")?.text.trim();
+      if (!reply.done && !reply.redFlag && lastApp === reply.say.trim() && attempt < 2) {
+        messages.push({ role: "system", content: "You repeated your last question word for word. Accept that the patient did not answer it and ask about the next topic." });
+        continue;
+      }
+      if (!inOwnScript(lang.code, reply.say) && attempt < 2) {
+        messages.push({
+          role: "system",
+          content: `Your "say" was not written in ${lang.name} script. Write it again in ${lang.name} script (it is read aloud by a ${lang.name} voice).`,
+        });
+        continue;
+      }
+      if (!reply.done && !reply.redFlag && !asksSomething(reply.say) && attempt < 2) {
         messages.push({ role: "system", content: "Your reply did not ask a question. Reply again: acknowledge briefly, then ask the next question." });
         continue;
       }

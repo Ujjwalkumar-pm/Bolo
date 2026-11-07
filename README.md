@@ -13,6 +13,10 @@ Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare trac
 - Recording stops by itself when the patient goes quiet, so nobody has to hold a button. Patients can also type instead.
 - Danger signs (chest pain, trouble breathing, fainting, stroke signs, heavy bleeding, self-harm, poisoning) stop the questions at once. A red screen tells the patient to inform staff now. A local keyword check runs before the model, in every language.
 - Pain is rated on a 1 to 5 face scale for patients who don't read.
+- Follow-up questions fit the complaint (cough → phlegm and breathing; child → drinking and urine).
+- Family members can speak for the patient; the card notes who spoke.
+- Private questions (periods, pregnancy, mood) appear only on screen with a typing option.
+- Doctors open the card from a QR code and can dictate notes with Wispr Flow.
 - Bataiye keeps no records. There is no login and no database. Speech is sent to Sarvam AI only to be understood; the card lives on the patient's phone, and they can share it or show the doctor a QR code.
 - It never diagnoses and never suggests medicine.
 

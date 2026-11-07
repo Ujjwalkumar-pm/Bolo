@@ -14,6 +14,7 @@ export default function DoctorView() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash.slice(1), () => "");
   const [state, setState] = useState<{ hash: string; card: Handoff | null; mins: number } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [notes, setNotes] = useState("");
 
   useEffect(() => {
     if (!hash) return;
@@ -49,7 +50,8 @@ export default function DoctorView() {
   const mins = state?.mins ?? 0;
 
   const copy = async () => {
-    await navigator.clipboard.writeText(cardText(card.fields, card.redFlags, lang.name, time));
+    const base = cardText(card.fields, card.redFlags, lang.name, time);
+    await navigator.clipboard.writeText(notes.trim() ? `${base}\n\nDoctor's notes: ${notes.trim()}` : base);
     setCopied(true);
   };
 
@@ -71,6 +73,24 @@ export default function DoctorView() {
           </p>
         </section>
       )}
+
+      <section className="mt-6">
+        <label htmlFor="notes" className="text-base font-semibold text-stone-900">
+          Your notes
+        </label>
+        <p className="mt-1 text-sm text-stone-500">
+          Dictate with Wispr Flow (hold your Flow key and speak) or type. Notes stay in this browser and are added when
+          you copy or print.
+        </p>
+        <textarea
+          id="notes"
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          rows={4}
+          placeholder="e.g. Temp 101°F, abdomen soft, mild tenderness. Advised ORS, review in 2 days."
+          className="mt-2 w-full rounded-2xl border border-stone-300 bg-white p-4 text-base outline-none focus:border-teal-700 print:border-none print:p-0"
+        />
+      </section>
 
       <div className="mt-6 flex flex-wrap gap-3 print:hidden">
         <button onClick={copy} className="rounded-full bg-teal-800 px-6 py-3 text-base font-semibold text-white">

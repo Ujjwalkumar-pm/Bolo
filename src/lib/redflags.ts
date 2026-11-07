@@ -58,6 +58,23 @@ const RULES: Rule[] = [
     ],
   },
   {
+    reason: "Very drowsy / hard to wake",
+    patterns: [
+      /very drowsy|hard to wake|won'?t wake|not waking|can'?t wake|unresponsive|not responding|limp\b/i,
+      /uth nahi (raha|rahi|pa)|jaag nahi|jag nahi|hosh nahi|bahut (sust|susti|neend)|aankh nahi khol/i,
+      /उठ नहीं (रहा|रही|पा)|जाग नहीं|होश नहीं|बहुत (सुस्त|नींद)|आँख नहीं खोल/,
+      /எழுந்திருக்க(வில்லை|ல)|ரொம்ப சோர்வா|மயங்கி/,
+      /లేవడం లేదు|చాలా నీరసం|మెలకువ రావడం లేదు/,
+      /ಏಳುತ್ತಿಲ್ಲ|ತುಂಬಾ ಮಂಕು|ಎಚ್ಚರ ಆಗುತ್ತಿಲ್ಲ/,
+      /എഴുന്നേൽക്കുന്നില്ല|ഉണരുന്നില്ല|വല്ലാത്ത മയക്കം/,
+      /উঠছে না|জাগছে না|খুব ঝিমিয়ে/,
+      /उठत नाही|जाग येत नाही|खूप सुस्त/,
+      /ઉઠતો નથી|ઉઠતી નથી|જાગતો નથી|ખૂબ સુસ્ત/,
+      /ਉੱਠ ਨਹੀਂ|ਜਾਗ ਨਹੀਂ|ਬਹੁਤ ਸੁਸਤ/,
+      /ଉଠୁନାହିଁ|ଜାଗୁନାହିଁ/,
+    ],
+  },
+  {
     reason: "Possible stroke signs",
     patterns: [
       /stroke|face (is )?droop|slurred|one side (of (my|the) body )?(weak|numb)|can'?t move (my )?(arm|leg)/i,

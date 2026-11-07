@@ -37,7 +37,7 @@ export async function transcribe(audio: Blob, languageCode: string, filename = "
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-export async function chat(messages: ChatMessage[]): Promise<string> {
+export async function chat(messages: ChatMessage[], temperature = 0.3): Promise<string> {
   const res = await fetch(`${BASE}/v1/chat/completions`, {
     method: "POST",
     headers: { "api-subscription-key": key(), "content-type": "application/json" },
@@ -45,7 +45,7 @@ export async function chat(messages: ChatMessage[]): Promise<string> {
     body: JSON.stringify({
       model: "sarvam-105b",
       reasoning_effort: null, // thinking off: fast replies for a live conversation
-      temperature: 0.3,
+      temperature,
       response_format: { type: "json_object" },
       max_tokens: 900,
       messages,

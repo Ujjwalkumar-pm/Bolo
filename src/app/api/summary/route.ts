@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { chat } from "@/lib/sarvam";
 import { getLanguage } from "@/lib/languages";
-import { parseFields, summaryMessages } from "@/lib/intake";
+import { sensibleQuote, dropUnaskedDenials, keepSpeakerOnlyIfSaid, parseFields, summaryMessages } from "@/lib/intake";
 
 const Body = z.object({
   lang: z.string().max(4),
@@ -17,7 +17,8 @@ export async function POST(req: Request) {
   const lang = getLanguage(parsed.data.lang);
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const fields = parseFields(await chat(summaryMessages(lang, parsed.data.history)));
+      const raw = await chat(summaryMessages(lang, parsed.data.history), 0); // accuracy over warmth
+      const fields = sensibleQuote(dropUnaskedDenials(keepSpeakerOnlyIfSaid(parseFields(raw), parsed.data.history), parsed.data.history), parsed.data.history);
       return Response.json({ fields });
     } catch (err) {
       console.error("summary attempt", attempt, (err as Error).message);

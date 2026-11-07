@@ -1,6 +1,6 @@
-# Bataiye demo — design
+# Bolo demo — design
 
-Brand taken from the live app (bataiye.vercel.app).
+Brand taken from the live app (boloo.vercel.app).
 
 ## Colors
 - Paper (background): #fbf7f0

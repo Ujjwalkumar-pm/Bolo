@@ -1,12 +1,12 @@
 ---
-title: "Bataiye - user test kit"
+title: "Bolo - user test kit"
 ---
 
-**Goal:** see whether real people can use Bataiye on their own, and whether a doctor finds the card useful. Five to ten people and one doctor, today.
+**Goal:** see whether real people can use Bolo on their own, and whether a doctor finds the card useful. Five to ten people and one doctor, today.
 
-**What to bring:** your phone (charged, on mobile data), these printed cards, the scoring sheet (`Bataiye-Test-Scoring-Sheet.xlsx`) open on a laptop or printed, and a watch or phone stopwatch.
+**What to bring:** your phone (charged, on mobile data), these printed cards, the scoring sheet (`Bolo-Test-Scoring-Sheet.xlsx`) open on a laptop or printed, and a watch or phone stopwatch.
 
-**Link:** bataiye.vercel.app
+**Link:** boloo.vercel.app
 
 ## Who to test with
 
@@ -31,7 +31,7 @@ Only continue on a clear yes. If you want to film them for the demo video, ask s
 
 ## How to run each test (about 5 minutes)
 
-1. Give them the phone with bataiye.vercel.app open, and one scenario card. Let them read it, or read it to them.
+1. Give them the phone with boloo.vercel.app open, and one scenario card. Let them read it, or read it to them.
 2. Say only: **"Is phone ko doctor ki tarah samjhiye. Jo card par hai, apne shabdon mein bataiye."** ("Treat the phone like the doctor. Tell it what's on the card, in your own words.")
 3. Start the stopwatch when they first touch the screen.
 4. **Do not help.** Stay quiet, even if they struggle. If they are stuck for 20 seconds, give one hint and mark it as "help" in the sheet. The places where you want to help are the findings.

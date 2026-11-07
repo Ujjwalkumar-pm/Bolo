@@ -25,7 +25,7 @@ export function DoctorCard({ lang, fields, redFlags, preparing, clinic, onRestar
   const share = async () => {
     const text = cardText(fields, redFlags, lang.name, time);
     if (navigator.share) {
-      await navigator.share({ title: "Bataiye — for the doctor", text }).catch(() => {});
+      await navigator.share({ title: "Bolo — for the doctor", text }).catch(() => {});
     } else {
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }

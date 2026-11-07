@@ -13,12 +13,13 @@ const FACES = ["🙂", "😐", "😕", "😣", "😫"];
 
 // Clinic tablet mode: one shared device at the registration desk.
 // Turn on with ?clinic=1 (remembered on the device), off with ?clinic=0.
-const CLINIC_KEY = "bataiye-clinic";
+const CLINIC_KEY = "bolo-clinic";
+const LEGACY_CLINIC_KEY = "bataiye-clinic"; // tablets set up before the rename
 function readClinic(): boolean {
   const q = new URLSearchParams(window.location.search).get("clinic");
   if (q === "1") return true;
   if (q === "0") return false;
-  return window.localStorage.getItem(CLINIC_KEY) === "1";
+  return window.localStorage.getItem(CLINIC_KEY) === "1" || window.localStorage.getItem(LEGACY_CLINIC_KEY) === "1";
 }
 const noSubscribe = () => () => {};
 const IDLE_RESET_MS = { talk: 180_000, card: 120_000, red: 600_000 } as const;
@@ -80,7 +81,10 @@ export default function Intake() {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("clinic");
     if (q === "1") window.localStorage.setItem(CLINIC_KEY, "1");
-    if (q === "0") window.localStorage.removeItem(CLINIC_KEY);
+    if (q === "0") {
+      window.localStorage.removeItem(CLINIC_KEY);
+      window.localStorage.removeItem(LEGACY_CLINIC_KEY);
+    }
   }, []);
 
   // ---------- voice out ----------
@@ -350,7 +354,7 @@ export default function Intake() {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-6">
         <p className="text-center text-sm font-medium tracking-wide text-teal-800/70">
-          Bataiye · बताइए{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
+          Bolo · बोलो{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
         </p>
         <h1 className="mt-3 text-center text-[1.9rem] font-semibold leading-tight text-stone-900">
           डॉक्टर से पहले, अपनी बात बताइए
@@ -419,12 +423,12 @@ export default function Intake() {
         </details>
 
         <p className="mt-8 text-center text-sm leading-relaxed text-stone-500">
-          Bataiye keeps nothing: no login, no records. Your voice is sent to Sarvam AI only to understand it. This
+          Bolo keeps nothing: no login, no records. Your voice is sent to Sarvam AI only to understand it. This
           helps your doctor; it is not a diagnosis.
         </p>
         {!clinic && (
           <a href="/about" className="mt-2 self-center py-2 text-sm text-teal-800 underline">
-            About Bataiye
+            About Bolo
           </a>
         )}
       </main>

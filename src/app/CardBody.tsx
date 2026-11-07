@@ -27,7 +27,7 @@ export function cardRows(fields: Fields): [string, string][] {
 
 export function cardText(fields: Fields, redFlags: string[], langName: string, time: string): string {
   return [
-    `Bataiye intake · ${time} · spoke ${langName}`,
+    `Bolo intake · ${time} · spoke ${langName}`,
     redFlags.length ? `DANGER SIGN: ${redFlags.join(", ")}` : null,
     ...cardRows(fields).map(([k, v]) => `${k}: ${v}`),
     fields.patientQuote ? `In their words: "${fields.patientQuote}"` : null,

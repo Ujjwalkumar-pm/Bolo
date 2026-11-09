@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans Devanagari";
+        src: url("fonts/NotoSansDevanagari.woff2") format("woff2");
+        font-weight: 100 900;
+        unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+      }
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #fbf7f0;
+        font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif;
+        color: #1c1917;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #fbf7f0;
+      }
+      #s2, #s3, #s4, #s5, #s6 { opacity: 0; }
+      #s1 { z-index: 1; } #s2 { z-index: 2; } #s3 { z-index: 3; } #s4 { z-index: 4; }
+      #s5 { z-index: 5; } #s6 { z-index: 6; }
+
+      /* background texture shared by scenes */
+      .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+      .glow.teal { width: 1100px; height: 1100px; background: radial-gradient(circle, rgba(17,94,89,0.20), rgba(17,94,89,0) 65%); }
+      .glow.saffron { width: 900px; height: 900px; background: radial-gradient(circle, rgba(232,135,58,0.22), rgba(232,135,58,0) 65%); }
+      .glow.red { width: 1200px; height: 1200px; background: radial-gradient(circle, rgba(185,28,28,0.18), rgba(185,28,28,0) 65%); }
+      .ghost { position: absolute; font-weight: 800; color: rgba(17,94,89,0.13); white-space: nowrap; line-height: 1; pointer-events: none; }
+      .meta { position: absolute; top: 56px; left: 120px; right: 120px; display: flex; justify-content: space-between; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: #115e59; font-weight: 600; }
+      .rule { position: absolute; left: 120px; right: 120px; top: 100px; height: 3px; background: #115e59; transform-origin: left center; opacity: 0.6; }
+
+      .content { position: absolute; inset: 0; display: flex; align-items: center; gap: 110px; padding: 140px 140px 160px; box-sizing: border-box; }
+      .col { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+      .h { font-size: 92px; line-height: 1.05; font-weight: 800; color: #0f3d3a; margin: 0; }
+      .sub { font-size: 38px; line-height: 1.35; color: #57534e; margin: 0; max-width: 900px; }
+
+      .phone { flex: none; width: 342px; height: 740px; border: 12px solid #0f3d3a; border-radius: 60px; overflow: hidden; background: #fbf7f0; box-shadow: 0 40px 80px rgba(15,61,58,0.25); position: relative; }
+      .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+      .cap { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 50; max-width: 1500px; padding: 16px 34px; border-radius: 18px; background: rgba(15,61,58,0.88); color: #fbf7f0; font-size: 31px; line-height: 1.35; text-align: center; box-sizing: border-box; width: max-content; }
+
+      
+      /* s1 */
+      .bars { display: flex; flex-direction: column; gap: 30px; width: 100%; }
+      .bar-row { display: flex; flex-direction: column; gap: 12px; }
+      .bar-label { font-size: 38px; font-weight: 700; color: #1c1917; font-variant-numeric: tabular-nums; }
+      .bar-label span { color: #57534e; font-weight: 500; }
+      .bar { height: 56px; border-radius: 14px; transform-origin: left center; }
+      .bar.wait { width: 1560px; background: #115e59; }
+      .bar.doc { width: 52px; background: #e8873a; }
+      .lost { display: flex; gap: 24px; flex-wrap: wrap; }
+      .chip { position: relative; font-size: 40px; font-weight: 600; color: #1c1917; background: #fff; border: 3px solid #e7e0d4; border-radius: 20px; padding: 16px 30px; }
+      .strike { position: absolute; left: 20px; right: 20px; top: 50%; height: 6px; background: #b91c1c; border-radius: 3px; transform-origin: left center; }
+      .src { font-size: 22px; color: #57534e; }
+
+      /* s2 */
+      .poster { flex: none; width: 400px; background: #fff; border: 4px solid #115e59; border-radius: 30px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px; box-shadow: 0 30px 60px rgba(15,61,58,0.18); }
+      .poster img { width: 290px; height: 290px; }
+      .poster b { font-size: 34px; color: #0f3d3a; font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif; }
+      .langs { display: flex; flex-wrap: wrap; gap: 14px; max-width: 760px; }
+      .lang { font-size: 34px; font-weight: 700; color: #115e59; background: #ccfbf1; border-radius: 14px; padding: 8px 20px; font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif; }
+      .dev { font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif; }
+
+      /* s3 */
+      .trio { display: flex; gap: 90px; justify-content: center; align-items: flex-start; }
+      .step { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+      .step .phone { width: 300px; height: 600px; }
+      .step b { font-size: 38px; font-weight: 800; color: #0f3d3a; }
+      .step b.red { color: #b91c1c; }
+
+      /* s4 */
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; width: 100%; }
+      .stat { background: #fff; border: 3px solid #e7e0d4; border-radius: 28px; padding: 36px 34px; display: flex; flex-direction: column; gap: 12px; }
+      .stat .num { font-size: 100px; font-weight: 800; color: #115e59; line-height: 1; font-variant-numeric: tabular-nums; }
+      .stat .num.saf { color: #0f3d3a; }
+      .stat:nth-child(even) { border-top: 10px solid #e8873a; }
+      .stat:nth-child(odd) { border-top: 10px solid #115e59; }
+      .stat .lbl { font-size: 32px; line-height: 1.3; color: #1c1917; font-weight: 600; }
+      .live { display: flex; align-items: center; gap: 20px; font-size: 40px; font-weight: 700; color: #0f3d3a; }
+      .dot { width: 26px; height: 26px; border-radius: 50%; background: #115e59; box-shadow: 0 0 0 10px #ccfbf1; }
+      .honest { font-size: 30px; color: #57534e; border-left: 8px solid #e8873a; padding-left: 26px; }
+
+      /* s5 */
+      .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; width: 100%; }
+      .card { background: #fff; border: 3px solid #e7e0d4; border-radius: 28px; padding: 34px 30px; display: flex; flex-direction: column; gap: 18px; min-height: 330px; box-sizing: border-box; }
+      .card .n { font-size: 34px; font-weight: 800; color: #115e59; letter-spacing: 2px; align-self: flex-start; border-bottom: 6px solid #e8873a; padding-bottom: 4px; }
+      .card .t { font-size: 40px; font-weight: 800; color: #0f3d3a; line-height: 1.15; }
+      .card .d { font-size: 28px; color: #57534e; line-height: 1.35; }
+      .card.later { background: #fbf7f0; border-style: dashed; }
+
+      /* s6 */
+      .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 120px; box-sizing: border-box; text-align: center; }
+      .end img { width: 170px; height: 170px; }
+      .end .name { font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif; font-size: 150px; font-weight: 800; color: #0f3d3a; line-height: 1.1; }
+      .end .tag { font-size: 52px; color: #1c1917; font-weight: 600; }
+      .end .url { font-size: 46px; font-weight: 800; color: #fbf7f0; background: #115e59; border-radius: 999px; padding: 18px 48px; }
+      .end .foot { font-size: 26px; color: #57534e; letter-spacing: 2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="65.5">
+      <!-- S1 problem -->
+      <div id="s1" class="scene">
+        <div data-layout-ignore class="glow teal" style="left:-300px; top:-380px"></div>
+        <div data-layout-ignore class="glow red" style="right:-400px; bottom:-500px"></div>
+        <div data-layout-ignore class="ghost" style="font-size:420px; left:-40px; bottom:-90px">OPD</div>
+        <div class="meta"><span>Government clinic · OPD queue</span><span>01 / The problem</span></div>
+        <div class="rule"></div>
+        <div class="content" style="flex-direction:column; align-items:flex-start; justify-content:center; gap:48px">
+          <h1 class="h" id="s1-h" style="max-width:1300px">An hour in the queue. Two minutes with the doctor.</h1>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-label" id="s1-l1">~60 min <span>waiting</span></div><div class="bar wait" id="s1-b1"></div></div>
+            <div class="bar-row"><div class="bar-label" id="s1-l2">~2 min <span>with the doctor</span></div><div class="bar doc" id="s1-b2"></div></div>
+          </div>
+          <div class="lost">
+            <div class="chip" id="s1-c1">Vomiting since yesterday<div class="strike" id="s1-x1"></div></div>
+            <div class="chip" id="s1-c2">The tablet already taken<div class="strike" id="s1-x2"></div></div>
+            <div class="chip" id="s1-c3">The allergy<div class="strike" id="s1-x3"></div></div>
+          </div>
+          <div class="src" id="s1-src">Consultation length: Irving et al., BMJ Open, 2017</div>
+        </div>
+      </div>
+
+      <!-- S2 meet Bolo -->
+      <div id="s2" class="scene">
+        <div data-layout-ignore class="glow teal" style="left:420px; top:-200px"></div>
+        <div data-layout-ignore class="glow saffron" style="left:-300px; bottom:-400px"></div>
+        <div data-layout-ignore class="ghost dev" style="font-size:380px; right:-30px; top:100px">बोलो</div>
+        <div class="meta"><span>Bolo · बोलो · “speak”</span><span>02 / The product</span></div>
+        <div class="rule"></div>
+        <div class="content">
+          <div class="poster" id="s2-poster"><img src="assets/poster-qr.svg" alt="" /><b>स्कैन करें</b></div>
+          <div class="col">
+            <h1 class="h" id="s2-h" style="font-size:80px">Scan. Tap once. <span class="dev">Just speak.</span></h1>
+            <div class="langs" id="s2-langs">
+              <span class="lang">हिंदी</span><span class="lang">English</span><span class="lang">தமிழ்</span><span class="lang">తెలుగు</span><span class="lang">ಕನ್ನಡ</span><span class="lang">മലയാളം</span><span class="lang">বাংলা</span><span class="lang">मराठी</span><span class="lang">ગુજરાતી</span><span class="lang">ਪੰਜਾਬੀ</span><span class="lang">ଓଡ଼ିଆ</span>
+            </div>
+          </div>
+          <div class="phone" id="s2-phone"><img src="assets/01-pick.png" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- S3 how it works -->
+      <div id="s3" class="scene">
+        <div data-layout-ignore class="glow teal" style="left:-300px; top:-400px"></div>
+        <div data-layout-ignore class="glow saffron" style="right:-300px; bottom:-500px"></div>
+        <div class="meta"><span>About a minute, start to finish</span><span>03 / How it works</span></div>
+        <div class="rule"></div>
+        <div class="content" style="flex-direction:column; justify-content:center; gap:40px; padding-top:150px">
+          <div class="trio">
+            <div class="step" id="s3-a"><div class="phone"><img src="assets/03-followup.png" alt="" /></div><b>Short questions</b></div>
+            <div class="step" id="s3-b"><div class="phone" style="border-color:#7f1d1d"><img src="assets/07-red.png" alt="" /></div><b class="red">Danger signs → staff</b></div>
+            <div class="step" id="s3-c"><div class="phone"><img src="assets/05-card.png" alt="" /></div><b>English card for the doctor</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4 used so far -->
+      <div id="s4" class="scene">
+        <div data-layout-ignore class="glow teal" style="right:-300px; top:-400px"></div>
+        <div data-layout-ignore class="glow saffron" style="left:-400px; bottom:-500px"></div>
+        <div data-layout-ignore class="ghost" style="font-size:340px; left:-20px; bottom:-60px">live</div>
+        <div class="meta"><span>Prototype · tested end to end</span><span>04 / How it has been used</span></div>
+        <div class="rule"></div>
+        <div class="content" style="flex-direction:column; align-items:flex-start; justify-content:center; gap:44px">
+          <div class="live" id="s4-live"><div class="dot"></div>Live today at boloo.vercel.app</div>
+          <div class="stats">
+            <div class="stat" id="s4-t1"><div class="num">11</div><div class="lbl">Indian languages to speak and listen in</div></div>
+            <div class="stat" id="s4-t2"><div class="num saf">2</div><div class="lbl">full test intakes, Hindi and Tamil: correct doctor cards</div></div>
+            <div class="stat" id="s4-t3"><div class="num">6</div><div class="lbl">languages where the danger-sign check fired</div></div>
+            <div class="stat" id="s4-t4"><div class="num saf">~2s</div><div class="lbl">for each question to come back</div></div>
+          </div>
+          <div class="honest" id="s4-note">Tested by the maker with scripted conversations. Real patients are next.</div>
+        </div>
+      </div>
+
+      <!-- S5 how it will be used -->
+      <div id="s5" class="scene">
+        <div data-layout-ignore class="glow teal" style="left:-300px; top:-300px"></div>
+        <div data-layout-ignore class="glow saffron" style="right:-400px; bottom:-500px"></div>
+        <div data-layout-ignore class="ghost" style="font-size:300px; right:-40px; bottom:-50px">PHC</div>
+        <div class="meta"><span>Primary health centre pilot</span><span>05 / How it will be used</span></div>
+        <div class="rule"></div>
+        <div class="content" style="flex-direction:column; align-items:flex-start; justify-content:center; gap:48px">
+          <h1 class="h" id="s5-h">Next: one clinic, one morning queue.</h1>
+          <div class="road">
+            <div class="card" id="s5-r1"><div class="n">01</div><div class="t">Poster at the door</div><div class="d">Patients scan while they wait.</div></div>
+            <div class="card" id="s5-r2"><div class="n">02</div><div class="t">Tablet at the desk</div><div class="d">For patients without a phone.</div></div>
+            <div class="card" id="s5-r3"><div class="n">03</div><div class="t">Doctors rate each card</div><div class="d">Useful, partly useful or wrong.</div></div>
+            <div class="card later" id="s5-r4"><div class="n">LATER</div><div class="t">ABDM · eSanjeevani</div><div class="d">Cards sent to clinic systems, with consent.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S6 end -->
+      <div id="s6" class="scene">
+        <div data-layout-ignore class="glow teal" style="left:50%; top:50%; margin:-550px 0 0 -550px"></div>
+        <div data-layout-ignore class="ghost" style="font-size:240px; left:-20px; top:40px">11 languages</div>
+        <div class="end">
+          <img id="s6-logo" src="assets/icon.svg" alt="" />
+          <div class="name" id="s6-name">बोलो</div>
+          <div class="tag" id="s6-tag">Tell the doctor, in your own language.</div>
+          <div class="url" id="s6-url">boloo.vercel.app</div>
+          <div class="foot" id="s6-foot">SCALER × WISPR · INDIA RUNS ON VOICE · HEALTHCARE</div>
+        </div>
+      </div>
+
+      <!-- captions -->
+      <div id="c1" class="cap clip" data-start="0.5" data-duration="12.3" data-track-index="20">An hour in the queue, two minutes with the doctor. Things get missed.</div>
+      <div id="c2" class="cap clip" data-start="13.6" data-duration="10.1" data-track-index="20">Bolo means “speak”. Scan the QR code and talk, in any of 11 Indian languages.</div>
+      <div id="c3" class="cap clip" data-start="24.5" data-duration="10.2" data-track-index="20">Short questions. Danger signs go straight to staff. A clear English card for the doctor.</div>
+      <div id="c4" class="cap clip" data-start="35.5" data-duration="10.5" data-track-index="20">Live today. In testing: correct cards in Hindi and Tamil, danger check in 6 languages.</div>
+      <div id="c5" class="cap clip" data-start="46.9" data-duration="11.3" data-track-index="20">Next: a PHC pilot. Poster at the door, tablet at the desk, doctors rating every card.</div>
+
+      <!-- narration -->
+      <audio id="a1" data-start="0.5" data-track-index="10" data-duration="12.2" src="audio/n1.wav"></audio>
+      <audio id="a2" data-start="13.6" data-track-index="11" data-duration="9.95" src="audio/n2.wav"></audio>
+      <audio id="a3" data-start="24.5" data-track-index="10" data-duration="10.05" src="audio/n3.wav"></audio>
+      <audio id="a4" data-start="35.5" data-track-index="11" data-duration="10.4" src="audio/n4.wav"></audio>
+      <audio id="a5" data-start="46.9" data-track-index="10" data-duration="11.2" src="audio/n5.wav"></audio>
+      <audio id="a6" data-start="59.6" data-track-index="11" data-duration="2.95" src="audio/n6.wav"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      function cut(from, to, T, kind) {
+        if (kind === "push") {
+          tl.fromTo(to, { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.7, ease: "power3.out", immediateRender: false }, T);
+        } else if (kind === "rise") {
+          tl.fromTo(to, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", immediateRender: false }, T);
+        } else {
+          tl.fromTo(to, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.7, ease: "sine.inOut", immediateRender: false }, T);
+        }
+        tl.set(from, { opacity: 0 }, T + 0.75);
+      }
+      function head(s, T) {
+        tl.from(s + " .rule", { scaleX: 0, duration: 0.8, ease: "power3.inOut" }, T);
+        tl.from(s + " .meta", { y: -20, opacity: 0, duration: 0.5, ease: "power2.out" }, T);
+      }
+
+      tl.to(".ghost", { x: -60, duration: 65.5, ease: "none" }, 0);
+      tl.to(".glow", { scale: 1.12, duration: 3.5, ease: "sine.inOut", yoyo: true, repeat: 17 }, 0);
+
+      // S1 0 - 13.3
+      head("#s1", 0.15);
+      tl.from("#s1-h", { y: 60, opacity: 0, duration: 0.8, ease: "expo.out" }, 0.3);
+      tl.from("#s1-l1", { x: -40, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.2);
+      tl.from("#s1-b1", { scaleX: 0, duration: 1.8, ease: "power1.inOut" }, 1.3);
+      tl.from("#s1-l2", { x: -40, opacity: 0, duration: 0.5, ease: "power2.out" }, 3.3);
+      tl.from("#s1-b2", { scaleX: 0, duration: 0.35, ease: "back.out(2)" }, 3.5);
+      tl.from("#s1-c1", { y: 40, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 6.2);
+      tl.from("#s1-x1", { scaleX: 0, duration: 0.45, ease: "power2.inOut" }, 7.0);
+      tl.from("#s1-c2", { y: 40, opacity: 0, duration: 0.5, ease: "circ.out" }, 7.6);
+      tl.from("#s1-x2", { scaleX: 0, duration: 0.45, ease: "power2.inOut" }, 9.0);
+      tl.from("#s1-c3", { y: 40, opacity: 0, duration: 0.5, ease: "expo.out" }, 9.6);
+      tl.from("#s1-x3", { scaleX: 0, duration: 0.45, ease: "power2.inOut" }, 10.8);
+      tl.from("#s1-src", { opacity: 0, duration: 0.6, ease: "sine.out" }, 4.2);
+
+      // S2 13.3 - 24.2
+      cut("#s1", "#s2", 13.3, "push");
+      head("#s2", 13.5);
+      tl.from("#s2-poster", { rotation: -6, y: 80, opacity: 0, duration: 0.9, ease: "back.out(1.5)" }, 13.7);
+      tl.from("#s2-h", { y: 50, opacity: 0, duration: 0.7, ease: "expo.out" }, 15.6);
+      tl.from("#s2-phone", { y: 160, opacity: 0, duration: 0.9, ease: "power3.out" }, 17.2);
+      tl.from("#s2-langs .lang", { y: 24, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.12 }, 19.4);
+
+      // S3 24.2 - 35.2
+      cut("#s2", "#s3", 24.2, "rise");
+      head("#s3", 24.4);
+      tl.from("#s3-a", { y: 120, opacity: 0, duration: 0.8, ease: "power3.out" }, 24.6);
+      tl.from("#s3-b", { scale: 0.85, opacity: 0, duration: 0.7, ease: "back.out(1.6)" }, 27.6);
+      tl.from("#s3-c", { x: 120, opacity: 0, duration: 0.8, ease: "expo.out" }, 30.8);
+
+      // S4 35.2 - 46.6
+      cut("#s3", "#s4", 35.2, "push");
+      head("#s4", 35.4);
+      tl.from("#s4-live", { x: -50, opacity: 0, duration: 0.6, ease: "expo.out" }, 35.6);
+      tl.to("#s4 .dot", { scale: 1.25, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 15 }, 36.2);
+      tl.from("#s4-t1", { y: 60, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 37.0);
+      tl.from("#s4-t2", { y: 60, opacity: 0, duration: 0.5, ease: "power3.out" }, 38.6);
+      tl.from("#s4-t3", { y: 60, opacity: 0, duration: 0.5, ease: "circ.out" }, 41.6);
+      tl.from("#s4-t4", { y: 60, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 43.0);
+      tl.from("#s4-note", { opacity: 0, y: 20, duration: 0.6, ease: "sine.out" }, 44.0);
+
+      // S5 46.6 - 58.8
+      cut("#s4", "#s5", 46.6, "rise");
+      head("#s5", 46.8);
+      tl.from("#s5-h", { y: 50, opacity: 0, duration: 0.7, ease: "expo.out" }, 47.0);
+      tl.from("#s5-r1", { y: 70, opacity: 0, duration: 0.55, ease: "power3.out" }, 49.4);
+      tl.from("#s5-r2", { y: 70, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 51.4);
+      tl.from("#s5-r3", { y: 70, opacity: 0, duration: 0.55, ease: "circ.out" }, 54.6);
+      tl.from("#s5-r4", { y: 70, opacity: 0, duration: 0.55, ease: "expo.out" }, 56.4);
+
+      // S6 58.8 - 65.5
+      cut("#s5", "#s6", 58.8, "fade");
+      tl.from("#s6-logo", { scale: 0.6, opacity: 0, duration: 0.7, ease: "back.out(1.7)" }, 59.0);
+      tl.from("#s6-name", { y: 40, opacity: 0, duration: 0.8, ease: "expo.out" }, 59.3);
+      tl.from("#s6-tag", { y: 30, opacity: 0, duration: 0.6, ease: "power2.out" }, 60.6);
+      tl.from("#s6-url", { scale: 0.85, opacity: 0, duration: 0.6, ease: "back.out(1.6)" }, 61.8);
+      tl.from("#s6-foot", { opacity: 0, duration: 0.8, ease: "sine.out" }, 62.4);
+      tl.to("#s6 .end", { opacity: 0, duration: 1.0, ease: "power1.in" }, 64.4);
+
+      [["#c1",0.5],["#c2",13.6],["#c3",24.5],["#c4",35.5],["#c5",46.9]].forEach(function (c) {
+        tl.from(c[0], { opacity: 0, y: 16, duration: 0.35, ease: "power2.out" }, c[1]);
+      });
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { LANGUAGES, fromDetected, type Language } from "@/lib/languages";
-import { mergeFields, type Fields, type Reply, type Turn } from "@/lib/intake";
+import { keepSeverityOnlyIfRated, mergeFields, type Fields, type Reply, type Turn } from "@/lib/intake";
 import { DoctorCard } from "./DoctorCard";
 import { Recorder } from "./recorder";
 
@@ -179,10 +179,8 @@ export default function Intake() {
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ lang: L.code, history: hist }),
         });
-        if (res.ok) {
-          const { fields: f } = (await res.json()) as { fields: Fields };
-          setFields(mergeFields(base, f));
-        }
+        const f = res.ok ? ((await res.json()) as { fields: Fields }).fields : {};
+        setFields(keepSeverityOnlyIfRated(mergeFields(base, f), hist));
       } finally {
         setPreparing(false);
       }

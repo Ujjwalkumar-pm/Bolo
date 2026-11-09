@@ -238,6 +238,16 @@ export function keepSpeakerOnlyIfSaid(f: Fields, history: Turn[]): Fields {
   return said ? f : { ...f, speaker: null };
 }
 
+// Severity must be the patient's own 1-5 rating, never guessed from words like "mild".
+const RATED_OUT_OF_FIVE = /(^|\D)[1-5]\s*(\/|out of|में से|mein se)\s*(5|five|पाँच|पांच)(\D|$)/i;
+
+export function keepSeverityOnlyIfRated(f: Fields, history: Turn[]): Fields {
+  if (f.severity == null) return f;
+  const asked = history.some((t) => t.role === "app" && looksLikeSeverityQuestion(t.text));
+  const volunteered = history.some((t) => t.role === "patient" && RATED_OUT_OF_FIVE.test(t.text));
+  return asked || volunteered ? f : { ...f, severity: null };
+}
+
 // A "Denies X" note is only allowed if X actually came up in the conversation.
 const SYMPTOM_WORDS: Record<string, RegExp> = {
   fever: /fever|temperature|bukhar|बुखार|ताप|காய்ச்சல்|జ్వర|ಜ್ವರ|പനി|জ্বর|તાવ|ਬੁਖ|ଜ୍ୱର/i,

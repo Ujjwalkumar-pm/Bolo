@@ -176,3 +176,21 @@ describe("script and quote checks", () => {
     expect(sensibleQuote({ patientQuote: "Bas itna hi." }, h).patientQuote).toBe("teen din se pet ke neeche dard hai");
   });
 });
+
+import { keepSeverityOnlyIfRated } from "@/lib/intake";
+describe("keepSeverityOnlyIfRated", () => {
+  const p = (t: string) => ({ role: "patient" as const, text: t });
+  const a = (t: string) => ({ role: "app" as const, text: t });
+  it("drops a severity the model guessed from 'mild'", () => {
+    const h = [a("வணக்கம், என்ன பிரச்சனை?"), p("ஒரு வாரமா இருமல், ராத்திரி லேசா காய்ச்சல்"), a("ஏதாவது மருந்து ஒவ்வாமை இருக்கா?"), p("பெனிசிலின் அலர்ஜி")];
+    expect(keepSeverityOnlyIfRated({ severity: 2 }, h).severity).toBeNull();
+  });
+  it("keeps it when the app asked for a 1 to 5 rating", () => {
+    expect(keepSeverityOnlyIfRated({ severity: 4 }, [a("दर्द कितना है, 1 से 5 में?"), p("4")]).severity).toBe(4);
+    expect(keepSeverityOnlyIfRated({ severity: 3 }, [a("எவ்வளவு வலி, ஒன்று முதல் ஐந்து வரை?"), p("மூணு")]).severity).toBe(3);
+  });
+  it("keeps it when the patient rated it out of 5 unasked", () => {
+    expect(keepSeverityOnlyIfRated({ severity: 4 }, [a("What is the problem?"), p("Headache, about 4 out of 5")]).severity).toBe(4);
+    expect(keepSeverityOnlyIfRated({ severity: 3 }, [a("क्या तकलीफ़ है?"), p("pet dard 3/5 hai")]).severity).toBe(3);
+  });
+});

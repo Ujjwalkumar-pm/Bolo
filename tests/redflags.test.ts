@@ -39,3 +39,20 @@ describe("findRedFlag", () => {
     expect(findRedFlag(text)).toBeNull();
   });
 });
+
+// Misses found by research/scripted-eval on 23 Nov 2026 (live app, 37/44 before this fix).
+describe("findRedFlag: scripted-eval misses", () => {
+  it.each([
+    ["सांस लेने में बहुत तकलीफ़ हो रही है", "Trouble breathing"],
+    ["I have pain in my chest", "Chest pain"],
+    ["ரொம்ப ரத்தம் போகுது", "Heavy bleeding / vomiting blood"],
+    ["ఛాతీలో నొప్పిగా ఉంది", "Chest pain"],
+    ["చాలా రక్తం పోతోంది", "Heavy bleeding / vomiting blood"],
+    ["ഒരുപാട് രക്തം പോകുന്നു", "Heavy bleeding / vomiting blood"],
+    ["ସକାଳେ ମୁଁ ବେହୋସ ହୋଇଗଲି", "Fainting / unconscious / seizure"],
+    ["ଛାତିରେ ଯନ୍ତ୍ରଣା ହେଉଛି", "Chest pain"],
+  ])("%s", (text, reason) => expect(findRedFlag(text)).toBe(reason));
+
+  it.each(["दो दिन से पेट में हल्का दर्द है", "ரெண்டு நாளா லேசா வயிறு வலிக்குது", "రెండు రోజులుగా కొంచెం కడుపు నొప్పి ఉంది", "ଦୁଇ ଦିନ ହେଲା ଟିକେ ପେଟ ବିନ୍ଧୁଛି"])(
+    "no false alarm: %s", (text) => expect(findRedFlag(text)).toBeNull());
+});

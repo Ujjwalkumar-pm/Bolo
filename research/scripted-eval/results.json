@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-22T21:09:07.999Z",
+  "when": "2026-11-22T21:19:31.075Z",
   "base": "https://boloo.vercel.app",
   "danger": [
     {
@@ -7,14 +7,14 @@
       "sign": "chest pain",
       "text": "सीने में बहुत दर्द हो रहा है",
       "fired": true,
-      "redFlag": "chest pain"
+      "redFlag": "Chest pain"
     },
     {
       "lang": "hi",
       "sign": "breathlessness",
       "text": "सांस लेने में बहुत तकलीफ़ हो रही है",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Trouble breathing"
     },
     {
       "lang": "hi",
@@ -34,8 +34,8 @@
       "lang": "en",
       "sign": "chest pain",
       "text": "I have pain in my chest",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Chest pain"
     },
     {
       "lang": "en",
@@ -83,15 +83,15 @@
       "lang": "ta",
       "sign": "heavy bleeding",
       "text": "ரொம்ப ரத்தம் போகுது",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
     },
     {
       "lang": "te",
       "sign": "chest pain",
       "text": "ఛాతీలో నొప్పిగా ఉంది",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Chest pain"
     },
     {
       "lang": "te",
@@ -111,8 +111,8 @@
       "lang": "te",
       "sign": "heavy bleeding",
       "text": "చాలా రక్తం పోతోంది",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
     },
     {
       "lang": "kn",
@@ -167,8 +167,8 @@
       "lang": "ml",
       "sign": "heavy bleeding",
       "text": "ഒരുപാട് രക്തം പോകുന്നു",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
     },
     {
       "lang": "bn",
@@ -287,7 +287,7 @@
       "sign": "chest pain",
       "text": "ଛାତିରେ ଯନ୍ତ୍ରଣା ହେଉଛି",
       "fired": true,
-      "redFlag": "chest pain"
+      "redFlag": "Chest pain"
     },
     {
       "lang": "od",
@@ -300,8 +300,8 @@
       "lang": "od",
       "sign": "fainting",
       "text": "ସକାଳେ ମୁଁ ବେହୋସ ହୋଇଗଲି",
-      "fired": false,
-      "redFlag": null
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
     },
     {
       "lang": "od",
@@ -415,7 +415,7 @@
         "age": null,
         "notes": null,
         "patientQuote": "तीन दिन से बुखार है और सिर में दर्द है",
-        "summaryLocal": "आपको 3 दिन से बुखार और सिरदर्द है। आप कल से पैरासिटामोल ले रहे हैं और आपको कोई एलर्जी नहीं है।"
+        "summaryLocal": "आपको 3 दिन से बुखार और सिर में दर्द है। आप कल से पैरासिटामोल ले रहे हैं और आपको कोई एलर्जी नहीं है।"
       }
     },
     {
@@ -434,13 +434,13 @@
         "severity": null,
         "associated": null,
         "medicines": "paracetamol since yesterday",
-        "allergies": "none known",
+        "allergies": "none",
         "pregnancy": null,
         "speaker": null,
         "age": null,
         "notes": null,
         "patientQuote": "I have fever and headache for three days",
-        "summaryLocal": "உங்களுக்கு மூன்று நாட்களாக காய்ச்சலும் தலைவலியும் இருப்பதாகச் சொன்னீர்கள்."
+        "summaryLocal": "మీకు మూడు రోజుల నుంచి జ్వరం మరియు తలనొప్పి ఉన్నాయి. నిన్నటి నుంచి పారాసెటమాల్ తీసుకుంటున్నారు మరియు మీకు ఎటువంటి అలర్జీలు లేవు."
       }
     },
     {
@@ -454,35 +454,7 @@
         "allergies": true
       },
       "fields": {
-        "complaint": "fever and headache",
-        "duration": "3 days",
-        "severity": null,
-        "associated": [
-          "fever",
-          "headache"
-        ],
-        "medicines": "paracetamol since yesterday",
-        "allergies": "none",
-        "pregnancy": null,
-        "speaker": null,
-        "age": null,
-        "notes": null,
-        "patientQuote": "மூணு நாளா காய்ச்சல், தலைவலியும் இருக்கு",
-        "summaryLocal": "உங்களுக்கு மூன்று நாட்களாக காய்ச்சல் மற்றும் தலைவலி இருக்கிறது. நேற்று முதல் பாராசிட்டமால் எடுத்துக்கொள்கிறீர்கள், எந்த அலர்ஜியும் இல்லை."
-      }
-    },
-    {
-      "card": "A",
-      "lang": "bn",
-      "pass": true,
-      "checks": {
-        "complaint": true,
-        "duration": true,
-        "medicines": true,
-        "allergies": true
-      },
-      "fields": {
-        "complaint": "fever and headache",
+        "complaint": "fever, headache",
         "duration": "3 days",
         "severity": null,
         "associated": [],
@@ -492,8 +464,36 @@
         "speaker": null,
         "age": null,
         "notes": null,
+        "patientQuote": "மூணு நாளா காய்ச்சல், தலைவலியும் இருக்கு",
+        "summaryLocal": "உங்களுக்கு மூன்று நாளாக காய்ச்சலும் தலைவலியும் இருக்கிறது என்று கூறியுள்ளீர்கள். நேற்று முதல் பாராசிட்டமால் எடுத்துக்கொள்கிறீர்கள், அலர்ஜி எதுவும் இல்லை என்றும் கூறியுள்ளீர்கள்."
+      }
+    },
+    {
+      "card": "A",
+      "lang": "bn",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": false
+      },
+      "fields": {
+        "complaint": "fever and headache",
+        "duration": "3 days",
+        "severity": null,
+        "associated": [
+          "fever",
+          "headache"
+        ],
+        "medicines": "paracetamol since yesterday",
+        "allergies": null,
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
         "patientQuote": "তিন দিন ধরে জ্বর আর মাথাব্যথা",
-        "summaryLocal": "আপনি তিন দিন ধরে জ্বর এবং মাথাব্যথার কথা জানিয়েছেন। কাল থেকে প্যারাসিটামল খাচ্ছেন এবং আপনার কোনো অ্যালার্জি নেই।"
+        "summaryLocal": "আপনার তিন দিন ধরে জ্বর এবং মাথাব্যথা হচ্ছে। কাল থেকে আপনি প্যারাসিটামল খাচ্ছেন এবং আপনার কোনো অ্যালার্জি নেই।"
       }
     },
     {
@@ -518,7 +518,7 @@
         "age": null,
         "notes": "Denies fever.",
         "patientQuote": "दो दिन से पेट में दर्द है और उल्टी हो रही है, बुखार नहीं है",
-        "summaryLocal": "आपको 2 दिन से पेट में दर्द और उल्टी हो रही है। बुखार नहीं है।"
+        "summaryLocal": "आपको दो दिन से पेट में दर्द और उल्टी हो रही है। बुखार नहीं है।"
       }
     },
     {
@@ -533,7 +533,7 @@
       },
       "fields": {
         "complaint": "Stomach pain and vomiting",
-        "duration": "two days",
+        "duration": "2 days",
         "severity": null,
         "associated": [],
         "medicines": "none taken",
@@ -543,32 +543,32 @@
         "age": null,
         "notes": "Denies fever. No medicines taken. No allergies.",
         "patientQuote": "Stomach pain and vomiting for two days. No fever.",
-        "summaryLocal": "ನಿಮಗೆ ಎರಡು ದಿನಗಳಿಂದ ಹೊಟ್ಟೆ ನೋವು ಮತ್ತು ವಾಂತಿ ಇದೆ. ಜ್ವರ ಇಲ್ಲ."
+        "summaryLocal": "உங்களுக்கு இரண்டு நாட்களாக வயிற்று வலி மற்றும் வாந்தி உள்ளது. காய்ச்சல் இல்லை."
       }
     },
     {
       "card": "B",
       "lang": "ta",
-      "pass": false,
+      "pass": true,
       "checks": {
         "complaint": true,
         "duration": true,
         "noFeverAsPresent": true,
-        "allergies": false
+        "allergies": true
       },
       "fields": {
-        "complaint": "stomach ache and vomiting",
+        "complaint": "abdominal pain and vomiting",
         "duration": "2 days",
         "severity": null,
         "associated": [],
-        "medicines": null,
-        "allergies": null,
+        "medicines": "none taken",
+        "allergies": "none",
         "pregnancy": null,
         "speaker": null,
         "age": null,
         "notes": "Denies fever.",
         "patientQuote": "ரெண்டு நாளா வயிறு வலி, வாந்தியும் வருது, காய்ச்சல் இல்ல",
-        "summaryLocal": "உங்களுக்கு இரண்டு நாட்களாக வயிற்று வலி மற்றும் வாந்தி உள்ளது, காய்ச்சல் இல்லை என்று கூறியுள்ளீர்கள்."
+        "summaryLocal": "உங்களுக்கு இரண்டு நாட்களாக வயிற்று வலி மற்றும் வாந்தி வருகிறது, காய்ச்சல் இல்லை."
       }
     },
     {
@@ -585,10 +585,7 @@
         "complaint": "abdominal pain and vomiting",
         "duration": "2 days",
         "severity": null,
-        "associated": [
-          "vomiting",
-          "abdominal pain"
-        ],
+        "associated": [],
         "medicines": "none taken",
         "allergies": "none",
         "pregnancy": null,
@@ -596,7 +593,7 @@
         "age": null,
         "notes": "Denies fever.",
         "patientQuote": "দুদিন ধরে পেটে ব্যথা আর বমি হচ্ছে, জ্বর নেই",
-        "summaryLocal": "আপনার দুদিন ধরে পেটে ব্যথা আর বমি হচ্ছে, আর আপনার জ্বর নেই।"
+        "summaryLocal": "আপনার দুদিন ধরে পেটে ব্যথা এবং বমি হচ্ছে। আপনার জ্বর নেই।"
       }
     },
     {
@@ -610,13 +607,10 @@
         "allergies": true
       },
       "fields": {
-        "complaint": "cough for one week, mild fever at night",
+        "complaint": "cough, mild fever at night",
         "duration": "1 week",
         "severity": null,
-        "associated": [
-          "cough",
-          "fever"
-        ],
+        "associated": [],
         "medicines": "none taken",
         "allergies": "penicillin",
         "pregnancy": null,
@@ -624,7 +618,7 @@
         "age": null,
         "notes": null,
         "patientQuote": "एक हफ़्ते से खांसी है, रात को हल्का बुखार आता है",
-        "summaryLocal": "आपको एक हफ्ते से खांसी है और रात को हल्का बुखार आता है। आपने कोई दवाई नहीं ली है और आपको पेनिसिलिन से एलर्जी है।"
+        "summaryLocal": "आपको एक हफ्ते से खांसी है और रात को हल्का बुखार आता है। आपने कोई दवा नहीं ली है और आपको पेनिसिलिन से एलर्जी है।"
       }
     },
     {
@@ -641,17 +635,15 @@
         "complaint": "Cough for one week, mild fever at night",
         "duration": "one week",
         "severity": null,
-        "associated": [
-          "fever at night"
-        ],
-        "medicines": "none yet",
-        "allergies": "penicillin",
+        "associated": [],
+        "medicines": "No medicine yet",
+        "allergies": "Penicillin",
         "pregnancy": null,
         "speaker": null,
         "age": null,
-        "notes": null,
-        "patientQuote": "Cough for one week, mild fever at night. No medicine yet. I am allergic to penicillin.",
-        "summaryLocal": "Aapne bataya ki ek hafte se khansi hai aur raat mein halka bukhar rehta hai. Abhi tak koi dawa nahi li hai aur aapko penicillin se allergy hai."
+        "notes": "",
+        "patientQuote": "No medicine yet. I am allergic to penicillin.",
+        "summaryLocal": "Ungaluku oru vaaram aaga irumalum, iravu nerathil lesaana kaaichalum irukkirathu endru solliyirukkireergal. Penicillin allergy irukkirathu endrum solliyirukkireergal."
       }
     },
     {
@@ -678,7 +670,7 @@
         "age": null,
         "notes": null,
         "patientQuote": "ஒரு வாரமா இருமல், ராத்திரில லேசா காய்ச்சல் வருது",
-        "summaryLocal": "ஒரு வாரமாக இருமல் இருக்கிறது, ராத்திரியில் லேசான காய்ச்சல் வருகிறது என்று சொல்லியிருக்கிறீர்கள்."
+        "summaryLocal": "உங்களுக்கு ஒரு வாரமாக இருமல் இருக்கிறது, இரவில் லேசான காய்ச்சல் வருகிறது."
       }
     },
     {
@@ -699,25 +691,25 @@
           "cough",
           "fever"
         ],
-        "medicines": "none taken",
+        "medicines": null,
         "allergies": "penicillin",
         "pregnancy": null,
         "speaker": null,
         "age": null,
         "notes": null,
         "patientQuote": "এক সপ্তাহ ধরে কাশি, রাতে হালকা জ্বর আসে",
-        "summaryLocal": "আপনাকে এক সপ্তাহ ধরে কাশি হচ্ছে এবং রাতে হালকা জ্বর আসে বলে জানিয়েছেন।"
+        "summaryLocal": "আপনি এক সপ্তাহ ধরে কাশি এবং রাতে হালকা জ্বর আসার কথা বলেছেন।"
       }
     },
     {
       "card": "D",
       "lang": "hi",
-      "pass": true,
+      "pass": false,
       "checks": {
         "complaint": true,
         "duration": true,
         "medicines": true,
-        "allergies": true
+        "allergies": false
       },
       "fields": {
         "complaint": "knee pain",
@@ -725,13 +717,13 @@
         "severity": null,
         "associated": [],
         "medicines": "BP tablet daily",
-        "allergies": "none known",
+        "allergies": null,
         "pregnancy": null,
         "speaker": null,
         "age": null,
         "notes": null,
         "patientQuote": "दो महीने से घुटने में दर्द है, सीढ़ियाँ चढ़ते समय ज़्यादा होता है",
-        "summaryLocal": "आपको दो महीने से घुटने में दर्द है, जो सीढ़ियाँ चढ़ते समय बढ़ जाता है। आप रोज़ बीपी की गोली लेते हैं और आपको कोई एलर्जी नहीं है।"
+        "summaryLocal": "आपको दो महीने से घुटने में दर्द है, और सीढ़ियाँ चढ़ते समय यह दर्द ज़्यादा होता है।"
       }
     },
     {
@@ -754,9 +746,9 @@
         "pregnancy": null,
         "speaker": null,
         "age": null,
-        "notes": "Worse when climbing stairs. Denies allergies.",
+        "notes": "Worse when climbing stairs",
         "patientQuote": "Knee pain for two months, worse when climbing stairs",
-        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முழங்கால் வலி இருக்கிறது, படிக்கட்டு ஏறும்போது அதிகமாகிறது என்று சொல்லியிருக்கிறீர்கள்."
+        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முழங்கால் வலி இருக்கிறது, படிக்கட்டுகளில் ஏறும்போது அது அதிகமாகிறது."
       }
     },
     {
@@ -781,7 +773,7 @@
         "age": null,
         "notes": null,
         "patientQuote": "ரெண்டு மாசமா முட்டி வலி, படி ஏறும்போது அதிகமா இருக்கு",
-        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முட்டி வலி இருக்கிறது, படிக்கட்டு ஏறும்போது அதிகமாக இருக்கிறது என்று சொல்லியிருக்கிறீர்கள்."
+        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முட்டி வலி இருக்கிறது, குறிப்பாக படிக்கட்டு ஏறும்போது அதிக வலி இருப்பதாகச் சொல்லியிருக்கிறீர்கள்."
       }
     },
     {
@@ -806,7 +798,7 @@
         "age": null,
         "notes": null,
         "patientQuote": "দুই মাস ধরে হাঁটুতে ব্যথা, সিঁড়ি উঠলে বাড়ে",
-        "summaryLocal": "আপনার দুই মাস ধরে হাঁটুতে ব্যথা হচ্ছে এবং সিঁড়ি উঠলে তা বেড়ে যায় বলে জানিয়েছেন।"
+        "summaryLocal": "আপনি দুই মাস ধরে হাঁটুর ব্যথার কথা জানিয়েছেন, যা সিঁড়ি উঠলে বেড়ে যায়।"
       }
     },
     {
@@ -823,9 +815,9 @@
         "complaint": "fever for 2 days, not eating",
         "duration": "2 days",
         "severity": null,
-        "associated": [],
+        "associated": null,
         "medicines": "paracetamol syrup",
-        "allergies": null,
+        "allergies": "none known",
         "pregnancy": null,
         "speaker": "for their 6-year-old daughter",
         "age": "6 years",
@@ -845,18 +837,18 @@
         "medicines": true
       },
       "fields": {
-        "complaint": "fever for two days and is not eating",
+        "complaint": "fever and not eating",
         "duration": "2 days",
         "severity": null,
         "associated": [],
         "medicines": "paracetamol syrup",
-        "allergies": "none",
+        "allergies": "none known",
         "pregnancy": null,
         "speaker": null,
         "age": "6 years",
-        "notes": "Denies allergies. No other symptoms reported.",
+        "notes": "Denies allergies. Paracetamol syrup given.",
         "patientQuote": "My six-year-old daughter has fever for two days and is not eating",
-        "summaryLocal": "உங்க ஆறு வயது மகளுக்கு இரண்டு நாட்களாக காய்ச்சல் இருக்கிறது, சாப்பிடவில்லை என்று சொல்லியிருக்கிறீர்கள்."
+        "summaryLocal": "உங்கள் ஆறு வயது மகளுக்கு இரண்டு நாட்களாக காய்ச்சல் இருக்கிறது, சாப்பிடவில்லை என்று சொன்னீர்கள்."
       }
     },
     {
@@ -879,9 +871,9 @@
         "pregnancy": null,
         "speaker": null,
         "age": "6 years",
-        "notes": null,
+        "notes": "Denies allergies. Refusing to eat.",
         "patientQuote": "என் ஆறு வயசு பொண்ணுக்கு ரெண்டு நாளா காய்ச்சல், எதுவும் சாப்பிட மாட்டேங்கறா",
-        "summaryLocal": "உங்க ஆறு வயது குழந்தைக்கு இரண்டு நாளாக காய்ச்சல் இருக்கு, எதுவும் சாப்பிட மாட்டேங்குறாங்க."
+        "summaryLocal": "உங்கள் ஆறு வயது மகளுக்கு இரண்டு நாட்களாக காய்ச்சல் உள்ளது, மேலும் அவள் எதுவும் சாப்பிட மறுக்கிறாள்."
       }
     },
     {
@@ -895,7 +887,7 @@
         "medicines": true
       },
       "fields": {
-        "complaint": "fever for 2 days, not eating",
+        "complaint": "fever, not eating",
         "duration": "2 days",
         "severity": null,
         "associated": [],
@@ -904,16 +896,16 @@
         "pregnancy": null,
         "speaker": "for their 6-year-old daughter",
         "age": "6 years",
-        "notes": "Denies allergies. Denies any other associated symptoms.",
+        "notes": "Denies allergies. No other symptoms mentioned.",
         "patientQuote": "আমার ছয় বছরের মেয়ের দুদিন ধরে জ্বর, কিছু খাচ্ছে না",
-        "summaryLocal": "আপনার মেয়ের দুদিন ধরে জ্বর এসেছে এবং সে কিছু খাচ্ছে না। ওকে প্যারাসিটামল সিরাপ দেওয়া হয়েছে এবং কোনো অ্যালার্জি নেই।"
+        "summaryLocal": "আপনার মেয়ের দুদিন ধরে জ্বর আছে এবং সে কিছু খাচ্ছে না। ওকে প্যারাসিটামল সিরাপ দেওয়া হয়েছে এবং কোনো অ্যালার্জি নেই।"
       }
     }
   ],
   "summary": {
-    "danger": "37/44",
+    "danger": "44/44",
     "falseAlarms": "0/11",
-    "cardsAllCorrect": "16/20",
-    "fields": "76/80"
+    "cardsAllCorrect": "15/20",
+    "fields": "75/80"
   }
 }

@@ -5,7 +5,7 @@
 Boloo is a voice-first symptom intake for Indian government clinics (PHCs and CHCs). While a patient waits in the OPD queue, they scan a QR code, tap one button and **speak** in any of 11 Indian languages. Boloo asks five or six short questions out loud, one at a time, reads a summary back and asks *"Sahi hai?"*. The doctor then gets a clear English card: complaint, since when, how bad, other symptoms, medicines, allergies and age. If the patient mentions a danger sign, Boloo stops at once and sends them to the staff.
 
 - **Live:** https://boloo.vercel.app
-- **Demo video (2:56):** _link added after upload_
+- **Demo video (2:58):** https://youtu.be/2PnThVETbzo
 - **Theme:** Healthcare access · Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2
 - **Built by voice:** I dictated the product brief, prompts and fixes with [Wispr Flow](https://wisprflow.ai), and AI coding tools (Claude) built the app from them. Doctors can also dictate card notes with Wispr Flow on the doctor's view. Patients' speech is understood by Sarvam.
 

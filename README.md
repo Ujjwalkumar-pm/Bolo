@@ -88,7 +88,7 @@ The same scripts were used to find and fix misses, so the clinic pilot is the re
 
 ## How it's built
 
-<p align="center"><img src="docs/images/architecture@2x.png" alt="How Boloo is built: speech-to-text, a plain-code danger check before the AI, Sarvam chat and voice, then accuracy guards and the English card" width="100%"></p>
+<p align="center"><img src="docs/images/architecture@2x.png" alt="How Boloo is built: the patient flow (Sarvam speech, a plain-code danger check, Sarvam chat and voice, accuracy guards, English card), the doctor dictating notes with Wispr Flow, and Boloo itself built by voice with Wispr Flow and AI coding tools" width="100%"></p>
 
 Next.js 16 · TypeScript · Tailwind · Zod. All Sarvam calls run on the server, so the key never reaches the browser.
 

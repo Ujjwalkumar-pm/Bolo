@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+.vercel
+video
+launch
+launch-916
+poster
+research
+Boloo
+Boloo - 2nd Submit
+Boloo - 3rd Submit
+*.docx

@@ -23,7 +23,13 @@ Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare trac
 ## Stack
 Next.js 16 · TypeScript · Tailwind · [Sarvam AI](https://sarvam.ai) (`saarika:v2.5` speech-to-text, `sarvam-105b` chat, `bulbul:v3` voice). All Sarvam calls run on the server, so the key never reaches the browser.
 
-## Run locally
+## Run with Docker (one command)
+```bash
+docker compose up --build
+```
+Open http://localhost:3000. The app starts without any keys and shows "Voice key not set". To turn on voice, copy `.env.example` to `.env`, put in your Sarvam key, and run the command again.
+
+## Run locally without Docker
 ```bash
 npm install --legacy-peer-deps
 echo "SARVAM_API_KEY=your_key" > .env.local

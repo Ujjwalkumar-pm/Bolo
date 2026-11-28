@@ -65,6 +65,13 @@ export default function Intake() {
   const [micBlocked, setMicBlocked] = useState(false);
   const [startMsg, setStartMsg] = useState<"" | "nohear" | "mic" | "error">("");
   const clinic = useSyncExternalStore(noSubscribe, readClinic, () => false);
+  const [keyMissing, setKeyMissing] = useState(false);
+  useEffect(() => {
+    fetch("/api/status")
+      .then((r) => r.json())
+      .then((d: { keySet?: boolean }) => setKeyMissing(d.keySet === false))
+      .catch(() => {});
+  }, []);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recorderRef = useRef<Recorder | null>(null);
@@ -358,6 +365,11 @@ export default function Intake() {
           डॉक्टर से पहले, अपनी बात बताइए
         </h1>
         <p className="mt-1 text-center text-base text-stone-600">Tell the doctor first, in your own language.</p>
+        {keyMissing && (
+          <p role="alert" className="mt-4 rounded-lg bg-amber-100 px-3 py-2 text-center text-sm text-amber-900">
+            Voice key not set. Add SARVAM_API_KEY to .env (see .env.example) to turn on listening and speaking.
+          </p>
+        )}
 
         <section className="mt-8 flex flex-col items-center" aria-live="polite">
           <button

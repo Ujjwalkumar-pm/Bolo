@@ -7,6 +7,7 @@ Boloo is a voice-first symptom intake for Indian government clinics (PHCs and CH
 - **Live:** https://boloo.vercel.app
 - **Demo video (2:56):** _link added after upload_
 - **Theme:** Healthcare access · Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2
+- **Built by voice:** I dictated the product brief, prompts and fixes with [Wispr Flow](https://wisprflow.ai), and AI coding tools (Claude) built the app from them. Doctors can also dictate card notes with Wispr Flow on the doctor's view. Patients' speech is understood by Sarvam.
 
 ## The problem
 

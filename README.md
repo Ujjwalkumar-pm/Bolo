@@ -42,11 +42,11 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 ## Safety by design
 
 - **Danger signs are checked by plain code before any AI.** Chest pain, breathlessness, fainting or seizures, stroke signs, heavy bleeding, self-harm, poisoning or snake bite, and a very drowsy child are matched in all 11 languages by plain code on the server that makes no AI call and can't be talked out of an alert. A full red screen tells the patient to go to the staff now and lists every sign for the staff.
-- **Never diagnoses, never suggests medicine.**
+- **Instructed never to diagnose or suggest medicine,** and the card says "Not a diagnosis".
 - **Private questions** (periods, pregnancy, mood) appear on screen only, with a typing option, so they aren't spoken aloud in a crowded queue.
 - **Accuracy guards around the model.** Boloo never records a severity the patient didn't give, never notes a denial for something that wasn't asked, fills "speaking for their daughter" and "no allergies" from the patient's own words, and asks age itself if the model forgot.
 - **Keeps nothing.** No login, no database. Speech goes to Sarvam AI (an Indian company) only to be understood. The card lives on the patient's phone.
-- **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If the voice service is down (no credit, a bad key or an outage), the patient sees in their own language that Boloo isn't working and they should tell the staff, while the danger-sign check keeps working. This was tested for real on 29 Nov. If no key is set, the app still opens.
+- **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If the voice service is down (no credit, a bad key or an outage), the patient sees in their own language that Boloo isn't working and they should tell the staff, while typed answers are still checked for danger signs. This was tested for real on 29 Nov. If no key is set, the app still opens.
 
 ## Does it work? (tested, not assumed)
 
@@ -54,11 +54,11 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 
 | Check | 23 Nov | 29 Nov |
 |---|---|---|
-| Danger signs caught (4 signs × 11 languages) | 44/44 | **44/44** |
+| Danger-sign tests caught (4 key signs × 11 languages; rules cover 8 signs) | 44/44 | **44/44** |
 | False alarms on harmless phrases (11 languages) | 0/11 | **0/11** |
-| Doctor-card fields correct (5 role-play patients × 4 languages) | 75/80 | **80/80** |
+| Doctor-card key fields correct (5 role-play patients × 4 languages × 4 key fields) | 75/80 | **80/80** |
 
-There are also 112 unit tests (`npm test`) covering the danger-sign rules, yes/no and severity words in many languages, the age, allergy and speaker guards, and the card handoff. GitHub Actions runs them, plus the Docker build, on every push.
+The same scripts were used to find and fix misses, so the clinic pilot is the real test. There are also 112 unit tests (`npm test`) covering the danger-sign rules, yes/no and severity words in many languages, the age, allergy and speaker guards, and the card handoff. GitHub Actions runs them, plus the Docker build, on every push.
 
 ## How it's built
 

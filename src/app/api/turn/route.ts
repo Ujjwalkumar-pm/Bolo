@@ -5,6 +5,8 @@ import { findRedFlag } from "@/lib/redflags";
 import {
   MAX_PATIENT_TURNS,
   needsAge,
+  needsSeverity,
+  unsafeWomansQuestion,
   asksSomething,
   parseReply,
   patientTurns,
@@ -52,6 +54,10 @@ export async function POST(req: Request) {
         messages.push({ role: "system", content: "You repeated your last question word for word. Accept that the patient did not answer it and ask about the next topic." });
         continue;
       }
+      if (!reply.done && unsafeWomansQuestion(reply.say, history) && attempt < 2) {
+        messages.push({ role: "system", content: "Do not ask about pregnancy or periods: the patient has not said they are a woman. Ask the next useful question instead, or finish." });
+        continue;
+      }
       if (!inOwnScript(lang.code, reply.say) && attempt < 2) {
         messages.push({
           role: "system",
@@ -64,7 +70,10 @@ export async function POST(req: Request) {
         continue;
       }
       if (patientTurns(history) >= MAX_PATIENT_TURNS) reply.done = true;
-      else if (reply.done && needsAge(history, reply.fields)) {
+      else if (reply.done && needsSeverity(history, reply.fields)) {
+        // About to finish without a pain rating: ask it, with the faces on screen.
+        return Response.json({ ...reply, say: lang.s.askSeverity, done: false, ask: "severity" });
+      } else if (reply.done && needsAge(history, reply.fields)) {
         // About to finish without the age: ask it ourselves, in their language.
         return Response.json({ ...reply, say: lang.s.askAge, done: false, ask: null });
       }

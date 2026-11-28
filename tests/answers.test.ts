@@ -81,3 +81,26 @@ describe("fillAllergyNone", () => {
   it("does not invent it", () => expect(fillAllergyNone({}, [pt("penicillin se allergy hai")]).allergies).toBeUndefined());
   it("keeps a real allergy", () => expect(fillAllergyNone({ allergies: "penicillin" }, [pt("no")]).allergies).toBe("penicillin"));
 });
+
+import { needsSeverity, looksLikeSeverityQuestion } from "../src/lib/intake";
+import { LANGUAGES } from "../src/lib/languages";
+describe("needsSeverity", () => {
+  const pt = (text: string) => ({ role: "patient" as const, text });
+  const app = (text: string) => ({ role: "app" as const, text });
+  it("asks when never rated", () => expect(needsSeverity([pt("pet dard")], {})).toBe(true));
+  it("skips when asked", () => expect(needsSeverity([app("1 से 5 में कितना?"), pt("pata nahi")], {})).toBe(false));
+  it("skips when rated", () => expect(needsSeverity([pt("4/5")], {})).toBe(false));
+  it("every language's own question shows the faces", () => {
+    for (const l of LANGUAGES) expect(looksLikeSeverityQuestion(l.s.askSeverity), l.code).toBe(true);
+  });
+});
+
+import { unsafeWomansQuestion } from "../src/lib/intake";
+describe("unsafeWomansQuestion", () => {
+  const pt = (text: string) => ({ role: "patient" as const, text });
+  it("blocks pregnancy question for unknown gender", () =>
+    expect(unsafeWomansQuestion("आप गर्भवती तो नहीं हैं?", [pt("do din se pet dard"), pt("Crocin li thi")])).toBe(true));
+  it("allows it when she said so", () =>
+    expect(unsafeWomansQuestion("आखिरी पीरियड कब आया था?", [pt("main bahut thak gayi hoon, pet ke neeche dard")])).toBe(false));
+  it("ignores other questions", () => expect(unsafeWomansQuestion("कितने दिन से?", [])).toBe(false));
+});

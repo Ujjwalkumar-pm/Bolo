@@ -28,6 +28,7 @@ export type Strings = {
   thanks: string; // after the patient confirms
   micBlocked: string;
   askAge: string; // asked by the app itself if the model forgot
+  askSeverity: string; // same, for the 1-to-5 rating
 };
 
 export type Language = {
@@ -65,6 +66,7 @@ export const LANGUAGES: Language[] = [
       thanks: "धन्यवाद। अब यह स्क्रीन डॉक्टर को दिखाइए।",
       micBlocked: "माइक बंद है। ब्राउज़र में माइक की अनुमति दीजिए, या नीचे लिखकर बताइए।",
       askAge: "एक आख़िरी बात, उम्र कितनी है?",
+      askSeverity: "तकलीफ़ कितनी है, 1 से 5 में बताइए? 1 मतलब थोड़ी, 5 मतलब बहुत ज़्यादा।",
     },
   },
   {
@@ -93,6 +95,7 @@ export const LANGUAGES: Language[] = [
       thanks: "Thank you. Please show this screen to the doctor.",
       micBlocked: "The microphone is blocked. Allow it in your browser settings, or type below.",
       askAge: "One last thing, how old is the patient?",
+      askSeverity: "How bad is it, from 1 to 5? 1 is a little, 5 is very bad.",
     },
   },
   {
@@ -121,6 +124,7 @@ export const LANGUAGES: Language[] = [
       thanks: "நன்றி. இந்தத் திரையை டாக்டரிடம் காட்டுங்கள்.",
       micBlocked: "மைக் தடுக்கப்பட்டுள்ளது. பிரவுசரில் அனுமதி கொடுங்கள், அல்லது கீழே டைப் செய்யுங்கள்.",
       askAge: "கடைசியாக ஒன்று, வயது என்ன?",
+      askSeverity: "எவ்வளவு கஷ்டமா இருக்கு, 1 முதல் 5 வரை சொல்லுங்கள்? 1 என்றால் கொஞ்சம், 5 என்றால் ரொம்ப அதிகம்.",
     },
   },
   {
@@ -149,6 +153,7 @@ export const LANGUAGES: Language[] = [
       thanks: "ధన్యవాదాలు. ఈ స్క్రీన్‌ను డాక్టర్‌కు చూపించండి.",
       micBlocked: "మైక్ బ్లాక్ అయింది. బ్రౌజర్‌లో అనుమతి ఇవ్వండి, లేదా కింద టైప్ చేయండి.",
       askAge: "చివరిగా ఒక్కటి, వయస్సు ఎంత?",
+      askSeverity: "ఎంత ఇబ్బందిగా ఉంది, 1 నుంచి 5 లో చెప్పండి? 1 అంటే కొంచెం, 5 అంటే చాలా ఎక్కువ.",
     },
   },
   {
@@ -177,6 +182,7 @@ export const LANGUAGES: Language[] = [
       thanks: "ಧನ್ಯವಾದಗಳು. ಈ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಡಾಕ್ಟರ್‌ಗೆ ತೋರಿಸಿ.",
       micBlocked: "ಮೈಕ್ ಬ್ಲಾಕ್ ಆಗಿದೆ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಡಿ, ಅಥವಾ ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.",
       askAge: "ಕೊನೆಯದಾಗಿ ಒಂದು, ವಯಸ್ಸು ಎಷ್ಟು?",
+      askSeverity: "ಎಷ್ಟು ತೊಂದರೆ ಇದೆ, 1 ರಿಂದ 5 ರಲ್ಲಿ ಹೇಳಿ? 1 ಅಂದರೆ ಸ್ವಲ್ಪ, 5 ಅಂದರೆ ತುಂಬಾ ಜಾಸ್ತಿ.",
     },
   },
   {
@@ -205,6 +211,7 @@ export const LANGUAGES: Language[] = [
       thanks: "നന്ദി. ഈ സ്ക്രീൻ ഡോക്ടറെ കാണിക്കൂ.",
       micBlocked: "മൈക്ക് ബ്ലോക്ക് ആണ്. ബ്രൗസറിൽ അനുമതി നൽകൂ, അല്ലെങ്കിൽ താഴെ ടൈപ്പ് ചെയ്യൂ.",
       askAge: "അവസാനമായി ഒന്ന്, പ്രായം എത്രയാണ്?",
+      askSeverity: "എത്ര ബുദ്ധിമുട്ടുണ്ട്, 1 മുതൽ 5 വരെ പറയൂ? 1 എന്നാൽ കുറച്ച്, 5 എന്നാൽ വളരെ കൂടുതൽ.",
     },
   },
   {
@@ -233,6 +240,7 @@ export const LANGUAGES: Language[] = [
       thanks: "ধন্যবাদ। এই স্ক্রিনটা ডাক্তারকে দেখান।",
       micBlocked: "মাইক বন্ধ আছে। ব্রাউজারে অনুমতি দিন, বা নিচে লিখে জানান।",
       askAge: "শেষ একটা কথা, বয়স কত?",
+      askSeverity: "কষ্ট কতটা, ১ থেকে ৫-এর মধ্যে বলুন? 1 মানে অল্প, 5 মানে খুব বেশি।",
     },
   },
   {
@@ -261,6 +269,7 @@ export const LANGUAGES: Language[] = [
       thanks: "धन्यवाद. ही स्क्रीन डॉक्टरांना दाखवा.",
       micBlocked: "माइक बंद आहे. ब्राउझरमध्ये परवानगी द्या, किंवा खाली लिहून सांगा.",
       askAge: "शेवटचं एक, वय किती आहे?",
+      askSeverity: "त्रास किती आहे, 1 ते 5 मध्ये सांगा? 1 म्हणजे थोडा, 5 म्हणजे खूप जास्त.",
     },
   },
   {
@@ -289,6 +298,7 @@ export const LANGUAGES: Language[] = [
       thanks: "આભાર. આ સ્ક્રીન ડૉક્ટરને બતાવો.",
       micBlocked: "માઇક બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે લખીને જણાવો.",
       askAge: "છેલ્લી એક વાત, ઉંમર કેટલી છે?",
+      askSeverity: "તકલીફ કેટલી છે, 1 થી 5 માં કહો? 1 એટલે થોડી, 5 એટલે ખૂબ વધારે.",
     },
   },
   {
@@ -317,6 +327,7 @@ export const LANGUAGES: Language[] = [
       thanks: "ਧੰਨਵਾਦ। ਇਹ ਸਕ੍ਰੀਨ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਓ।",
       micBlocked: "ਮਾਈਕ ਬੰਦ ਹੈ। ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਹੇਠਾਂ ਲਿਖ ਕੇ ਦੱਸੋ।",
       askAge: "ਆਖ਼ਰੀ ਗੱਲ, ਉਮਰ ਕਿੰਨੀ ਹੈ?",
+      askSeverity: "ਤਕਲੀਫ਼ ਕਿੰਨੀ ਹੈ, 1 ਤੋਂ 5 ਵਿੱਚ ਦੱਸੋ? 1 ਮਤਲਬ ਥੋੜ੍ਹੀ, 5 ਮਤਲਬ ਬਹੁਤ ਜ਼ਿਆਦਾ।",
     },
   },
   {
@@ -345,6 +356,7 @@ export const LANGUAGES: Language[] = [
       thanks: "ଧନ୍ୟବାଦ। ଏହି ସ୍କ୍ରିନ୍ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ।",
       micBlocked: "ମାଇକ୍ ବନ୍ଦ ଅଛି। ବ୍ରାଉଜରରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ତଳେ ଲେଖି ଜଣାନ୍ତୁ।",
       askAge: "ଶେଷରେ ଗୋଟିଏ କଥା, ବୟସ କେତେ?",
+      askSeverity: "କଷ୍ଟ କେତେ, 1 ରୁ 5 ମଧ୍ୟରେ କୁହନ୍ତୁ? 1 ମାନେ ଟିକେ, 5 ମାନେ ବହୁତ ବେଶି।",
     },
   },
 ];

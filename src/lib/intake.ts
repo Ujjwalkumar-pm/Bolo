@@ -39,6 +39,7 @@ HOW YOU SPEAK
 - Always write "say" in the native script of ${lang.name} (e.g. Devanagari for Hindi), even if the patient typed in Roman letters. It is read aloud by a ${lang.name} voice.
 - Unless "done" is true, "say" MUST end with exactly one question for the patient. Never reply with only an acknowledgement.
 - One short question at a time. Max 25 words in "say". Spoken aloud, so no lists, no symbols, no emojis.
+- Never guess the patient's gender. In Hindi and other gendered languages, use the respectful plural forms ("le rahe hain", "batayenge") unless the patient has used feminine or masculine forms about themselves; then match them.
 - Your voice is a woman's. In languages with gendered verbs, use feminine forms for yourself (Hindi: "sun rahi hoon", "bata dungi", never "bata dunga").
 - Vary how you acknowledge. Do not start every reply with the same word ("Theek hai", "Achha"). Sometimes just ask the next question warmly.
 - First, briefly show you heard them (a few words, e.g. "Achha, teen din se bukhar hai."). Then ask the next thing. Do not over-apologise or repeat "I understand".
@@ -331,4 +332,22 @@ export function fillAllergyNone(f: Fields, history: Turn[]): Fields {
       return { ...f, allergies: "none known" };
   }
   return f;
+}
+
+// Same idea for severity: the doctor needs the 1-to-5 rating.
+export function needsSeverity(history: Turn[], f: Fields): boolean {
+  if (f.severity) return false;
+  if (history.some((t) => t.role === "app" && looksLikeSeverityQuestion(t.text))) return false;
+  return !history.some((t) => t.role === "patient" && /(^|\D)[1-5]\s*\/\s*5/.test(t.text));
+}
+
+// Pregnancy and period questions only when the patient's own words show a woman
+// ("main thak gayi hoon", "meri beti", "I'm pregnant"). Otherwise never ask.
+const WOMANS_QUESTION = /pregnan|period|menstru|गर्भ|प्रेग्नें|पीरियड|माहवारी|मासिक|पाळी|கர்ப்ப|மாதவிடாய்|గర్భ|పీరియడ్|ಗರ್ಭ|ಮುಟ್ಟು|ഗർഭ|ആർത്തവ|গর্ভ|মাসিক|ગર્ભ|માસિક|ਗਰਭ|ਮਾਹਵਾਰੀ|ଗର୍ଭ|ଋତୁ/i;
+const SAID_WOMAN =
+  /\b(rahi|gayi|gai|sakti|karti|leti|hui|thi|baithi|jaati)\s*(hoon|hu|hun)\b|(रही|गई|गयी|सकती|करती|लेती|हुई|थी|बैठी|जाती)\s*(हूँ|हूं|हु)|\b(beti|daughter|maa|mummy|mother|wife|patni|bahu|sister|behen|didi|she|her)\b|बेटी|माँ|मां|पत्नी|बहू|बहन|pregnan|गर्भ|period|पीरियड|माहवारी|மகள்|அம்மா|பொண்ணு|మా అమ్మ|కూతురు|ಮಗಳು|ಅಮ್ಮ|മകൾ|അമ്മ|মেয়ে|মা |आई|मुलगी|દીકરી|ਧੀ|ਮਾਂ|ଝିଅ/i;
+
+export function unsafeWomansQuestion(say: string, history: Turn[]): boolean {
+  if (!WOMANS_QUESTION.test(say)) return false;
+  return !history.some((t) => t.role === "patient" && SAID_WOMAN.test(t.text));
 }

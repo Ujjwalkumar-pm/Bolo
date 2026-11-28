@@ -88,17 +88,7 @@ The same scripts were used to find and fix misses, so the clinic pilot is the re
 
 ## How it's built
 
-```mermaid
-flowchart LR
-    P["📱 Patient's phone<br/>(any browser)"] -->|audio| L["/api/listen"]
-    L --> STT["Sarvam saarika<br/>speech-to-text + language"]
-    P -->|text| T["/api/turn"]
-    T --> RF{"Danger-sign check<br/>(plain code, no AI)"}
-    RF -->|danger| RED["🔴 Red screen:<br/>tell staff now"]
-    RF -->|ok| LLM["Sarvam chat<br/>next question (JSON)"]
-    P -->|text| SP["/api/speak"] --> TTS["Sarvam bulbul<br/>voice"]
-    P -->|transcript| SUM["/api/summary"] --> EX["Sarvam chat<br/>focused extraction"] --> G["Accuracy guards<br/>(plain code)"] --> CARD["🩺 English card<br/>QR · WhatsApp · print"]
-```
+<p align="center"><img src="docs/images/architecture@2x.png" alt="How Boloo is built: speech-to-text, a plain-code danger check before the AI, Sarvam chat and voice, then accuracy guards and the English card" width="100%"></p>
 
 Next.js 16 · TypeScript · Tailwind · Zod. All Sarvam calls run on the server, so the key never reaches the browser.
 

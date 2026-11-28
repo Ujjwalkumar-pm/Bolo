@@ -40,7 +40,7 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 
 ## Safety by design
 
-- **Danger signs are checked by plain code before any AI.** Chest pain, breathlessness, fainting or seizures, stroke signs, heavy bleeding, self-harm, poisoning or snake bite, and a very drowsy child are matched in all 11 languages by a local check that needs no network and can't be talked out of an alert. A full red screen tells the patient to go to the staff now and lists every sign for the staff.
+- **Danger signs are checked by plain code before any AI.** Chest pain, breathlessness, fainting or seizures, stroke signs, heavy bleeding, self-harm, poisoning or snake bite, and a very drowsy child are matched in all 11 languages by plain code on the server that makes no AI call and can't be talked out of an alert. A full red screen tells the patient to go to the staff now and lists every sign for the staff.
 - **Never diagnoses, never suggests medicine.**
 - **Private questions** (periods, pregnancy, mood) appear on screen only, with a typing option, so they aren't spoken aloud in a crowded queue.
 - **Accuracy guards around the model.** Boloo never records a severity the patient didn't give, never notes a denial for something that wasn't asked, fills "speaking for their daughter" and "no allergies" from the patient's own words, and asks age itself if the model forgot.

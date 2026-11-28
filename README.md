@@ -5,6 +5,7 @@
 Boloo is a voice-first symptom intake for Indian government clinics (PHCs and CHCs). While a patient waits in the OPD queue, they scan a QR code, tap one button and **speak** in any of 11 Indian languages. Boloo asks five or six short questions out loud, one at a time, reads a summary back and asks *"Sahi hai?"*. The doctor then gets a clear English card: complaint, since when, how bad, other symptoms, medicines, allergies and age. If the patient mentions a danger sign, Boloo stops at once and sends them to the staff.
 
 - **Live:** https://boloo.vercel.app
+- **Demo video (2:56):** _link added after upload_
 - **Theme:** Healthcare access · Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2
 
 ## The problem
@@ -45,19 +46,19 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 - **Private questions** (periods, pregnancy, mood) appear on screen only, with a typing option, so they aren't spoken aloud in a crowded queue.
 - **Accuracy guards around the model.** Boloo never records a severity the patient didn't give, never notes a denial for something that wasn't asked, fills "speaking for their daughter" and "no allergies" from the patient's own words, and asks age itself if the model forgot.
 - **Keeps nothing.** No login, no database. Speech goes to Sarvam AI (an Indian company) only to be understood. The card lives on the patient's phone.
-- **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If no key is set, the app still opens.
+- **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If the voice service is down (no credit, a bad key or an outage), the patient sees in their own language that Boloo isn't working and they should tell the staff, while the danger-sign check keeps working. This was tested for real on 29 Nov. If no key is set, the app still opens.
 
 ## Does it work? (tested, not assumed)
 
 `research/scripted-eval/run.mjs` runs the real API end to end.
 
-| Check | 23 Nov | 30 Nov |
+| Check | 23 Nov | 29 Nov |
 |---|---|---|
 | Danger signs caught (4 signs × 11 languages) | 44/44 | **44/44** |
 | False alarms on harmless phrases (11 languages) | 0/11 | **0/11** |
 | Doctor-card fields correct (5 role-play patients × 4 languages) | 75/80 | **80/80** |
 
-There are also 105 unit tests (`npm test`) covering the danger-sign rules, yes/no and severity words in many languages, the age, allergy and speaker guards, and the card handoff. GitHub Actions runs them, plus the Docker build, on every push.
+There are also 112 unit tests (`npm test`) covering the danger-sign rules, yes/no and severity words in many languages, the age, allergy and speaker guards, and the card handoff. GitHub Actions runs them, plus the Docker build, on every push.
 
 ## How it's built
 
@@ -84,4 +85,5 @@ Next.js 16 · TypeScript · Tailwind · Zod. All Sarvam calls run on the server,
 
 - Tested with scripted and role-play patients, not yet in a real clinic. The next step is a four-week PHC pilot.
 - Bhojpuri and other dialects aren't covered yet.
+- In gendered languages the AI sometimes still uses feminine forms for a patient it can't place. The prompt tells it not to guess, and pregnancy questions are hard-blocked unless the patient's own words show a woman.
 - Needs a smartphone or the clinic's shared tablet, plus a network connection.

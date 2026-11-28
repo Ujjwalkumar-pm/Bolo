@@ -77,3 +77,9 @@ export async function speak(text: string, languageCode: string): Promise<string>
   if (!audio) throw new Error("text-to-speech returned no audio");
   return audio; // base64 WAV
 }
+
+// No credit, a bad key or a Sarvam outage: retrying won't help, so the app
+// tells the patient to go to the counter instead of asking them to repeat.
+export function serviceIsDown(err: unknown): boolean {
+  return /\((401|402|403|429|5\d\d)\)|is not set/.test((err as Error)?.message ?? "");
+}

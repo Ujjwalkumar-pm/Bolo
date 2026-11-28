@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chat } from "@/lib/sarvam";
+import { serviceIsDown } from "@/lib/sarvam";
 import { getLanguage, inOwnScript } from "@/lib/languages";
 import { fillAllergyNone, sensibleQuote, dropUnaskedDenials, keepSeverityOnlyIfRated, keepSpeakerOnlyIfSaid, parseFields, summaryMessages } from "@/lib/intake";
 
@@ -25,6 +26,7 @@ export async function POST(req: Request) {
       return Response.json({ fields });
     } catch (err) {
       console.error("summary attempt", attempt, (err as Error).message);
+      if (serviceIsDown(err)) return Response.json({ error: "service down" }, { status: 503 });
     }
   }
   return Response.json({ error: "summary unavailable" }, { status: 502 });

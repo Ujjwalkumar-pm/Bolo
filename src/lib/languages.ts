@@ -29,6 +29,7 @@ export type Strings = {
   micBlocked: string;
   askAge: string; // asked by the app itself if the model forgot
   askSeverity: string; // same, for the 1-to-5 rating
+  serviceDown: string; // the voice service is out (no credit, outage)
 };
 
 export type Language = {
@@ -67,6 +68,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "माइक बंद है। ब्राउज़र में माइक की अनुमति दीजिए, या नीचे लिखकर बताइए।",
       askAge: "एक आख़िरी बात, उम्र कितनी है?",
       askSeverity: "तकलीफ़ कितनी है, 1 से 5 में बताइए? 1 मतलब थोड़ी, 5 मतलब बहुत ज़्यादा।",
+      serviceDown: "बोलू अभी नहीं चल रहा। कृपया काउंटर पर स्टाफ़ को अपनी तकलीफ़ बताइए।",
     },
   },
   {
@@ -96,6 +98,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "The microphone is blocked. Allow it in your browser settings, or type below.",
       askAge: "One last thing, how old is the patient?",
       askSeverity: "How bad is it, from 1 to 5? 1 is a little, 5 is very bad.",
+      serviceDown: "Boloo isn't working right now. Please tell the staff at the counter about your problem.",
     },
   },
   {
@@ -125,6 +128,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "மைக் தடுக்கப்பட்டுள்ளது. பிரவுசரில் அனுமதி கொடுங்கள், அல்லது கீழே டைப் செய்யுங்கள்.",
       askAge: "கடைசியாக ஒன்று, வயது என்ன?",
       askSeverity: "எவ்வளவு கஷ்டமா இருக்கு, 1 முதல் 5 வரை சொல்லுங்கள்? 1 என்றால் கொஞ்சம், 5 என்றால் ரொம்ப அதிகம்.",
+      serviceDown: "Boloo இப்போது வேலை செய்யவில்லை. தயவுசெய்து கவுண்டரில் உள்ள ஊழியரிடம் உங்கள் பிரச்சனையைச் சொல்லுங்கள்.",
     },
   },
   {
@@ -154,6 +158,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "మైక్ బ్లాక్ అయింది. బ్రౌజర్‌లో అనుమతి ఇవ్వండి, లేదా కింద టైప్ చేయండి.",
       askAge: "చివరిగా ఒక్కటి, వయస్సు ఎంత?",
       askSeverity: "ఎంత ఇబ్బందిగా ఉంది, 1 నుంచి 5 లో చెప్పండి? 1 అంటే కొంచెం, 5 అంటే చాలా ఎక్కువ.",
+      serviceDown: "Boloo ఇప్పుడు పనిచేయడం లేదు. దయచేసి కౌంటర్ వద్ద సిబ్బందికి మీ సమస్య చెప్పండి.",
     },
   },
   {
@@ -183,6 +188,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "ಮೈಕ್ ಬ್ಲಾಕ್ ಆಗಿದೆ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಡಿ, ಅಥವಾ ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.",
       askAge: "ಕೊನೆಯದಾಗಿ ಒಂದು, ವಯಸ್ಸು ಎಷ್ಟು?",
       askSeverity: "ಎಷ್ಟು ತೊಂದರೆ ಇದೆ, 1 ರಿಂದ 5 ರಲ್ಲಿ ಹೇಳಿ? 1 ಅಂದರೆ ಸ್ವಲ್ಪ, 5 ಅಂದರೆ ತುಂಬಾ ಜಾಸ್ತಿ.",
+      serviceDown: "Boloo ಈಗ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೌಂಟರ್‌ನಲ್ಲಿರುವ ಸಿಬ್ಬಂದಿಗೆ ನಿಮ್ಮ ತೊಂದರೆ ಹೇಳಿ.",
     },
   },
   {
@@ -212,6 +218,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "മൈക്ക് ബ്ലോക്ക് ആണ്. ബ്രൗസറിൽ അനുമതി നൽകൂ, അല്ലെങ്കിൽ താഴെ ടൈപ്പ് ചെയ്യൂ.",
       askAge: "അവസാനമായി ഒന്ന്, പ്രായം എത്രയാണ്?",
       askSeverity: "എത്ര ബുദ്ധിമുട്ടുണ്ട്, 1 മുതൽ 5 വരെ പറയൂ? 1 എന്നാൽ കുറച്ച്, 5 എന്നാൽ വളരെ കൂടുതൽ.",
+      serviceDown: "Boloo ഇപ്പോൾ പ്രവർത്തിക്കുന്നില്ല. ദയവായി കൗണ്ടറിലെ ജീവനക്കാരോട് നിങ്ങളുടെ പ്രശ്നം പറയൂ.",
     },
   },
   {
@@ -241,6 +248,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "মাইক বন্ধ আছে। ব্রাউজারে অনুমতি দিন, বা নিচে লিখে জানান।",
       askAge: "শেষ একটা কথা, বয়স কত?",
       askSeverity: "কষ্ট কতটা, ১ থেকে ৫-এর মধ্যে বলুন? 1 মানে অল্প, 5 মানে খুব বেশি।",
+      serviceDown: "Boloo এখন কাজ করছে না। দয়া করে কাউন্টারে কর্মীদের আপনার সমস্যা বলুন।",
     },
   },
   {
@@ -270,6 +278,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "माइक बंद आहे. ब्राउझरमध्ये परवानगी द्या, किंवा खाली लिहून सांगा.",
       askAge: "शेवटचं एक, वय किती आहे?",
       askSeverity: "त्रास किती आहे, 1 ते 5 मध्ये सांगा? 1 म्हणजे थोडा, 5 म्हणजे खूप जास्त.",
+      serviceDown: "Boloo सध्या चालत नाही. कृपया काउंटरवरील कर्मचाऱ्यांना तुमचा त्रास सांगा.",
     },
   },
   {
@@ -299,6 +308,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "માઇક બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે લખીને જણાવો.",
       askAge: "છેલ્લી એક વાત, ઉંમર કેટલી છે?",
       askSeverity: "તકલીફ કેટલી છે, 1 થી 5 માં કહો? 1 એટલે થોડી, 5 એટલે ખૂબ વધારે.",
+      serviceDown: "Boloo હમણાં ચાલતું નથી. કૃપા કરીને કાઉન્ટર પર સ્ટાફને તમારી તકલીફ કહો.",
     },
   },
   {
@@ -328,6 +338,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "ਮਾਈਕ ਬੰਦ ਹੈ। ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਹੇਠਾਂ ਲਿਖ ਕੇ ਦੱਸੋ।",
       askAge: "ਆਖ਼ਰੀ ਗੱਲ, ਉਮਰ ਕਿੰਨੀ ਹੈ?",
       askSeverity: "ਤਕਲੀਫ਼ ਕਿੰਨੀ ਹੈ, 1 ਤੋਂ 5 ਵਿੱਚ ਦੱਸੋ? 1 ਮਤਲਬ ਥੋੜ੍ਹੀ, 5 ਮਤਲਬ ਬਹੁਤ ਜ਼ਿਆਦਾ।",
+      serviceDown: "Boloo ਹੁਣ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ। ਕਿਰਪਾ ਕਰਕੇ ਕਾਊਂਟਰ 'ਤੇ ਸਟਾਫ਼ ਨੂੰ ਆਪਣੀ ਤਕਲੀਫ਼ ਦੱਸੋ।",
     },
   },
   {
@@ -357,6 +368,7 @@ export const LANGUAGES: Language[] = [
       micBlocked: "ମାଇକ୍ ବନ୍ଦ ଅଛି। ବ୍ରାଉଜରରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ତଳେ ଲେଖି ଜଣାନ୍ତୁ।",
       askAge: "ଶେଷରେ ଗୋଟିଏ କଥା, ବୟସ କେତେ?",
       askSeverity: "କଷ୍ଟ କେତେ, 1 ରୁ 5 ମଧ୍ୟରେ କୁହନ୍ତୁ? 1 ମାନେ ଟିକେ, 5 ମାନେ ବହୁତ ବେଶି।",
+      serviceDown: "Boloo ଏବେ କାମ କରୁନାହିଁ। ଦୟାକରି କାଉଣ୍ଟରରେ ଥିବା କର୍ମଚାରୀଙ୍କୁ ଆପଣଙ୍କ ସମସ୍ୟା କୁହନ୍ତୁ।",
     },
   },
 ];

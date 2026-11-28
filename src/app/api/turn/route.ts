@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chat } from "@/lib/sarvam";
+import { serviceIsDown } from "@/lib/sarvam";
 import { getLanguage, inOwnScript } from "@/lib/languages";
 import { findRedFlag } from "@/lib/redflags";
 import {
@@ -80,6 +81,7 @@ export async function POST(req: Request) {
       return Response.json(reply);
     } catch (err) {
       console.error("turn attempt", attempt, (err as Error).message);
+      if (serviceIsDown(err)) return Response.json({ error: "service down" }, { status: 503 });
     }
   }
   return Response.json({ error: "model unavailable" }, { status: 502 });

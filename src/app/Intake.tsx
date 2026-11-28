@@ -68,6 +68,7 @@ export default function Intake() {
   const clinic = useSyncExternalStore(noSubscribe, readClinic, () => false);
   const [keyMissing, setKeyMissing] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [down, setDown] = useState(false); // voice service out: send them to the counter
   useEffect(() => {
     fetch("/api/status")
       .then((r) => r.json())
@@ -182,6 +183,7 @@ export default function Intake() {
     async (hist: Turn[], base: Fields, L: Language) => {
       setPhase("card");
       setConfirmed(false);
+    setDown(false);
       setPreparing(true);
       try {
         const res = await fetch("/api/summary", {
@@ -223,6 +225,7 @@ export default function Intake() {
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ lang: L.code, history: next }),
         });
+        if (res.status === 503) setDown(true);
         if (!res.ok) throw new Error("turn");
         const reply = (await res.json()) as Reply;
         const merged = mergeFields(fields, reply.fields ?? {});
@@ -294,6 +297,7 @@ export default function Intake() {
       form.append("audio", blob);
       form.append("lang", lang.code);
       const res = await fetch("/api/listen", { method: "POST", body: form });
+      if (res.status === 503) setDown(true);
       if (!res.ok) throw new Error("stt");
       const { text } = (await res.json()) as { text: string };
       setStatus("idle");
@@ -326,6 +330,7 @@ export default function Intake() {
       form.append("audio", blob);
       form.append("lang", lang.code);
       const res = await fetch("/api/listen", { method: "POST", body: form });
+      if (res.status === 503) setDown(true);
       if (!res.ok) throw new Error("stt");
       const { text } = (await res.json()) as { text: string };
       if (!text) {
@@ -366,6 +371,7 @@ export default function Intake() {
       form.append("audio", blob);
       form.append("lang", "auto");
       const res = await fetch("/api/listen", { method: "POST", body: form });
+      if (res.status === 503) setDown(true);
       if (!res.ok) throw new Error("stt");
       const { text, language } = (await res.json()) as { text: string; language: string | null };
       const L = fromDetected(language);
@@ -467,7 +473,10 @@ export default function Intake() {
             <p className="mt-5 w-full rounded-xl bg-amber-50 px-4 py-3 text-center text-base text-amber-900" role="alert">
               {startMsg === "nohear" && "आवाज़ साफ़ नहीं आई। फिर से दबाइए और बोलिए। · We didn't catch that. Tap and try again, or pick your language below."}
               {startMsg === "mic" && "🎤 Microphone is blocked. Allow it in your browser settings, or pick your language below and type."}
-              {startMsg === "error" && "Network is slow. Please try again, or pick your language below."}
+              {startMsg === "error" &&
+                (down
+                  ? `${LANGUAGES[0].s.serviceDown} · ${LANGUAGES[1].s.serviceDown}`
+                  : "Network is slow. Please try again, or pick your language below.")}
             </p>
           )}
         </section>
@@ -619,6 +628,12 @@ export default function Intake() {
               </button>
             ))}
           </div>
+        )}
+
+        {down && (
+          <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-lg font-medium text-red-900">
+            {lang.s.serviceDown}
+          </p>
         )}
 
         {micBlocked && (

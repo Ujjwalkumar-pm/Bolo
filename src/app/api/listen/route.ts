@@ -1,4 +1,5 @@
 import { transcribe } from "@/lib/sarvam";
+import { serviceIsDown } from "@/lib/sarvam";
 import { getLanguage } from "@/lib/languages";
 
 const MAX_BYTES = 4 * 1024 * 1024; // ~2 minutes of opus audio
@@ -18,6 +19,7 @@ export async function POST(req: Request) {
     return Response.json(result);
   } catch (err) {
     console.error("listen", (err as Error).message);
+    if (serviceIsDown(err)) return Response.json({ error: "service down" }, { status: 503 });
     return Response.json({ error: "could not hear" }, { status: 502 });
   }
 }

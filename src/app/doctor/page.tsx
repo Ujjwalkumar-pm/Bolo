@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DoctorView from "./DoctorView";
 
 export const metadata: Metadata = {
-  title: "Bolo — patient card",
+  title: "Boloo — patient card",
   robots: { index: false, follow: false },
 };
 

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { chat } from "@/lib/sarvam";
-import { getLanguage } from "@/lib/languages";
-import { sensibleQuote, dropUnaskedDenials, keepSeverityOnlyIfRated, keepSpeakerOnlyIfSaid, parseFields, summaryMessages } from "@/lib/intake";
+import { getLanguage, inOwnScript } from "@/lib/languages";
+import { fillAllergyNone, sensibleQuote, dropUnaskedDenials, keepSeverityOnlyIfRated, keepSpeakerOnlyIfSaid, parseFields, summaryMessages } from "@/lib/intake";
 
 const Body = z.object({
   lang: z.string().max(4),
@@ -19,7 +19,9 @@ export async function POST(req: Request) {
     try {
       const raw = await chat(summaryMessages(lang, parsed.data.history), 0); // accuracy over warmth
       const h = parsed.data.history;
-      const fields = sensibleQuote(dropUnaskedDenials(keepSeverityOnlyIfRated(keepSpeakerOnlyIfSaid(parseFields(raw), h), h), h), h);
+      const fields = fillAllergyNone(sensibleQuote(dropUnaskedDenials(keepSeverityOnlyIfRated(keepSpeakerOnlyIfSaid(parseFields(raw), h), h), h), h), h);
+      // The summary is read aloud in the patient's language: retry once if it came back in another script.
+      if (attempt === 0 && fields.summaryLocal && !inOwnScript(lang.code, fields.summaryLocal)) continue;
       return Response.json({ fields });
     } catch (err) {
       console.error("summary attempt", attempt, (err as Error).message);

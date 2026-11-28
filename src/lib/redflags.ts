@@ -144,10 +144,12 @@ const RULES: Rule[] = [
   },
 ];
 
+// Every danger sign in the text, so staff see all of them, not just the first.
+export function findRedFlags(text: string): string[] {
+  if (!text) return [];
+  return RULES.filter((rule) => rule.patterns.some((p) => p.test(text))).map((rule) => rule.reason);
+}
+
 export function findRedFlag(text: string): string | null {
-  if (!text) return null;
-  for (const rule of RULES) {
-    if (rule.patterns.some((p) => p.test(text))) return rule.reason;
-  }
-  return null;
+  return findRedFlags(text).join(", ") || null;
 }

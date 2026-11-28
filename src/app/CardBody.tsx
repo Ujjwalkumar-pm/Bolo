@@ -25,9 +25,10 @@ export function cardRows(fields: Fields): [string, string][] {
   );
 }
 
-export function cardText(fields: Fields, redFlags: string[], langName: string, time: string): string {
+export function cardText(fields: Fields, redFlags: string[], langName: string, time: string, confirmed = false): string {
   return [
-    `Bolo intake · ${time} · spoke ${langName}`,
+    `Boloo intake · ${time} · spoke ${langName}`,
+    confirmed ? "Patient confirmed this summary." : null,
     redFlags.length ? `DANGER SIGN: ${redFlags.join(", ")}` : null,
     ...cardRows(fields).map(([k, v]) => `${k}: ${v}`),
     fields.patientQuote ? `In their words: "${fields.patientQuote}"` : null,
@@ -45,9 +46,10 @@ type Props = {
   time: string;
   preparing?: boolean;
   preparingText?: string;
+  confirmed?: boolean;
 };
 
-export function CardBody({ fields, redFlags, langName, langCode, time, preparing, preparingText }: Props) {
+export function CardBody({ fields, redFlags, langName, langCode, time, preparing, preparingText, confirmed }: Props) {
   const rows = cardRows(fields);
   return (
     <article className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm print:shadow-none">
@@ -61,6 +63,12 @@ export function CardBody({ fields, redFlags, langName, langCode, time, preparing
       {redFlags.length > 0 && (
         <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-base font-semibold text-red-800">
           Danger sign reported: {redFlags.join(", ")}
+        </p>
+      )}
+
+      {confirmed && (
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800">
+          ✓ Patient confirmed this summary
         </p>
       )}
 

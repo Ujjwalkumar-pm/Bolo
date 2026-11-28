@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { Language } from "./languages";
 
-export const MAX_PATIENT_TURNS = 7;
+export const MAX_PATIENT_TURNS = 8;
 
 export const FieldsSchema = z.object({
   complaint: z.string().nullish(),
@@ -31,7 +31,7 @@ export type Reply = z.infer<typeof ReplySchema>;
 export type Turn = { role: "app" | "patient"; text: string };
 
 export function systemPrompt(lang: Language): string {
-  return `You are Bolo ("speak"), a gentle intake helper at an Indian government clinic (PHC). A patient waiting in the queue is talking to you on their phone, by voice, in ${lang.name}. Many patients are elderly, first-time phone users, or cannot read well. Your job is to collect what the doctor needs, kindly and quickly, then hand over.
+  return `You are Boloo ("speak"), a gentle intake helper at an Indian government clinic (PHC). A patient waiting in the queue is talking to you on their phone, by voice, in ${lang.name}. Many patients are elderly, first-time phone users, or cannot read well. Your job is to collect what the doctor needs, kindly and quickly, then hand over.
 
 HOW YOU SPEAK
 - If ${lang.name} is English, reply only in simple Indian English with no Hindi words. Otherwise:
@@ -42,7 +42,7 @@ HOW YOU SPEAK
 - Your voice is a woman's. In languages with gendered verbs, use feminine forms for yourself (Hindi: "sun rahi hoon", "bata dungi", never "bata dunga").
 - Vary how you acknowledge. Do not start every reply with the same word ("Theek hai", "Achha"). Sometimes just ask the next question warmly.
 - First, briefly show you heard them (a few words, e.g. "Achha, teen din se bukhar hai."). Then ask the next thing. Do not over-apologise or repeat "I understand".
-- Do not assume the doctor is a man or a woman.
+- Do not assume the doctor is a man or a woman: never say "doctor sahab" or "doctor sahiba", just "doctor".
 - Never diagnose. Never name a disease as likely. Never suggest medicines, doses or home remedies. If asked, say kindly that the doctor will tell them.
 - If the answer is unclear, ask again once, more simply. If they still don't answer, or say they don't know, accept it and move on to the next topic. Never ask the same question a third time.
 
@@ -54,7 +54,7 @@ WHAT TO COLLECT (skip what they already told you, stop early when you have enoug
 5. medicines: anything they are already taking for it
 6. allergies: any medicine allergy
 7. pregnancy: only if relevant (a woman of child-bearing age), ask very gently
-8. age: only if not obvious and relevant (child or elderly matters)
+8. age: always ask once, simply (Hindi: "Aapki umar kitni hai?"), unless already said. For a child or an elder you are asking about, ask their age.
 
 ASK WHAT FITS THE COMPLAINT. After complaint and duration, use one or two of these instead of generic questions (only what was not already said):
 - Fever: measured temperature or "how hot"; chills or shivering; rash; burning while passing urine.
@@ -198,6 +198,8 @@ Reply with ONLY this JSON object:
 If a family member spoke for the patient, "speaker" says who the patient is to them, e.g. "for their mother" or "for their 6-year-old daughter" (en amma = their mother; meri beti = their daughter). Every other field is about the PATIENT. Otherwise speaker is null. Put useful complaint-specific answers (temperature, phlegm colour, number of loose motions, injury details) in "notes".
 Rules: every value is short clinical English (e.g. "3 days", "fever with headache", "paracetamol since yesterday", "none known"), EXCEPT patientQuote (the patient's most telling sentence, verbatim, original script) and summaryLocal (1-2 simple sentences in ${lang.name}, written in the native script of ${lang.name} even if the patient typed in Roman letters, addressed to the patient, saying what they told us; it will be read aloud). A severity answer like "4/5" means severity 4.
 NEVER INFER. Record a symptom as present only if the patient clearly said they have it, and as denied only if they clearly said no to THAT symptom. "Urine is fine" does not mean "no diarrhoea". A bare number like "3" means nothing unless the question it answers is clear; if unclear, leave it out.
+Keep medicine names as the patient said them (e.g. "Crocin", not "paracetamol"; you may add the generic in brackets).
+Never write blanket denials such as "denies any other symptoms"; only "Denies X" for a specific symptom X they said no to.
 NEGATIONS MATTER: "associated" lists ONLY symptoms the patient says they HAVE. If they deny something ("bukhar nahi hai", "no fever", "illa"), never put it in "associated"; write it in "notes" as "Denies fever". Read Hindi/Hinglish "nahi"/"नहीं", Tamil "இல்ல", Telugu "లేదు", Kannada "ಇಲ್ಲ", Bengali "না" etc. as no.`,
     },
     { role: "user" as const, content: transcript },
@@ -230,12 +232,25 @@ export function dropDenied(f: Fields): Fields {
 
 // "Told by" must come from the patient's own words, never from a guess.
 const FAMILY_WORDS =
-  /\b(my|meri|mera|mere|meri|hamari|hamara)\s+(mother|father|mom|dad|son|daughter|child|baby|kid|wife|husband|grand\w*|maa|ma|mummy|papa|pita|beti|beta|bachch?a|bachchi|patni|pati|dadi|dada|nani|nana|sasur|saas)\b|\b(beti|beta|bachche|bachchi|mummy|papa|maa)\s+(ko|ka|ki|ke)\b|बेटी|बेटा|बच्च|माँ|मां|पापा|पिता|पति|पत्नी|दादी|दादा|நானி|அம்மா|அப்பா|மகள்|மகன்|குழந்தை|అమ్మ|నాన్న|కూతురు|కొడుకు|పాప|బాబు|ಅಮ್ಮ|ಅಪ್ಪ|ಮಗಳು|ಮಗ|ಮಗು|അമ്മ|അച്ഛൻ|മകൾ|മകൻ|കുഞ്ഞ്|মা|বাবা|মেয়ে|ছেলে|বাচ্চা|आई|बाबा|मुलगी|मुलगा|બા|પપ્પા|દીકરી|દીકરો|બાળક|ਮਾਂ|ਪਿਤਾ|ਧੀ|ਪੁੱਤ|ਬੱਚ|ମା|ବାପା|ଝିଅ|ପୁଅ|ପିଲା/i;
+  /\b(my|meri|mera|mere|meri|hamari|hamara|our)\s+(?:[\w-]+\s+){0,3}(mother|father|mom|dad|son|daughter|child|baby|kid|wife|husband|grand\w*|maa|ma|mummy|papa|pita|beti|beta|bachch?a|bachchi|patni|pati|dadi|dada|nani|nana|sasur|saas)\b|\b(beti|beta|bachche|bachchi|mummy|papa|maa)\s+(ko|ka|ki|ke)\b|बेटी|बेटा|बच्च|माँ|मां|पापा|पिता|पति|पत्नी|दादी|दादा|நானி|அம்மா|அப்பா|மகள்|மகன்|குழந்தை|பொண்ணு|பையன்|புள்ள|అమ్మ|నాన్న|కూతురు|కొడుకు|పాప|బాబు|ಅಮ್ಮ|ಅಪ್ಪ|ಮಗಳು|ಮಗ|ಮಗು|അമ്മ|അച്ഛൻ|മകൾ|മകൻ|കുഞ്ഞ്|মা|বাবা|মেয়ে|ছেলে|বাচ্চা|आई|बाबा|मुलगी|मुलगा|બા|પપ્પા|દીકરી|દીકરો|બાળક|ਮਾਂ|ਪਿਤਾ|ਧੀ|ਪੁੱਤ|ਬੱਚ|ମା|ବାପା|ଝିଅ|ପୁଅ|ପିଲା/i;
+
+const RELATIONS: [string, RegExp][] = [
+  ["daughter", /daughter|beti|बेटी|மகள்|பொண்ணு|కూతురు|ಮಗಳು|മകൾ|মেয়ে|मुलगी|દીકરી|ਧੀ|ଝିଅ/i],
+  ["son", /\bson\b|beta\b|बेटा|மகன்|பையன்|కొడుకు|ಮಗನ|മകൻ|ছেলে|मुलगा|દીકરો|ਪੁੱਤ|ପୁଅ/i],
+  ["child", /child|baby|\bkid\b|bachch?[aei]|बच्च|குழந்தை|పాప|బాబు|ಮಗು|കുഞ്ഞ്|বাচ্চা|બાળક|ਬੱਚ|ପିଲା/i],
+  ["mother", /mother|\bmom\b|\bmaa\b|mummy|माँ|मां|அம்மா|అమ్మ|ಅಮ್ಮ|അമ്മ|आई|ਮਾਂ/i],
+  ["father", /father|\bdad\b|papa|pita|पापा|पिता|அப்பா|నాన్న|ಅಪ್ಪ|അച്ഛൻ|বাবা|बाबा|પપ્પા|ਪਿਤਾ|ବାପା/i],
+  ["wife", /\bwife\b|patni|पत्नी/i],
+  ["husband", /husband|\bpati\b|पति/i],
+];
 
 export function keepSpeakerOnlyIfSaid(f: Fields, history: Turn[]): Fields {
-  if (!f.speaker) return f;
-  const said = history.filter((t) => t.role === "patient").some((t) => FAMILY_WORDS.test(t.text));
-  return said ? f : { ...f, speaker: null };
+  const said = history.filter((t) => t.role === "patient").find((t) => FAMILY_WORDS.test(t.text));
+  if (!said) return f.speaker ? { ...f, speaker: null } : f;
+  if (f.speaker) return f;
+  // The patient clearly spoke for a family member but the model left it out: fill it in.
+  const rel = RELATIONS.find(([, re]) => re.test(said.text));
+  return rel ? { ...f, speaker: `for their ${rel[0]}` } : f;
 }
 
 // Severity must be the patient's own 1-5 rating, never guessed from words like "mild".
@@ -284,5 +299,36 @@ export function sensibleQuote(f: Fields, history: Turn[]): Fields {
   const first = history.find((t) => t.role === "patient")?.text ?? null;
   const filler = /^(bas|bas itna|bas itna hi|nothing( else)?|no|nahi|ok|okay|theek hai|that'?s all)[.!]?$/i;
   if (!q || q.split(/\s+/).length < 3 || filler.test(q)) return { ...f, patientQuote: first };
+  return f;
+}
+
+// Age changes what a doctor thinks of almost every complaint. If the model is
+// about to finish without it, the app asks once itself.
+const AGE_WORDS = /umar|umr|age|old|उम्र|उमर|வயது|వయస్సు|ವಯಸ್ಸು|പ്രായ|বয়স|वय|ઉંમર|ਉਮਰ|ବୟସ/i;
+const AGE_ANSWER = /\d{1,3}\s*(saal|sal|years?|yrs?|y\b|mahine|months?|साल|वर्ष|महीने|வயசு|வயது|ఏళ్ళు|సంవత్సరాలు|ವರ್ಷ|വയസ്സ്|বছর|वर्षे|વર્ષ|ਸਾਲ|ବର୍ଷ)/i;
+
+export function needsAge(history: Turn[], f: Fields): boolean {
+  if (f.age) return false;
+  if (history.some((t) => t.role === "app" && AGE_WORDS.test(t.text))) return false;
+  return !history.some((t) => t.role === "patient" && AGE_ANSWER.test(t.text));
+}
+
+// "No allergies" is a real answer the doctor needs. If the model drops it, read it locally.
+const ALLERGY = /allerg|एलर्जी|ऍलर्जी|अलर्जी|அலர்ஜி|ஒவ்வாமை|అలెర్జీ|ಅಲರ್ಜಿ|അലർജി|অ্যালার্জি|এলার্জি|એલર્જી|ਐਲਰਜੀ|ଆଲର୍ଜି/i;
+const NONE = /\b(no|none|nahi|nahin|nhi|illa|ille|nai|nahi\s*hai)\b|नहीं|नही|नाही|இல்ல|లేదు|ಇಲ್ಲ|ഇല്ല|নেই|নাই|નથી|ના|ਨਹੀਂ|ନାହିଁ/i;
+
+export function fillAllergyNone(f: Fields, history: Turn[]): Fields {
+  if (f.allergies) return f;
+  for (let i = 0; i < history.length; i++) {
+    const t = history[i];
+    if (t.role !== "patient") continue;
+    // "...एलर्जी नहीं है" / "No allergies" / "அலர்ஜி இல்ல" in the same clause.
+    const clauses = t.text.split(/[,.;।!?]/);
+    if (clauses.some((c) => ALLERGY.test(c) && NONE.test(c))) return { ...f, allergies: "none known" };
+    // A bare "no" right after the app asked about allergies.
+    const prev = history[i - 1];
+    if (prev?.role === "app" && ALLERGY.test(prev.text) && NONE.test(t.text) && t.text.trim().split(/\s+/).length <= 3)
+      return { ...f, allergies: "none known" };
+  }
   return f;
 }

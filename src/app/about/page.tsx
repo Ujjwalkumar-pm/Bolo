@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Bolo",
-  description: "Why Bolo exists, how it works, and how it keeps patients safe.",
+  title: "About Boloo",
+  description: "Why Boloo exists, how it works, and how it keeps patients safe.",
 };
 
 const sections: { h: string; body: React.ReactNode }[] = [
@@ -18,10 +18,10 @@ const sections: { h: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    h: "What Bolo does",
+    h: "What Boloo does",
     body: (
       <ol className="list-decimal space-y-1.5 pl-5">
-        <li>The patient scans a QR code on the clinic wall, taps one big button and just speaks. Bolo works out which of 11 languages it is.</li>
+        <li>The patient scans a QR code on the clinic wall, taps one big button and just speaks. Boloo works out which of 11 languages it is.</li>
         <li>A calm voice asks what is wrong. They just talk, Hinglish included.</li>
         <li>It asks five or six short follow-ups, one at a time, chosen for the complaint: phlegm and breathing for a cough, water and urine for a child, injury details for a fall.</li>
         <li>Family members can speak for the patient (&ldquo;meri beti ko&hellip;&rdquo;). The card notes who spoke and describes the patient.</li>
@@ -52,7 +52,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
         <li>A keyword check in all 11 languages runs before any AI model sees what was said. The model watches for the same signs as a second check.</li>
         <li>It never diagnoses and never suggests medicine.</li>
         <li>
-          Bolo keeps no records: no login, no database. Speech is sent to Sarvam AI, an Indian AI company, only to
+          Boloo keeps no records: no login, no database. Speech is sent to Sarvam AI, an Indian AI company, only to
           turn it into text and reply. The doctor&apos;s QR code carries the card inside the link itself, in the part
           browsers never send to a server.
         </li>
@@ -84,9 +84,9 @@ export default function About() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-14 pt-8">
       <Link href="/" className="text-sm text-teal-800 underline">
-        ← Back to Bolo
+        ← Back to Boloo
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold leading-tight text-stone-900">Bolo · बोलो</h1>
+      <h1 className="mt-4 text-3xl font-semibold leading-tight text-stone-900">Boloo · बोलो</h1>
       <p className="mt-2 text-lg text-stone-600">Tell the doctor, in your own language.</p>
       {sections.map((s) => (
         <section key={s.h} className="mt-8">

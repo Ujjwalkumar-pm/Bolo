@@ -21,6 +21,13 @@ export type Strings = {
   restart: string;
   done: string;
   privateNote: string; // spoken instead of a private question
+  confirmQ: string; // asked after reading the summary back
+  yes: string;
+  change: string;
+  whatChange: string;
+  thanks: string; // after the patient confirms
+  micBlocked: string;
+  askAge: string; // asked by the app itself if the model forgot
 };
 
 export type Language = {
@@ -51,6 +58,13 @@ export const LANGUAGES: Language[] = [
       restart: "नए मरीज़ के लिए शुरू करें",
       done: "हो गया",
       privateNote: "यह सवाल निजी है, स्क्रीन पर लिखा है। चाहें तो लिखकर जवाब दें।",
+      confirmQ: "क्या यह सही है?",
+      yes: "हाँ, सही है",
+      change: "बदलना है",
+      whatChange: "ठीक है, क्या बदलना है? बताइए।",
+      thanks: "धन्यवाद। अब यह स्क्रीन डॉक्टर को दिखाइए।",
+      micBlocked: "माइक बंद है। ब्राउज़र में माइक की अनुमति दीजिए, या नीचे लिखकर बताइए।",
+      askAge: "एक आख़िरी बात, उम्र कितनी है?",
     },
   },
   {
@@ -72,6 +86,13 @@ export const LANGUAGES: Language[] = [
       restart: "Start for the next patient",
       done: "Done",
       privateNote: "This one is private, so it is only on the screen. You can type your answer if you prefer.",
+      confirmQ: "Is this right?",
+      yes: "Yes, that's right",
+      change: "Change something",
+      whatChange: "Okay, what should I change? Please tell me.",
+      thanks: "Thank you. Please show this screen to the doctor.",
+      micBlocked: "The microphone is blocked. Allow it in your browser settings, or type below.",
+      askAge: "One last thing, how old is the patient?",
     },
   },
   {
@@ -93,6 +114,13 @@ export const LANGUAGES: Language[] = [
       restart: "அடுத்த நோயாளிக்குத் தொடங்கு",
       done: "முடிந்தது",
       privateNote: "இது தனிப்பட்ட கேள்வி, திரையில் உள்ளது. விரும்பினால் டைப் செய்து பதில் சொல்லலாம்.",
+      confirmQ: "இது சரியா?",
+      yes: "ஆமாம், சரி",
+      change: "மாற்ற வேண்டும்",
+      whatChange: "சரி, எதை மாற்ற வேண்டும்? சொல்லுங்கள்.",
+      thanks: "நன்றி. இந்தத் திரையை டாக்டரிடம் காட்டுங்கள்.",
+      micBlocked: "மைக் தடுக்கப்பட்டுள்ளது. பிரவுசரில் அனுமதி கொடுங்கள், அல்லது கீழே டைப் செய்யுங்கள்.",
+      askAge: "கடைசியாக ஒன்று, வயது என்ன?",
     },
   },
   {
@@ -114,6 +142,13 @@ export const LANGUAGES: Language[] = [
       restart: "తదుపరి రోగికి ప్రారంభించండి",
       done: "అయిపోయింది",
       privateNote: "ఇది వ్యక్తిగత ప్రశ్న, స్క్రీన్‌పై ఉంది. కావాలంటే టైప్ చేసి జవాబు ఇవ్వండి.",
+      confirmQ: "ఇది సరైనదేనా?",
+      yes: "అవును, సరైనదే",
+      change: "మార్చాలి",
+      whatChange: "సరే, ఏమి మార్చాలి? చెప్పండి.",
+      thanks: "ధన్యవాదాలు. ఈ స్క్రీన్‌ను డాక్టర్‌కు చూపించండి.",
+      micBlocked: "మైక్ బ్లాక్ అయింది. బ్రౌజర్‌లో అనుమతి ఇవ్వండి, లేదా కింద టైప్ చేయండి.",
+      askAge: "చివరిగా ఒక్కటి, వయస్సు ఎంత?",
     },
   },
   {
@@ -135,6 +170,13 @@ export const LANGUAGES: Language[] = [
       restart: "ಮುಂದಿನ ರೋಗಿಗೆ ಪ್ರಾರಂಭಿಸಿ",
       done: "ಆಯಿತು",
       privateNote: "ಇದು ಖಾಸಗಿ ಪ್ರಶ್ನೆ, ಪರದೆಯ ಮೇಲೆ ಇದೆ. ಬೇಕಾದರೆ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಿ.",
+      confirmQ: "ಇದು ಸರಿಯೇ?",
+      yes: "ಹೌದು, ಸರಿ",
+      change: "ಬದಲಾಯಿಸಬೇಕು",
+      whatChange: "ಸರಿ, ಏನು ಬದಲಾಯಿಸಬೇಕು? ಹೇಳಿ.",
+      thanks: "ಧನ್ಯವಾದಗಳು. ಈ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಡಾಕ್ಟರ್‌ಗೆ ತೋರಿಸಿ.",
+      micBlocked: "ಮೈಕ್ ಬ್ಲಾಕ್ ಆಗಿದೆ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಡಿ, ಅಥವಾ ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ.",
+      askAge: "ಕೊನೆಯದಾಗಿ ಒಂದು, ವಯಸ್ಸು ಎಷ್ಟು?",
     },
   },
   {
@@ -156,6 +198,13 @@ export const LANGUAGES: Language[] = [
       restart: "അടുത്ത രോഗിക്കായി തുടങ്ങൂ",
       done: "കഴിഞ്ഞു",
       privateNote: "ഇതൊരു സ്വകാര്യ ചോദ്യമാണ്, സ്ക്രീനിൽ ഉണ്ട്. വേണമെങ്കിൽ ടൈപ്പ് ചെയ്ത് മറുപടി നൽകാം.",
+      confirmQ: "ഇത് ശരിയാണോ?",
+      yes: "അതെ, ശരിയാണ്",
+      change: "മാറ്റണം",
+      whatChange: "ശരി, എന്താണ് മാറ്റേണ്ടത്? പറയൂ.",
+      thanks: "നന്ദി. ഈ സ്ക്രീൻ ഡോക്ടറെ കാണിക്കൂ.",
+      micBlocked: "മൈക്ക് ബ്ലോക്ക് ആണ്. ബ്രൗസറിൽ അനുമതി നൽകൂ, അല്ലെങ്കിൽ താഴെ ടൈപ്പ് ചെയ്യൂ.",
+      askAge: "അവസാനമായി ഒന്ന്, പ്രായം എത്രയാണ്?",
     },
   },
   {
@@ -177,6 +226,13 @@ export const LANGUAGES: Language[] = [
       restart: "পরের রোগীর জন্য শুরু করুন",
       done: "হয়ে গেছে",
       privateNote: "এটা ব্যক্তিগত প্রশ্ন, স্ক্রিনে লেখা আছে। চাইলে লিখে উত্তর দিন।",
+      confirmQ: "এটা কি ঠিক আছে?",
+      yes: "হ্যাঁ, ঠিক আছে",
+      change: "বদলাতে হবে",
+      whatChange: "আচ্ছা, কী বদলাতে হবে? বলুন।",
+      thanks: "ধন্যবাদ। এই স্ক্রিনটা ডাক্তারকে দেখান।",
+      micBlocked: "মাইক বন্ধ আছে। ব্রাউজারে অনুমতি দিন, বা নিচে লিখে জানান।",
+      askAge: "শেষ একটা কথা, বয়স কত?",
     },
   },
   {
@@ -198,6 +254,13 @@ export const LANGUAGES: Language[] = [
       restart: "पुढच्या रुग्णासाठी सुरू करा",
       done: "झालं",
       privateNote: "हा खाजगी प्रश्न आहे, स्क्रीनवर लिहिला आहे. हवं तर लिहून उत्तर द्या.",
+      confirmQ: "हे बरोबर आहे का?",
+      yes: "हो, बरोबर आहे",
+      change: "बदलायचं आहे",
+      whatChange: "ठीक आहे, काय बदलायचं? सांगा.",
+      thanks: "धन्यवाद. ही स्क्रीन डॉक्टरांना दाखवा.",
+      micBlocked: "माइक बंद आहे. ब्राउझरमध्ये परवानगी द्या, किंवा खाली लिहून सांगा.",
+      askAge: "शेवटचं एक, वय किती आहे?",
     },
   },
   {
@@ -219,6 +282,13 @@ export const LANGUAGES: Language[] = [
       restart: "આગળના દર્દી માટે શરૂ કરો",
       done: "થઈ ગયું",
       privateNote: "આ ખાનગી પ્રશ્ન છે, સ્ક્રીન પર લખેલો છે. ઇચ્છો તો લખીને જવાબ આપો.",
+      confirmQ: "શું આ બરાબર છે?",
+      yes: "હા, બરાબર છે",
+      change: "બદલવું છે",
+      whatChange: "સારું, શું બદલવું છે? કહો.",
+      thanks: "આભાર. આ સ્ક્રીન ડૉક્ટરને બતાવો.",
+      micBlocked: "માઇક બંધ છે. બ્રાઉઝરમાં પરવાનગી આપો, અથવા નીચે લખીને જણાવો.",
+      askAge: "છેલ્લી એક વાત, ઉંમર કેટલી છે?",
     },
   },
   {
@@ -240,6 +310,13 @@ export const LANGUAGES: Language[] = [
       restart: "ਅਗਲੇ ਮਰੀਜ਼ ਲਈ ਸ਼ੁਰੂ ਕਰੋ",
       done: "ਹੋ ਗਿਆ",
       privateNote: "ਇਹ ਨਿੱਜੀ ਸਵਾਲ ਹੈ, ਸਕ੍ਰੀਨ 'ਤੇ ਲਿਖਿਆ ਹੈ। ਚਾਹੋ ਤਾਂ ਲਿਖ ਕੇ ਜਵਾਬ ਦਿਓ।",
+      confirmQ: "ਕੀ ਇਹ ਠੀਕ ਹੈ?",
+      yes: "ਹਾਂ, ਠੀਕ ਹੈ",
+      change: "ਬਦਲਣਾ ਹੈ",
+      whatChange: "ਠੀਕ ਹੈ, ਕੀ ਬਦਲਣਾ ਹੈ? ਦੱਸੋ।",
+      thanks: "ਧੰਨਵਾਦ। ਇਹ ਸਕ੍ਰੀਨ ਡਾਕਟਰ ਨੂੰ ਦਿਖਾਓ।",
+      micBlocked: "ਮਾਈਕ ਬੰਦ ਹੈ। ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਹੇਠਾਂ ਲਿਖ ਕੇ ਦੱਸੋ।",
+      askAge: "ਆਖ਼ਰੀ ਗੱਲ, ਉਮਰ ਕਿੰਨੀ ਹੈ?",
     },
   },
   {
@@ -261,6 +338,13 @@ export const LANGUAGES: Language[] = [
       restart: "ପରବର୍ତ୍ତୀ ରୋଗୀ ପାଇଁ ଆରମ୍ଭ କରନ୍ତୁ",
       done: "ହୋଇଗଲା",
       privateNote: "ଏହା ଏକ ବ୍ୟକ୍ତିଗତ ପ୍ରଶ୍ନ, ସ୍କ୍ରିନରେ ଲେଖା ଅଛି। ଚାହିଁଲେ ଲେଖି ଉତ୍ତର ଦିଅନ୍ତୁ।",
+      confirmQ: "ଏହା ଠିକ୍ କି?",
+      yes: "ହଁ, ଠିକ୍ ଅଛି",
+      change: "ବଦଳାଇବାକୁ ଅଛି",
+      whatChange: "ଠିକ୍ ଅଛି, କଣ ବଦଳାଇବା? କୁହନ୍ତୁ।",
+      thanks: "ଧନ୍ୟବାଦ। ଏହି ସ୍କ୍ରିନ୍ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ।",
+      micBlocked: "ମାଇକ୍ ବନ୍ଦ ଅଛି। ବ୍ରାଉଜରରେ ଅନୁମତି ଦିଅନ୍ତୁ, କିମ୍ବା ତଳେ ଲେଖି ଜଣାନ୍ତୁ।",
+      askAge: "ଶେଷରେ ଗୋଟିଏ କଥା, ବୟସ କେତେ?",
     },
   },
 ];

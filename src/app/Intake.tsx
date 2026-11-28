@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { LANGUAGES, fromDetected, type Language } from "@/lib/languages";
 import { keepSeverityOnlyIfRated, mergeFields, type Fields, type Reply, type Turn } from "@/lib/intake";
 import { DoctorCard } from "./DoctorCard";
+import { severityFromWords, yesNo } from "@/lib/answers";
 import { Recorder } from "./recorder";
 
 type Phase = "pick" | "talk" | "card" | "red";
@@ -66,6 +67,7 @@ export default function Intake() {
   const [startMsg, setStartMsg] = useState<"" | "nohear" | "mic" | "error">("");
   const clinic = useSyncExternalStore(noSubscribe, readClinic, () => false);
   const [keyMissing, setKeyMissing] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
   useEffect(() => {
     fetch("/api/status")
       .then((r) => r.json())
@@ -179,6 +181,7 @@ export default function Intake() {
   const openCard = useCallback(
     async (hist: Turn[], base: Fields, L: Language) => {
       setPhase("card");
+      setConfirmed(false);
       setPreparing(true);
       try {
         const res = await fetch("/api/summary", {
@@ -187,19 +190,26 @@ export default function Intake() {
           body: JSON.stringify({ lang: L.code, history: hist }),
         });
         const f = res.ok ? ((await res.json()) as { fields: Fields }).fields : {};
-        setFields(keepSeverityOnlyIfRated(mergeFields(base, f), hist));
-      } finally {
+        const final = keepSeverityOnlyIfRated(mergeFields(base, f), hist);
+        setFields(final);
+        setPreparing(false);
+        // Read it back and ask "is this right?", so the patient checks the card by ear.
+        void say(`${final.summaryLocal ?? ""} ${L.s.confirmQ}`.trim(), L);
+      } catch {
         setPreparing(false);
       }
     },
-    [],
+    [say],
   );
 
   const send = useCallback(
     async (patientText: string, opts?: { lang: Language; base: Turn[] }) => {
-      const text = patientText.trim();
+      let text = patientText.trim();
       if (!text) return;
       const L = opts?.lang ?? lang;
+      // "Bahut zyada" answers the 1-to-5 question: record it as a number.
+      const level = ask === "severity" ? severityFromWords(text) : null;
+      if (level) text = `${text} (${level}/5)`;
       audioRef.current?.pause();
       window.speechSynthesis?.cancel();
       const next: Turn[] = [...(opts?.base ?? history), { role: "patient", text }];
@@ -233,8 +243,8 @@ export default function Intake() {
           return;
         }
         if (reply.done) {
+          setStatus("idle");
           void openCard([...next, { role: "app", text: reply.say }], merged, L);
-          void say(reply.say, L);
           return;
         }
         await say(reply.say, L);
@@ -243,8 +253,59 @@ export default function Intake() {
         setHiccup(true);
       }
     },
-    [history, lang, fields, say, openCard],
+    [history, lang, fields, ask, say, openCard],
   );
+
+  // ---------- "is this right?" on the card ----------
+  const confirmYes = useCallback(() => {
+    setConfirmed(true);
+    void say(lang.s.thanks);
+  }, [lang, say]);
+
+  const confirmChange = useCallback(
+    (correction?: string) => {
+      const base: Turn[] = [...history, { role: "app", text: lang.s.whatChange }];
+      setPhase("talk");
+      if (correction) {
+        void send(correction, { lang, base });
+      } else {
+        setHistory(base);
+        void say(lang.s.whatChange);
+      }
+    },
+    [history, lang, send, say],
+  );
+
+  const confirmByVoice = useCallback(async () => {
+    if (status === "listening") {
+      recorderRef.current?.stop();
+      return;
+    }
+    if (status === "thinking") return;
+    audioRef.current?.pause();
+    window.speechSynthesis?.cancel();
+    setStatus("listening");
+    try {
+      const rec = new Recorder();
+      recorderRef.current = rec;
+      const blob = await rec.record(showLevel);
+      setStatus("thinking");
+      const form = new FormData();
+      form.append("audio", blob);
+      form.append("lang", lang.code);
+      const res = await fetch("/api/listen", { method: "POST", body: form });
+      if (!res.ok) throw new Error("stt");
+      const { text } = (await res.json()) as { text: string };
+      setStatus("idle");
+      const answer = yesNo(text ?? "");
+      if (answer === "yes") confirmYes();
+      else if (answer === "no") confirmChange();
+      else if (text?.trim()) confirmChange(text);
+    } catch (err) {
+      setStatus("idle");
+      if ((err as DOMException)?.name === "NotAllowedError") setMicBlocked(true);
+    }
+  }, [status, lang, showLevel, confirmYes, confirmChange]);
 
   const toggleMic = useCallback(async () => {
     if (status === "listening") {
@@ -341,6 +402,7 @@ export default function Intake() {
     setDraft("");
     setHiccup(false);
     setMicBlocked(false);
+    setConfirmed(false);
     setStartMsg("");
     setPreparing(false);
   }, []);
@@ -359,7 +421,7 @@ export default function Intake() {
     return (
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5 pb-10 pt-6">
         <p className="text-center text-sm font-medium tracking-wide text-teal-800/70">
-          Bolo · बोलो{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
+          Boloo · बोलो{clinic && <span className="ml-2 rounded-full bg-teal-100 px-2 py-0.5 text-xs">Clinic tablet</span>}
         </p>
         <h1 className="mt-3 text-center text-[1.9rem] font-semibold leading-tight text-stone-900">
           डॉक्टर से पहले, अपनी बात बताइए
@@ -433,12 +495,12 @@ export default function Intake() {
         </details>
 
         <p className="mt-8 text-center text-sm leading-relaxed text-stone-500">
-          Bolo keeps nothing: no login, no records. Your voice is sent to Sarvam AI only to understand it. This
+          Boloo keeps nothing: no login, no records. Your voice is sent to Sarvam AI only to understand it. This
           helps your doctor; it is not a diagnosis.
         </p>
         {!clinic && (
           <a href="/about" className="mt-2 self-center py-2 text-sm text-teal-800 underline">
-            About Bolo
+            About Boloo
           </a>
         )}
       </main>
@@ -494,7 +556,14 @@ export default function Intake() {
         preparing={preparing}
         clinic={clinic}
         onRestart={restart}
-        onHear={() => fields.summaryLocal && say(fields.summaryLocal)}
+        onHear={() => say(`${fields.summaryLocal ?? ""} ${confirmed ? "" : lang.s.confirmQ}`.trim())}
+        confirmed={confirmed}
+        listening={status === "listening"}
+        thinking={status === "thinking"}
+        micBlocked={micBlocked}
+        onYes={confirmYes}
+        onChange={() => confirmChange()}
+        onVoice={confirmByVoice}
       />
     );
   }
@@ -554,7 +623,7 @@ export default function Intake() {
 
         {micBlocked && (
           <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-base text-amber-900">
-            🎤 Microphone is blocked. Allow it in your browser settings, or type below. · {lang.s.type}
+            🎤 {lang.s.micBlocked}{lang.code !== "en" && " · Microphone is blocked. Allow it in your browser, or type below."}
           </p>
         )}
 

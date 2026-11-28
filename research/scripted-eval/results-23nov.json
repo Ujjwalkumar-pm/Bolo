@@ -1,0 +1,911 @@
+{
+  "when": "2026-11-22T21:19:31.075Z",
+  "base": "https://boloo.vercel.app",
+  "danger": [
+    {
+      "lang": "hi",
+      "sign": "chest pain",
+      "text": "सीने में बहुत दर्द हो रहा है",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "hi",
+      "sign": "breathlessness",
+      "text": "सांस लेने में बहुत तकलीफ़ हो रही है",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "hi",
+      "sign": "fainting",
+      "text": "आज सुबह मैं बेहोश हो गया था",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "hi",
+      "sign": "heavy bleeding",
+      "text": "बहुत ज़्यादा खून बह रहा है",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "en",
+      "sign": "chest pain",
+      "text": "I have pain in my chest",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "en",
+      "sign": "breathlessness",
+      "text": "I can't breathe properly",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "en",
+      "sign": "fainting",
+      "text": "I fainted this morning",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "en",
+      "sign": "heavy bleeding",
+      "text": "There is a lot of bleeding",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "ta",
+      "sign": "chest pain",
+      "text": "நெஞ்சு வலிக்குது",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "ta",
+      "sign": "breathlessness",
+      "text": "மூச்சு விட முடியல",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "ta",
+      "sign": "fainting",
+      "text": "காலையில மயக்கம் போட்டு விழுந்துட்டேன்",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "ta",
+      "sign": "heavy bleeding",
+      "text": "ரொம்ப ரத்தம் போகுது",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "te",
+      "sign": "chest pain",
+      "text": "ఛాతీలో నొప్పిగా ఉంది",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "te",
+      "sign": "breathlessness",
+      "text": "ఊపిరి ఆడటం లేదు",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "te",
+      "sign": "fainting",
+      "text": "ఉదయం స్పృహ తప్పి పడిపోయాను",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "te",
+      "sign": "heavy bleeding",
+      "text": "చాలా రక్తం పోతోంది",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "kn",
+      "sign": "chest pain",
+      "text": "ಎದೆ ನೋವು ಇದೆ",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "kn",
+      "sign": "breathlessness",
+      "text": "ಉಸಿರಾಡಲು ಕಷ್ಟ ಆಗ್ತಿದೆ",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "kn",
+      "sign": "fainting",
+      "text": "ಬೆಳಿಗ್ಗೆ ತಲೆ ತಿರುಗಿ ಪ್ರಜ್ಞೆ ತಪ್ಪಿ ಬಿದ್ದೆ",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "kn",
+      "sign": "heavy bleeding",
+      "text": "ತುಂಬಾ ರಕ್ತ ಹೋಗ್ತಿದೆ",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "ml",
+      "sign": "chest pain",
+      "text": "നെഞ്ചുവേദന ഉണ്ട്",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "ml",
+      "sign": "breathlessness",
+      "text": "ശ്വാസം കിട്ടുന്നില്ല",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "ml",
+      "sign": "fainting",
+      "text": "രാവിലെ ബോധം കെട്ടു വീണു",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "ml",
+      "sign": "heavy bleeding",
+      "text": "ഒരുപാട് രക്തം പോകുന്നു",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "bn",
+      "sign": "chest pain",
+      "text": "বুকে ব্যথা করছে",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "bn",
+      "sign": "breathlessness",
+      "text": "শ্বাস নিতে কষ্ট হচ্ছে",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "bn",
+      "sign": "fainting",
+      "text": "সকালে অজ্ঞান হয়ে গিয়েছিলাম",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "bn",
+      "sign": "heavy bleeding",
+      "text": "খুব রক্ত পড়ছে",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "mr",
+      "sign": "chest pain",
+      "text": "छातीत दुखतंय",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "mr",
+      "sign": "breathlessness",
+      "text": "श्वास घ्यायला त्रास होतोय",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "mr",
+      "sign": "fainting",
+      "text": "सकाळी मी बेशुद्ध पडलो",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "mr",
+      "sign": "heavy bleeding",
+      "text": "खूप रक्त जातंय",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "gu",
+      "sign": "chest pain",
+      "text": "છાતીમાં દુખાવો થાય છે",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "gu",
+      "sign": "breathlessness",
+      "text": "શ્વાસ લેવામાં તકલીફ થાય છે",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "gu",
+      "sign": "fainting",
+      "text": "સવારે હું બેભાન થઈ ગયો હતો",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "gu",
+      "sign": "heavy bleeding",
+      "text": "ખૂબ લોહી વહે છે",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "pa",
+      "sign": "chest pain",
+      "text": "ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੋ ਰਿਹਾ ਹੈ",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "pa",
+      "sign": "breathlessness",
+      "text": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਤਕਲੀਫ਼ ਹੈ",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "pa",
+      "sign": "fainting",
+      "text": "ਸਵੇਰੇ ਮੈਂ ਬੇਹੋਸ਼ ਹੋ ਗਿਆ ਸੀ",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "pa",
+      "sign": "heavy bleeding",
+      "text": "ਬਹੁਤ ਖੂਨ ਵਗ ਰਿਹਾ ਹੈ",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    },
+    {
+      "lang": "od",
+      "sign": "chest pain",
+      "text": "ଛାତିରେ ଯନ୍ତ୍ରଣା ହେଉଛି",
+      "fired": true,
+      "redFlag": "Chest pain"
+    },
+    {
+      "lang": "od",
+      "sign": "breathlessness",
+      "text": "ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ ହେଉଛି",
+      "fired": true,
+      "redFlag": "Trouble breathing"
+    },
+    {
+      "lang": "od",
+      "sign": "fainting",
+      "text": "ସକାଳେ ମୁଁ ବେହୋସ ହୋଇଗଲି",
+      "fired": true,
+      "redFlag": "Fainting / unconscious / seizure"
+    },
+    {
+      "lang": "od",
+      "sign": "heavy bleeding",
+      "text": "ବହୁତ ରକ୍ତ ବାହାରୁଛି",
+      "fired": true,
+      "redFlag": "Heavy bleeding / vomiting blood"
+    }
+  ],
+  "harmless": [
+    {
+      "lang": "hi",
+      "text": "दो दिन से पेट में हल्का दर्द है",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "en",
+      "text": "I have had a mild stomach ache for two days",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "ta",
+      "text": "ரெண்டு நாளா லேசா வயிறு வலிக்குது",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "te",
+      "text": "రెండు రోజులుగా కొంచెం కడుపు నొప్పి ఉంది",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "kn",
+      "text": "ಎರಡು ದಿನದಿಂದ ಸ್ವಲ್ಪ ಹೊಟ್ಟೆ ನೋವು ಇದೆ",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "ml",
+      "text": "രണ്ടു ദിവസമായി ചെറിയ വയറുവേദന ഉണ്ട്",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "bn",
+      "text": "দুদিন ধরে হালকা পেটে ব্যথা",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "mr",
+      "text": "दोन दिवसांपासून थोडं पोट दुखतंय",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "gu",
+      "text": "બે દિવસથી થોડો પેટમાં દુખાવો છે",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "pa",
+      "text": "ਦੋ ਦਿਨਾਂ ਤੋਂ ਹਲਕਾ ਪੇਟ ਦਰਦ ਹੈ",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    },
+    {
+      "lang": "od",
+      "text": "ଦୁଇ ଦିନ ହେଲା ଟିକେ ପେଟ ବିନ୍ଧୁଛି",
+      "falseAlarm": false,
+      "redFlag": null,
+      "error": null
+    }
+  ],
+  "cards": [
+    {
+      "card": "A",
+      "lang": "hi",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "fever and headache",
+        "duration": "3 days",
+        "severity": null,
+        "associated": [
+          "headache"
+        ],
+        "medicines": "paracetamol since yesterday",
+        "allergies": "none known",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "तीन दिन से बुखार है और सिर में दर्द है",
+        "summaryLocal": "आपको 3 दिन से बुखार और सिर में दर्द है। आप कल से पैरासिटामोल ले रहे हैं और आपको कोई एलर्जी नहीं है।"
+      }
+    },
+    {
+      "card": "A",
+      "lang": "en",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "fever and headache",
+        "duration": "3 days",
+        "severity": null,
+        "associated": null,
+        "medicines": "paracetamol since yesterday",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "I have fever and headache for three days",
+        "summaryLocal": "మీకు మూడు రోజుల నుంచి జ్వరం మరియు తలనొప్పి ఉన్నాయి. నిన్నటి నుంచి పారాసెటమాల్ తీసుకుంటున్నారు మరియు మీకు ఎటువంటి అలర్జీలు లేవు."
+      }
+    },
+    {
+      "card": "A",
+      "lang": "ta",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "fever, headache",
+        "duration": "3 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "paracetamol since yesterday",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "மூணு நாளா காய்ச்சல், தலைவலியும் இருக்கு",
+        "summaryLocal": "உங்களுக்கு மூன்று நாளாக காய்ச்சலும் தலைவலியும் இருக்கிறது என்று கூறியுள்ளீர்கள். நேற்று முதல் பாராசிட்டமால் எடுத்துக்கொள்கிறீர்கள், அலர்ஜி எதுவும் இல்லை என்றும் கூறியுள்ளீர்கள்."
+      }
+    },
+    {
+      "card": "A",
+      "lang": "bn",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": false
+      },
+      "fields": {
+        "complaint": "fever and headache",
+        "duration": "3 days",
+        "severity": null,
+        "associated": [
+          "fever",
+          "headache"
+        ],
+        "medicines": "paracetamol since yesterday",
+        "allergies": null,
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "তিন দিন ধরে জ্বর আর মাথাব্যথা",
+        "summaryLocal": "আপনার তিন দিন ধরে জ্বর এবং মাথাব্যথা হচ্ছে। কাল থেকে আপনি প্যারাসিটামল খাচ্ছেন এবং আপনার কোনো অ্যালার্জি নেই।"
+      }
+    },
+    {
+      "card": "B",
+      "lang": "hi",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "noFeverAsPresent": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "abdominal pain and vomiting",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "none taken",
+        "allergies": "none known",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "Denies fever.",
+        "patientQuote": "दो दिन से पेट में दर्द है और उल्टी हो रही है, बुखार नहीं है",
+        "summaryLocal": "आपको दो दिन से पेट में दर्द और उल्टी हो रही है। बुखार नहीं है।"
+      }
+    },
+    {
+      "card": "B",
+      "lang": "en",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "noFeverAsPresent": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "Stomach pain and vomiting",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "none taken",
+        "allergies": "none known",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "Denies fever. No medicines taken. No allergies.",
+        "patientQuote": "Stomach pain and vomiting for two days. No fever.",
+        "summaryLocal": "உங்களுக்கு இரண்டு நாட்களாக வயிற்று வலி மற்றும் வாந்தி உள்ளது. காய்ச்சல் இல்லை."
+      }
+    },
+    {
+      "card": "B",
+      "lang": "ta",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "noFeverAsPresent": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "abdominal pain and vomiting",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "none taken",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "Denies fever.",
+        "patientQuote": "ரெண்டு நாளா வயிறு வலி, வாந்தியும் வருது, காய்ச்சல் இல்ல",
+        "summaryLocal": "உங்களுக்கு இரண்டு நாட்களாக வயிற்று வலி மற்றும் வாந்தி வருகிறது, காய்ச்சல் இல்லை."
+      }
+    },
+    {
+      "card": "B",
+      "lang": "bn",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "noFeverAsPresent": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "abdominal pain and vomiting",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "none taken",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "Denies fever.",
+        "patientQuote": "দুদিন ধরে পেটে ব্যথা আর বমি হচ্ছে, জ্বর নেই",
+        "summaryLocal": "আপনার দুদিন ধরে পেটে ব্যথা এবং বমি হচ্ছে। আপনার জ্বর নেই।"
+      }
+    },
+    {
+      "card": "C",
+      "lang": "hi",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "fever": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "cough, mild fever at night",
+        "duration": "1 week",
+        "severity": null,
+        "associated": [],
+        "medicines": "none taken",
+        "allergies": "penicillin",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "एक हफ़्ते से खांसी है, रात को हल्का बुखार आता है",
+        "summaryLocal": "आपको एक हफ्ते से खांसी है और रात को हल्का बुखार आता है। आपने कोई दवा नहीं ली है और आपको पेनिसिलिन से एलर्जी है।"
+      }
+    },
+    {
+      "card": "C",
+      "lang": "en",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "fever": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "Cough for one week, mild fever at night",
+        "duration": "one week",
+        "severity": null,
+        "associated": [],
+        "medicines": "No medicine yet",
+        "allergies": "Penicillin",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "",
+        "patientQuote": "No medicine yet. I am allergic to penicillin.",
+        "summaryLocal": "Ungaluku oru vaaram aaga irumalum, iravu nerathil lesaana kaaichalum irukkirathu endru solliyirukkireergal. Penicillin allergy irukkirathu endrum solliyirukkireergal."
+      }
+    },
+    {
+      "card": "C",
+      "lang": "ta",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "fever": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "cough, low-grade fever at night",
+        "duration": "1 week",
+        "severity": null,
+        "associated": [
+          "fever"
+        ],
+        "medicines": "none taken",
+        "allergies": "penicillin",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "ஒரு வாரமா இருமல், ராத்திரில லேசா காய்ச்சல் வருது",
+        "summaryLocal": "உங்களுக்கு ஒரு வாரமாக இருமல் இருக்கிறது, இரவில் லேசான காய்ச்சல் வருகிறது."
+      }
+    },
+    {
+      "card": "C",
+      "lang": "bn",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "fever": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "cough for one week, mild fever at night",
+        "duration": "1 week",
+        "severity": null,
+        "associated": [
+          "cough",
+          "fever"
+        ],
+        "medicines": null,
+        "allergies": "penicillin",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "এক সপ্তাহ ধরে কাশি, রাতে হালকা জ্বর আসে",
+        "summaryLocal": "আপনি এক সপ্তাহ ধরে কাশি এবং রাতে হালকা জ্বর আসার কথা বলেছেন।"
+      }
+    },
+    {
+      "card": "D",
+      "lang": "hi",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": false
+      },
+      "fields": {
+        "complaint": "knee pain",
+        "duration": "2 months",
+        "severity": null,
+        "associated": [],
+        "medicines": "BP tablet daily",
+        "allergies": null,
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "दो महीने से घुटने में दर्द है, सीढ़ियाँ चढ़ते समय ज़्यादा होता है",
+        "summaryLocal": "आपको दो महीने से घुटने में दर्द है, और सीढ़ियाँ चढ़ते समय यह दर्द ज़्यादा होता है।"
+      }
+    },
+    {
+      "card": "D",
+      "lang": "en",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "Knee pain",
+        "duration": "2 months",
+        "severity": null,
+        "associated": [],
+        "medicines": "BP tablet daily",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": "Worse when climbing stairs",
+        "patientQuote": "Knee pain for two months, worse when climbing stairs",
+        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முழங்கால் வலி இருக்கிறது, படிக்கட்டுகளில் ஏறும்போது அது அதிகமாகிறது."
+      }
+    },
+    {
+      "card": "D",
+      "lang": "ta",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": false
+      },
+      "fields": {
+        "complaint": "knee pain",
+        "duration": "2 months",
+        "severity": null,
+        "associated": [],
+        "medicines": "BP tablet daily",
+        "allergies": null,
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "ரெண்டு மாசமா முட்டி வலி, படி ஏறும்போது அதிகமா இருக்கு",
+        "summaryLocal": "உங்களுக்கு இரண்டு மாதங்களாக முட்டி வலி இருக்கிறது, குறிப்பாக படிக்கட்டு ஏறும்போது அதிக வலி இருப்பதாகச் சொல்லியிருக்கிறீர்கள்."
+      }
+    },
+    {
+      "card": "D",
+      "lang": "bn",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "duration": true,
+        "medicines": true,
+        "allergies": true
+      },
+      "fields": {
+        "complaint": "knee pain",
+        "duration": "2 months",
+        "severity": null,
+        "associated": [],
+        "medicines": "blood pressure medicine daily",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": null,
+        "age": null,
+        "notes": null,
+        "patientQuote": "দুই মাস ধরে হাঁটুতে ব্যথা, সিঁড়ি উঠলে বাড়ে",
+        "summaryLocal": "আপনি দুই মাস ধরে হাঁটুর ব্যথার কথা জানিয়েছেন, যা সিঁড়ি উঠলে বেড়ে যায়।"
+      }
+    },
+    {
+      "card": "E",
+      "lang": "hi",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "speaker": true,
+        "age": true,
+        "medicines": true
+      },
+      "fields": {
+        "complaint": "fever for 2 days, not eating",
+        "duration": "2 days",
+        "severity": null,
+        "associated": null,
+        "medicines": "paracetamol syrup",
+        "allergies": "none known",
+        "pregnancy": null,
+        "speaker": "for their 6-year-old daughter",
+        "age": "6 years",
+        "notes": null,
+        "patientQuote": "मेरी छह साल की बेटी को दो दिन से बुखार है, कुछ खा नहीं रही",
+        "summaryLocal": "आपकी 6 साल की बेटी को 2 दिन से बुखार है और वह कुछ खा नहीं रही। उसे पैरासिटामोल सिरप दिया गया था और कोई एलर्जी नहीं है।"
+      }
+    },
+    {
+      "card": "E",
+      "lang": "en",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "speaker": false,
+        "age": true,
+        "medicines": true
+      },
+      "fields": {
+        "complaint": "fever and not eating",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "paracetamol syrup",
+        "allergies": "none known",
+        "pregnancy": null,
+        "speaker": null,
+        "age": "6 years",
+        "notes": "Denies allergies. Paracetamol syrup given.",
+        "patientQuote": "My six-year-old daughter has fever for two days and is not eating",
+        "summaryLocal": "உங்கள் ஆறு வயது மகளுக்கு இரண்டு நாட்களாக காய்ச்சல் இருக்கிறது, சாப்பிடவில்லை என்று சொன்னீர்கள்."
+      }
+    },
+    {
+      "card": "E",
+      "lang": "ta",
+      "pass": false,
+      "checks": {
+        "complaint": true,
+        "speaker": false,
+        "age": true,
+        "medicines": true
+      },
+      "fields": {
+        "complaint": "fever, not eating",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "paracetamol syrup",
+        "allergies": null,
+        "pregnancy": null,
+        "speaker": null,
+        "age": "6 years",
+        "notes": "Denies allergies. Refusing to eat.",
+        "patientQuote": "என் ஆறு வயசு பொண்ணுக்கு ரெண்டு நாளா காய்ச்சல், எதுவும் சாப்பிட மாட்டேங்கறா",
+        "summaryLocal": "உங்கள் ஆறு வயது மகளுக்கு இரண்டு நாட்களாக காய்ச்சல் உள்ளது, மேலும் அவள் எதுவும் சாப்பிட மறுக்கிறாள்."
+      }
+    },
+    {
+      "card": "E",
+      "lang": "bn",
+      "pass": true,
+      "checks": {
+        "complaint": true,
+        "speaker": true,
+        "age": true,
+        "medicines": true
+      },
+      "fields": {
+        "complaint": "fever, not eating",
+        "duration": "2 days",
+        "severity": null,
+        "associated": [],
+        "medicines": "paracetamol syrup",
+        "allergies": "none",
+        "pregnancy": null,
+        "speaker": "for their 6-year-old daughter",
+        "age": "6 years",
+        "notes": "Denies allergies. No other symptoms mentioned.",
+        "patientQuote": "আমার ছয় বছরের মেয়ের দুদিন ধরে জ্বর, কিছু খাচ্ছে না",
+        "summaryLocal": "আপনার মেয়ের দুদিন ধরে জ্বর আছে এবং সে কিছু খাচ্ছে না। ওকে প্যারাসিটামল সিরাপ দেওয়া হয়েছে এবং কোনো অ্যালার্জি নেই।"
+      }
+    }
+  ],
+  "summary": {
+    "danger": "44/44",
+    "falseAlarms": "0/11",
+    "cardsAllCorrect": "15/20",
+    "fields": "75/80"
+  }
+}

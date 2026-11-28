@@ -6,7 +6,7 @@ const noto = Noto_Sans({ subsets: ["latin", "devanagari"], variable: "--font-not
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://boloo.vercel.app"),
-  title: "Bolo — tell the doctor in your own language",
+  title: "Boloo — tell the doctor in your own language",
   description:
     "Voice symptom intake for Indian clinics. Patients speak in their own language while they wait; the doctor gets a clear summary.",
   manifest: "/manifest.webmanifest",

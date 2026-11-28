@@ -4,6 +4,7 @@ import { getLanguage, inOwnScript } from "@/lib/languages";
 import { findRedFlag } from "@/lib/redflags";
 import {
   MAX_PATIENT_TURNS,
+  needsAge,
   asksSomething,
   parseReply,
   patientTurns,
@@ -63,6 +64,10 @@ export async function POST(req: Request) {
         continue;
       }
       if (patientTurns(history) >= MAX_PATIENT_TURNS) reply.done = true;
+      else if (reply.done && needsAge(history, reply.fields)) {
+        // About to finish without the age: ask it ourselves, in their language.
+        return Response.json({ ...reply, say: lang.s.askAge, done: false, ask: null });
+      }
       return Response.json(reply);
     } catch (err) {
       console.error("turn attempt", attempt, (err as Error).message);

@@ -1,3 +1,13 @@
+<p align="center"><img src="docs/images/banner.png" alt="Boloo · बोलो: tell the doctor first, in your own language" width="100%"></p>
+
+<p align="center">
+  <a href="https://boloo.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live-boloo.vercel.app-115e59"></a>
+  <a href="https://youtu.be/2PnThVETbzo"><img alt="Demo video" src="https://img.shields.io/badge/demo%20video-2%3A58-b91c1c"></a>
+  <a href="https://github.com/Ujjwalkumar-pm/Bolo/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Ujjwalkumar-pm/Bolo/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="11 Indian languages" src="https://img.shields.io/badge/languages-11%20Indian-0f3f3c">
+  <img alt="Runs with docker compose" src="https://img.shields.io/badge/run-docker%20compose%20up-334155">
+</p>
+
 # Boloo · बोलो
 
 **Tell the doctor first, in your own language.**
@@ -8,6 +18,15 @@ Boloo is a voice-first symptom intake for Indian government clinics (PHCs and CH
 - **Demo video (2:58):** https://youtu.be/2PnThVETbzo
 - **Theme:** Healthcare access · Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2
 - **Built by voice:** I dictated the product brief, prompts and fixes with [Wispr Flow](https://wisprflow.ai), and AI coding tools (Claude) built the app from them. Doctors can also dictate card notes with Wispr Flow on the doctor's view. Patients' speech is understood by Sarvam.
+
+## See it in action
+
+<table>
+<tr>
+<td width="34%" align="center"><img src="docs/images/demo.gif" alt="A real run: the patient speaks Hindi, Boloo asks a follow-up, and the doctor's English card appears" width="280"><br><sub>A real run on the live app: speak → a follow-up question → the doctor's card</sub></td>
+<td width="66%" align="center"><a href="https://youtu.be/2PnThVETbzo"><img src="docs/images/video-thumbnail.jpg" alt="Watch the 2:58 demo video" width="100%"></a><br><sub>▶ Watch the 2:58 demo: five patients, three languages, a family member and a danger sign</sub></td>
+</tr>
+</table>
 
 ## The problem
 
@@ -34,6 +53,8 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 
 ## The voice flow
 
+<p align="center"><img src="docs/images/how-it-works@2x.png" alt="Four steps: speak, answer, confirm, hand over" width="100%"></p>
+
 1. **Speak first.** One big button. The patient just talks, and Boloo detects the language (Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia; code-mixed speech is fine). There's also a language list for anyone who prefers it.
 2. **Short spoken questions.** A warm voice asks one thing at a time and repeats back what it heard. It skips anything already said, and fits the follow-ups to the complaint (cough → phlegm and breathing; child → drinking and urine). Recording stops by itself when the patient goes quiet.
 3. **Pain on a face scale.** "1 to 5" comes with five faces to tap. Spoken answers like *"bahut zyada"* count as a rating.
@@ -41,6 +62,8 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 5. **Doctor card.** English, with the patient's own words quoted. It can be shared on WhatsApp, opened by the doctor from a QR code, or printed. Clinic-tablet mode (`?clinic=1`) resets itself between patients.
 
 ## Safety by design
+
+<p align="center"><img src="docs/images/safety-languages-family@2x.png" alt="The red danger screen, a Tamil conversation, and a card noting a son speaking for his father" width="100%"></p>
 
 - **Danger signs are checked by plain code before any AI.** Chest pain, breathlessness, fainting or seizures, stroke signs, heavy bleeding, self-harm, poisoning or snake bite, and a very drowsy child are matched in all 11 languages by plain code on the server that makes no AI call and can't be talked out of an alert. A full red screen tells the patient to go to the staff now and lists every sign for the staff.
 - **Instructed never to diagnose or suggest medicine,** and the card says "Not a diagnosis".
@@ -50,6 +73,8 @@ Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, t
 - **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If the voice service is down (no credit, a bad key or an outage), the patient sees in their own language that Boloo isn't working and they should tell the staff, while typed answers are still checked for danger signs. This was tested for real on 29 Nov. If no key is set, the app still opens.
 
 ## Does it work? (tested, not assumed)
+
+<p align="center"><img src="docs/images/test-results@2x.png" alt="44/44 danger-sign tests caught, 80/80 key card fields right, 0/11 false alarms" width="100%"></p>
 
 `research/scripted-eval/run.mjs` runs the real API end to end.
 
@@ -63,12 +88,16 @@ The same scripts were used to find and fix misses, so the clinic pilot is the re
 
 ## How it's built
 
-```
-Phone browser ──(audio)──▶ /api/listen ──▶ Sarvam saarika:v2.5 (speech-to-text, language detect)
-      │                                         
-      ├──(text)──▶ /api/turn ──▶ local danger-sign check ──▶ Sarvam sarvam-105b (next question, JSON)
-      ├──(text)──▶ /api/speak ──▶ Sarvam bulbul:v3 (voice)
-      └──(transcript)──▶ /api/summary ──▶ Sarvam (focused extraction) ──▶ local accuracy guards ──▶ card
+```mermaid
+flowchart LR
+    P["📱 Patient's phone<br/>(any browser)"] -->|audio| L["/api/listen"]
+    L --> STT["Sarvam saarika<br/>speech-to-text + language"]
+    P -->|text| T["/api/turn"]
+    T --> RF{"Danger-sign check<br/>(plain code, no AI)"}
+    RF -->|danger| RED["🔴 Red screen:<br/>tell staff now"]
+    RF -->|ok| LLM["Sarvam chat<br/>next question (JSON)"]
+    P -->|text| SP["/api/speak"] --> TTS["Sarvam bulbul<br/>voice"]
+    P -->|transcript| SUM["/api/summary"] --> EX["Sarvam chat<br/>focused extraction"] --> G["Accuracy guards<br/>(plain code)"] --> CARD["🩺 English card<br/>QR · WhatsApp · print"]
 ```
 
 Next.js 16 · TypeScript · Tailwind · Zod. All Sarvam calls run on the server, so the key never reaches the browser.

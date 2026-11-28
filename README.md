@@ -1,38 +1,87 @@
-# Bolo (बताइए)
+# Boloo · बोलो
 
-**Tell the doctor, in your own language.**
+**Tell the doctor first, in your own language.**
 
-Bolo is a voice-first symptom intake for Indian clinics. A patient waiting in the queue scans a QR code, picks one of 11 Indian languages, and talks. A warm voice asks a few short questions, one at a time. When they are done, the phone shows a clear English card for the doctor and a short summary in the patient's language, so they can check it.
+Boloo is a voice-first symptom intake for Indian government clinics (PHCs and CHCs). While a patient waits in the OPD queue, they scan a QR code, tap one button and **speak** in any of 11 Indian languages. Boloo asks five or six short questions out loud, one at a time, reads a summary back and asks *"Sahi hai?"*. The doctor then gets a clear English card: complaint, since when, how bad, other symptoms, medicines, allergies and age. If the patient mentions a danger sign, Boloo stops at once and sends them to the staff.
 
-Live: https://boloo.vercel.app
+- **Live:** https://boloo.vercel.app
+- **Theme:** Healthcare access · Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2
 
-Built for the Scaler × Wispr hackathon **India Runs on Voice**, Healthcare track.
+## The problem
 
-## What it does
-- Tap once and speak. Bolo detects the language: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi or Odia. Code-mixed speech is fine.
-- Recording stops by itself when the patient goes quiet, so nobody has to hold a button. Patients can also type instead.
-- Danger signs (chest pain, trouble breathing, fainting, stroke signs, heavy bleeding, self-harm, poisoning) stop the questions at once. A red screen tells the patient to inform staff now. A local keyword check runs before the model, in every language.
-- Pain is rated on a 1 to 5 face scale for patients who don't read.
-- Follow-up questions fit the complaint (cough → phlegm and breathing; child → drinking and urine).
-- Family members can speak for the patient; the card notes who spoke.
-- Private questions (periods, pregnancy, mood) appear only on screen with a typing option.
-- Doctors open the card from a QR code and can dictate notes with Wispr Flow.
-- Bolo keeps no records. There is no login and no database. Speech is sent to Sarvam AI only to be understood; the card lives on the patient's phone, and they can share it or show the doctor a QR code.
-- It never diagnoses and never suggests medicine.
+A doctor at a busy PHC sees 50 to 100 OPD patients a day, about two minutes each, often in the doctor's language rather than the patient's. An elderly mother or a daily-wage worker who can't read the form on the wall struggles to explain how long the fever has lasted, which tablet they took last night, or that penicillin gives them a rash. Those details get lost. Patients already wait an hour in the queue, and Boloo makes use of that hour.
 
-## Stack
-Next.js 16 · TypeScript · Tailwind · [Sarvam AI](https://sarvam.ai) (`saarika:v2.5` speech-to-text, `sarvam-105b` chat, `bulbul:v3` voice). All Sarvam calls run on the server, so the key never reaches the browser.
+## Run it (one command)
 
-## Run with Docker (one command)
 ```bash
 docker compose up --build
 ```
-Open http://localhost:3000. The app starts without any keys and shows "Voice key not set". To turn on voice, copy `.env.example` to `.env`, put in your Sarvam key, and run the command again.
 
-## Run locally without Docker
+Open **http://localhost:3000**. The app starts **without any keys** and shows "Voice key not set". To turn voice on:
+
 ```bash
-npm install --legacy-peer-deps
-echo "SARVAM_API_KEY=your_key" > .env.local
-npm run dev
-npm test
+cp .env.example .env        # put your Sarvam key in .env
+docker compose up --build
 ```
+
+| Variable | Needed for | Where to get it |
+|---|---|---|
+| `SARVAM_API_KEY` | listening, speaking, the questions and the card | https://dashboard.sarvam.ai |
+
+Without Docker: `npm install --legacy-peer-deps`, put the key in `.env.local`, then `npm run dev`. Run the tests with `npm test`.
+
+## The voice flow
+
+1. **Speak first.** One big button. The patient just talks, and Boloo detects the language (Hindi, English, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Gujarati, Punjabi, Odia; code-mixed speech is fine). There's also a language list for anyone who prefers it.
+2. **Short spoken questions.** A warm voice asks one thing at a time and repeats back what it heard. It skips anything already said, and fits the follow-ups to the complaint (cough → phlegm and breathing; child → drinking and urine). Recording stops by itself when the patient goes quiet.
+3. **Pain on a face scale.** "1 to 5" comes with five faces to tap. Spoken answers like *"bahut zyada"* count as a rating.
+4. **Read back and confirm by voice.** The summary is spoken in the patient's language, then *"Kya yeh sahi hai?"*. The patient says *"haan"* or *"nahi"*, or speaks the correction (*"do din nahi, chaar din se"*), and Boloo updates the card.
+5. **Doctor card.** English, with the patient's own words quoted. It can be shared on WhatsApp, opened by the doctor from a QR code, or printed. Clinic-tablet mode (`?clinic=1`) resets itself between patients.
+
+## Safety by design
+
+- **Danger signs are checked by plain code before any AI.** Chest pain, breathlessness, fainting or seizures, stroke signs, heavy bleeding, self-harm, poisoning or snake bite, and a very drowsy child are matched in all 11 languages by a local check that needs no network and can't be talked out of an alert. A full red screen tells the patient to go to the staff now and lists every sign for the staff.
+- **Never diagnoses, never suggests medicine.**
+- **Private questions** (periods, pregnancy, mood) appear on screen only, with a typing option, so they aren't spoken aloud in a crowded queue.
+- **Accuracy guards around the model.** Boloo never records a severity the patient didn't give, never notes a denial for something that wasn't asked, fills "speaking for their daughter" and "no allergies" from the patient's own words, and asks age itself if the model forgot.
+- **Keeps nothing.** No login, no database. Speech goes to Sarvam AI (an Indian company) only to be understood. The card lives on the patient's phone.
+- **When things fail.** If the microphone is blocked, the patient types (with the message in their language). If a sentence isn't heard, Boloo asks again more simply and then moves on. If the network fails, it asks them to try again. If no key is set, the app still opens.
+
+## Does it work? (tested, not assumed)
+
+`research/scripted-eval/run.mjs` runs the real API end to end.
+
+| Check | 23 Nov | 30 Nov |
+|---|---|---|
+| Danger signs caught (4 signs × 11 languages) | 44/44 | **44/44** |
+| False alarms on harmless phrases (11 languages) | 0/11 | **0/11** |
+| Doctor-card fields correct (5 role-play patients × 4 languages) | 75/80 | **80/80** |
+
+There are also 105 unit tests (`npm test`) covering the danger-sign rules, yes/no and severity words in many languages, the age, allergy and speaker guards, and the card handoff. GitHub Actions runs them, plus the Docker build, on every push.
+
+## How it's built
+
+```
+Phone browser ──(audio)──▶ /api/listen ──▶ Sarvam saarika:v2.5 (speech-to-text, language detect)
+      │                                         
+      ├──(text)──▶ /api/turn ──▶ local danger-sign check ──▶ Sarvam sarvam-105b (next question, JSON)
+      ├──(text)──▶ /api/speak ──▶ Sarvam bulbul:v3 (voice)
+      └──(transcript)──▶ /api/summary ──▶ Sarvam (focused extraction) ──▶ local accuracy guards ──▶ card
+```
+
+Next.js 16 · TypeScript · Tailwind · Zod. All Sarvam calls run on the server, so the key never reaches the browser.
+
+| Path | What it is |
+|---|---|
+| `src/app/Intake.tsx` | The whole patient flow: speak, questions, confirm, red screen |
+| `src/lib/redflags.ts` | The local danger-sign check, in 11 languages |
+| `src/lib/intake.ts` | Model prompts, reply parsing and the accuracy guards |
+| `src/lib/answers.ts` | Reading short spoken answers locally (yes/no, "bahut zyada") |
+| `src/lib/languages.ts` | Every patient-facing line, in 11 languages |
+| `src/app/doctor/` | The doctor's view, opened from the QR code |
+
+## Limits we know about
+
+- Tested with scripted and role-play patients, not yet in a real clinic. The next step is a four-week PHC pilot.
+- Bhojpuri and other dialects aren't covered yet.
+- Needs a smartphone or the clinic's shared tablet, plus a network connection.
